@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://world858585.github.io/world858585/sitemap.xml
+Sitemap: https://peipeiai.cc/sitemap.xml
