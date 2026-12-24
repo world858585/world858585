@@ -8,7 +8,7 @@
 
 ## 双店聚合网页入口（GitHub Pages）
 
-本店双店聚合页用于直达下单入口、筛选品类、对照成品号 / 代充 / Team 席位，并复制代理码 `1212`。页面不写死价格，实时价请到店铺查看。
+本店双店商城页用于搜索 44 件在售商品、按细分类目筛选、对照成品号 / 代充 / Team 席位 / 助力卡密 / 邮箱账号，并复制代理码 `1212`。页面标价来自当前商品汇总，下单前请再核对店铺结算页。
 
 | 入口 | 地址 |
 | --- | --- |
@@ -18,7 +18,7 @@
 | Telegraph 分销入门 | [代理码 1212 对接与买家问答手册](https://telegra.ph/2026-AI-工具数字服务零囤货分销入门代理码-1212-对接与买家问答手册佩佩AI-12-24) |
 | GitHub 主页 | [https://github.com/world858585](https://github.com/world858585) |
 
-网页源码在 [`site/`](site/) 目录。推送到 `main` 后，由 GitHub Actions 将 `site/` 部署到上述 Pages 地址。
+网页源码在 [`site/`](site/) 目录。商品目录见 [`site/catalog.json`](site/catalog.json)，比价源见 [`site/bigejia.json`](site/bigejia.json)。推送到 `main` 后，由 GitHub Actions 将 `site/` 部署到上述 Pages 地址，并绑定 `https://peipeiai.cc/`。
 
 ---
 
