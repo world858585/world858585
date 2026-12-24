@@ -1,19 +1,34 @@
 (function () {
+  const AGENT_CODE = "1212";
+  const FEATURED_IDS = [
+    "ld-utd3gg",
+    "ld-3w93w9",
+    "ld-z77het",
+    "ld-d55xbi",
+    "s16-G97418451",
+    "ld-fk0tlq",
+    "ld-93k1zl",
+    "s16-G46023090",
+    "s16-G70032947",
+    "s16-G49137624",
+  ];
+
   const CATEGORIES = [
-    { key: "all", label: "全部" },
+    { key: "featured", label: "精选主打" },
     { key: "chatgpt-account", label: "ChatGPT 成品" },
     { key: "chatgpt-recharge", label: "ChatGPT 代充" },
     { key: "gemini", label: "Gemini" },
     { key: "claude", label: "Claude" },
     { key: "grok", label: "Grok" },
-    { key: "team", label: "Team 席位" },
+    { key: "team", label: "Team" },
     { key: "muse", label: "Muse" },
-    { key: "email", label: "海外邮箱" },
+    { key: "email", label: "邮箱" },
+    { key: "all", label: "全部" },
   ];
 
   const CURATED_MAP = {
-    "ld-zbh5vo": { cat: "chatgpt-account", badge: "资格号", title: "Plus 2个月半价资格号", spec: "账密+2FA · 需自行开通", keys: "plus 资格 半价 2个月 2fa gpt chatgpt" },
-    "ld-66sxzq": { cat: "chatgpt-account", badge: "资格号", title: "Plus 3个月半价资格号", spec: "账密+2FA · 需自行开通", keys: "plus 资格 半价 3个月 2fa gpt chatgpt" },
+    "ld-zbh5vo": { cat: "chatgpt-account", badge: "资格号", title: "Plus 2个月半价资格号", spec: "账密+2FA · 需自行开通", keys: "plus 资格 半价 2个月 2fa gpt chatgpt 成品" },
+    "ld-66sxzq": { cat: "chatgpt-account", badge: "资格号", title: "Plus 3个月半价资格号", spec: "账密+2FA · 需自行开通", keys: "plus 资格 半价 3个月 2fa gpt chatgpt 成品" },
     "s16-G25508255": { cat: "chatgpt-account", badge: "成品号", title: "Plus 日抛成品号", spec: "UPI渠道 · 支持Codex · 保1h", keys: "plus 日抛 成品 upi codex rt gpt" },
     "s16-G89780272": { cat: "chatgpt-account", badge: "成品号", title: "Plus 独享成品（质保15天）", spec: "Codex免验证 · 30天长效邮箱", keys: "plus 独享 成品 15天 codex gpt" },
     "ld-lf1hdd": { cat: "chatgpt-account", badge: "成品号", title: "Plus 美区成品（质保24h）", spec: "美区实卡独享 · 可用Codex", keys: "plus 美区 成品 24h 实卡 codex gpt" },
@@ -58,9 +73,19 @@
     "s16-G50851899": { cat: "email", badge: "反重力", title: "美区 Gmail 反重力普号", spec: "已过二验 · 带2FA+RT", keys: "gmail 反重力 2fa rt 邮箱" },
   };
 
+  const CAT_LABEL = {
+    "chatgpt-account": "ChatGPT 成品",
+    "chatgpt-recharge": "ChatGPT 代充",
+    gemini: "Gemini",
+    claude: "Claude",
+    grok: "Grok",
+    team: "Team",
+    muse: "Muse",
+    email: "邮箱",
+  };
+
   const state = {
-    cat: "all",
-    store: "all",
+    cat: "featured",
     query: "",
     activeHit: 0,
   };
@@ -97,14 +122,25 @@
       .slice(0, 28);
   }
 
+  function detectCat(item) {
+    const category = item.category || "";
+    if (category.indexOf("ChatGPT 成品") !== -1) return "chatgpt-account";
+    if (category.indexOf("ChatGPT 原号代充") !== -1) return "chatgpt-recharge";
+    if (category.indexOf("Gemini") !== -1) return "gemini";
+    if (category.indexOf("Claude") !== -1) return "claude";
+    if (category.indexOf("Grok") !== -1) return "grok";
+    if (category.indexOf("Team") !== -1) return "team";
+    if (category.indexOf("Muse") !== -1) return "muse";
+    if (category.indexOf("邮箱") !== -1) return "email";
+    return "chatgpt-account";
+  }
+
   function enrich(item) {
     const curated = CURATED_MAP[item.id];
-    const storeKey = item.store === "16688" ? "s16" : "ld";
-    const storeShort = item.store === "16688" ? "16688" : "链动";
+    const cat = curated ? curated.cat : detectCat(item);
     const title = curated ? curated.title : cleanFallback(item.title);
     const spec = curated ? curated.spec : item.delivery || "";
     const badge = curated ? curated.badge : item.delivery || "在售";
-    const cat = curated ? curated.cat : "chatgpt-account";
     const hay = [
       title,
       spec,
@@ -114,17 +150,13 @@
       item.delivery,
       item.storeName,
       item.brand,
+      item.stock,
       item.id,
       curated ? curated.keys : "",
-      storeShort,
-      item.store === "liandong" ? "链动小铺 链动店" : "16688 16688店",
+      CAT_LABEL[cat] || "",
+      item.store === "liandong" ? "链动 链动小铺 链动店" : "16688 16688店",
       cat.indexOf("chatgpt") === 0 ? "gpt chatgpt openai plus" : "",
-      cat === "claude" ? "claude" : "",
-      /pro|ccpro/i.test(title + spec + badge) ? "pro ccpro" : "",
-      cat === "gemini" ? "gemini google" : "",
-      cat === "grok" ? "grok" : "",
-      cat === "email" ? "邮箱 gmail outlook 2fa rt" : "",
-      /codex/i.test(item.title + spec) ? "codex" : "",
+      cat === "email" ? "邮箱 gmail outlook" : "",
     ]
       .join(" ")
       .toLowerCase();
@@ -133,8 +165,6 @@
       badge: badge,
       displayTitle: title,
       spec: spec,
-      storeKey: storeKey,
-      storeShort: storeShort,
       hay: hay,
     });
   }
@@ -147,104 +177,70 @@
     });
   }
 
-  function visibleProducts() {
+  function searchHits(query) {
     return products.filter(function (item) {
-      if (state.cat !== "all" && item.cat !== state.cat) return false;
-      if (state.store !== "all" && item.store !== state.store) return false;
-      return true;
+      return matchesQuery(item, query);
     });
   }
 
-  function searchHits(query) {
-    return products
-      .filter(function (item) {
-        if (state.store !== "all" && item.store !== state.store) return false;
-        return matchesQuery(item, query);
-      })
-      .slice()
-      .sort(function (a, b) {
-        return a.price - b.price;
-      });
-  }
-
-  function minPrice(list) {
-    if (!list.length) return null;
-    return list.reduce(function (acc, item) {
-      return Math.min(acc, item.price);
-    }, Infinity);
+  function visibleProducts() {
+    if (state.cat === "featured") {
+      return FEATURED_IDS.map(function (id) {
+        return products.find(function (item) {
+          return item.id === id;
+        });
+      }).filter(Boolean);
+    }
+    if (state.cat === "all") return products.slice();
+    return products.filter(function (item) {
+      return item.cat === state.cat;
+    });
   }
 
   function cardHtml(item) {
     return (
-      '<a class="p-card" id="product-' +
+      '<a class="product-card" id="product-' +
       escapeHtml(item.id) +
       '" href="' +
       escapeHtml(item.url) +
-      '" target="_blank" rel="noopener noreferrer" data-store="' +
-      escapeHtml(item.store) +
-      '" data-id="' +
+      '" target="_blank" rel="noopener noreferrer" data-id="' +
       escapeHtml(item.id) +
       '">' +
-      '<div class="p-meta"><span class="p-store ' +
-      item.storeKey +
-      '"><i></i>' +
-      escapeHtml(item.storeShort) +
-      '</span><span class="p-badge">' +
+      '<div class="card-top"><span class="badge">' +
       escapeHtml(item.badge) +
+      '</span><span class="stock"><i aria-hidden="true"></i>' +
+      escapeHtml(item.stock || "在售") +
       "</span></div>" +
       "<h3>" +
       escapeHtml(item.displayTitle) +
       "</h3>" +
-      '<p class="p-spec">' +
+      '<p class="spec">' +
       escapeHtml(item.spec) +
+      " · " +
+      escapeHtml(item.storeName) +
       "</p>" +
-      '<div class="p-foot"><span class="p-price">' +
+      '<div class="card-foot"><span class="price">' +
       formatPrice(item.price) +
-      '</span><span class="p-buy">去下单 →</span></div></a>'
+      '</span><span class="buy">去下单 →</span></div></a>'
     );
   }
 
-  function renderPriceStrip() {
-    const chatgpt = minPrice(products.filter(function (item) { return item.cat === "chatgpt-account"; }));
-    const claude = minPrice(products.filter(function (item) { return item.cat === "claude" && item.badge.indexOf("普号") !== -1; }));
-    const gemini = minPrice(products.filter(function (item) { return item.cat === "gemini"; }));
-    const muse = minPrice(products.filter(function (item) { return item.cat === "muse" && item.badge.indexOf("助力") !== -1; }));
-    const set = function (id, value) {
-      const node = $(id);
-      if (node) node.textContent = value == null ? "—" : formatPrice(value) + " 起";
-    };
-    set("price-chatgpt", chatgpt);
-    set("price-claude", claude);
-    set("price-gemini", gemini);
-    set("price-muse", muse);
+  function countFor(key) {
+    if (key === "featured") return FEATURED_IDS.length;
+    if (key === "all") return products.length;
+    return products.filter(function (item) {
+      return item.cat === key;
+    }).length;
   }
 
-  function renderStores() {
-    const ld = products.filter(function (item) { return item.store === "liandong"; });
-    const s16 = products.filter(function (item) { return item.store === "16688"; });
-    const ldCount = $("store-count-ld");
-    const s16Count = $("store-count-16");
-    const ldMin = $("store-min-ld");
-    const s16Min = $("store-min-16");
-    if (ldCount) ldCount.textContent = ld.length + " 款在售";
-    if (s16Count) s16Count.textContent = s16.length + " 款在售";
-    if (ldMin) ldMin.textContent = ld.length ? formatPrice(minPrice(ld)) + " 起" : "";
-    if (s16Min) s16Min.textContent = s16.length ? formatPrice(minPrice(s16)) + " 起" : "";
-  }
-
-  function renderCats() {
-    const row = $("cat-row");
+  function renderTabs() {
+    const row = $("tab-row");
     if (!row) return;
     row.innerHTML = CATEGORIES.map(function (cat) {
-      const count =
-        cat.key === "all"
-          ? products.filter(function (item) { return state.store === "all" || item.store === state.store; }).length
-          : products.filter(function (item) {
-              return item.cat === cat.key && (state.store === "all" || item.store === state.store);
-            }).length;
-      const label = cat.key === "all" ? "全部 (" + count + ")" : cat.label + " (" + count + ")";
+      const count = countFor(cat.key);
+      const label = cat.key === "featured" ? cat.label : cat.label + " (" + count + ")";
       return (
-        '<button class="cat-pill" type="button" data-cat="' +
+        '<button class="tab-btn" type="button" data-cat="' +
         cat.key +
         '" aria-pressed="' +
         (state.cat === cat.key ? "true" : "false") +
@@ -253,43 +249,30 @@
         "</button>"
       );
     }).join("");
-    document.querySelectorAll("[data-store-filter]").forEach(function (btn) {
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-store-filter") === state.store ? "true" : "false");
-    });
   }
 
   function renderCatalog() {
-    const root = $("catalog-root");
-    if (!root) return;
+    const grid = $("product-grid");
+    if (!grid) return;
     const list = visibleProducts();
-    const cats = state.cat === "all" ? CATEGORIES.filter(function (cat) { return cat.key !== "all"; }) : CATEGORIES.filter(function (cat) { return cat.key === state.cat; });
-    const html = cats
-      .map(function (cat) {
-        const group = list
-          .filter(function (item) { return item.cat === cat.key; })
-          .slice()
-          .sort(function (a, b) { return a.price - b.price; });
-        if (!group.length) return "";
-        const min = minPrice(group);
-        return (
-          '<section class="cat-section" id="cat-' +
-          cat.key +
-          '"><div class="cat-head"><h2>' +
-          escapeHtml(cat.label) +
-          "</h2><span>" +
-          group.length +
-          " 款 · " +
-          formatPrice(min) +
-          " 起</span></div><div class=\"product-grid\">" +
-          group.map(cardHtml).join("") +
-          "</div></section>"
-        );
-      })
-      .join("");
-    root.innerHTML = html;
+    grid.innerHTML = list.map(cardHtml).join("");
+    const count = $("match-count");
+    if (count) {
+      if (state.cat === "featured") count.textContent = "当前展示 " + list.length + " 款主打，全站共 " + products.length + " 款可搜索。";
+      else count.textContent = "当前显示 " + list.length + " / " + products.length + " 款在售商品";
+    }
     const empty = $("empty-state");
-    if (empty) empty.classList.toggle("is-visible", !html);
-    renderCats();
+    if (empty) empty.classList.toggle("is-visible", list.length === 0);
+    const expand = $("expand-all");
+    if (expand) expand.hidden = state.cat !== "featured";
+    const title = $("catalog-title");
+    if (title) {
+      const current = CATEGORIES.find(function (cat) {
+        return cat.key === state.cat;
+      });
+      title.textContent = current ? current.label : "精选主打";
+    }
+    renderTabs();
   }
 
   function renderSearchPanel(query) {
@@ -304,46 +287,27 @@
     const hits = searchHits(q);
     panel.hidden = false;
     if (!hits.length) {
-      panel.innerHTML = '<p class="search-empty">没有匹配商品。试试 Plus、Claude Pro、Gemini、Grok 或店铺名。</p>';
+      panel.innerHTML = '<p class="search-empty">没有匹配商品。试试 ChatGPT Plus、Claude Pro、成品、代充、Team、16688 或链动。</p>';
       return;
     }
     if (state.activeHit >= hits.length) state.activeHit = 0;
     panel.innerHTML = hits
       .map(function (item, index) {
         return (
-          '<div class="search-hit' +
+          '<a class="search-hit' +
           (index === state.activeHit ? " is-active" : "") +
-          '">' +
-          '<a class="search-hit-main" href="' +
-          escapeHtml(item.url) +
-          '" target="_blank" rel="noopener noreferrer">' +
-          '<p class="search-hit-title">' +
-          escapeHtml(item.displayTitle) +
-          "</p>" +
-          '<p class="search-hit-meta">' +
-          escapeHtml(item.spec) +
-          "</p></a>" +
-          '<a class="search-hit-store ' +
-          item.storeKey +
           '" href="' +
           escapeHtml(item.url) +
           '" target="_blank" rel="noopener noreferrer">' +
-          escapeHtml(item.storeShort) +
-          "</a>" +
-          '<a class="search-hit-price" href="' +
-          escapeHtml(item.url) +
-          '" target="_blank" rel="noopener noreferrer">' +
+          "<div><p class=\"search-hit-title\">" +
+          escapeHtml(item.displayTitle) +
+          '</p><p class="search-hit-meta">' +
+          escapeHtml(CAT_LABEL[item.cat] || item.category) +
+          " · " +
+          escapeHtml(item.storeName) +
+          '</p></div><span class="search-hit-price">' +
           formatPrice(item.price) +
-          "</a>" +
-          '<a class="search-hit-buy" href="' +
-          escapeHtml(item.url) +
-          '" target="_blank" rel="noopener noreferrer">去买单 →</a>' +
-          '<a class="search-locate" href="#product-' +
-          escapeHtml(item.id) +
-          '" data-locate="' +
-          escapeHtml(item.id) +
-          '" aria-label="定位到下方列表">↓</a>' +
-          "</div>"
+          '</span><span class="search-hit-buy">去下单 →</span></a>'
         );
       })
       .join("");
@@ -353,30 +317,55 @@
     const input = $("hero-search");
     const hits = searchHits(input ? input.value : state.query);
     if (!hits.length) return;
-    window.open(hits[0].url, "_blank", "noopener,noreferrer");
+    const item = hits[state.activeHit] || hits[0];
+    window.open(item.url, "_blank", "noopener,noreferrer");
   }
 
-  function locateProduct(id) {
-    state.cat = "all";
-    renderCatalog();
-    const card = document.getElementById("product-" + id);
-    if (card) {
-      card.classList.add("is-target");
-      card.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-    const panel = $("search-panel");
-    if (panel) panel.hidden = true;
-  }
-
-  function applyHot(query) {
-    const input = $("hero-search");
-    if (input) {
-      input.value = query;
-      input.focus();
-    }
+  function applyQuery(query) {
     state.query = query;
     state.activeHit = 0;
+    const input = $("hero-search");
+    if (input && input.value !== query) input.value = query;
     renderSearchPanel(query);
+  }
+
+  function showToast(message) {
+    const toast = $("toast");
+    if (!toast) return;
+    toast.hidden = false;
+    toast.textContent = message;
+    window.clearTimeout(showToast.timer);
+    showToast.timer = window.setTimeout(function () {
+      toast.hidden = true;
+    }, 2200);
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return;
+      } catch (error) {}
+    }
+    const input = document.createElement("textarea");
+    input.value = text;
+    input.setAttribute("readonly", "");
+    input.style.position = "fixed";
+    input.style.opacity = "0";
+    document.body.appendChild(input);
+    input.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(input);
+    if (!ok) throw new Error("copy failed");
+  }
+
+  async function copyAgentCode() {
+    try {
+      await copyText(AGENT_CODE);
+      showToast("已复制代理码 1212");
+    } catch (error) {
+      showToast("复制失败，请手动记下 1212");
+    }
   }
 
   async function loadCatalog() {
@@ -391,28 +380,40 @@
     }
   }
 
+  function locateProduct(id) {
+    state.cat = "all";
+    renderCatalog();
+    const card = document.getElementById("product-" + id);
+    if (card) {
+      card.classList.add("is-target");
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  function bindChrome() {
+    document.querySelectorAll("[data-copy-code]").forEach(function (btn) {
+      btn.addEventListener("click", copyAgentCode);
+    });
+  }
+
   function bindHome() {
-    $("cat-row") &&
-      $("cat-row").addEventListener("click", function (event) {
+    $("tab-row") &&
+      $("tab-row").addEventListener("click", function (event) {
         const btn = event.target.closest("[data-cat]");
         if (!btn) return;
         state.cat = btn.getAttribute("data-cat");
         renderCatalog();
-        const catalog = $("catalog");
-        if (catalog) catalog.scrollIntoView({ behavior: "smooth", block: "start" });
       });
-    document.querySelectorAll("[data-store-filter]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        state.store = btn.getAttribute("data-store-filter");
+    $("expand-all") &&
+      $("expand-all").addEventListener("click", function () {
+        state.cat = "all";
         renderCatalog();
+        $("catalog") && $("catalog").scrollIntoView({ behavior: "smooth", block: "start" });
       });
-    });
     const input = $("hero-search");
     if (input) {
       input.addEventListener("input", function () {
-        state.query = input.value;
-        state.activeHit = 0;
-        renderSearchPanel(input.value);
+        applyQuery(input.value);
       });
       input.addEventListener("focus", function () {
         if (input.value.trim()) renderSearchPanel(input.value);
@@ -425,26 +426,17 @@
       });
     document.querySelectorAll("[data-hot]").forEach(function (chip) {
       chip.addEventListener("click", function () {
-        applyHot(chip.getAttribute("data-hot"));
+        applyQuery(chip.getAttribute("data-hot"));
+        input && input.focus();
       });
     });
     document.body.addEventListener("click", function (event) {
-      const locate = event.target.closest("[data-locate]");
-      if (locate) {
-        event.preventDefault();
-        locateProduct(locate.getAttribute("data-locate"));
-        return;
-      }
       if (!event.target.closest(".search-shell") && !event.target.closest("[data-hot]")) {
         const panel = $("search-panel");
         if (panel) panel.hidden = true;
       }
     });
     document.addEventListener("keydown", function (event) {
-      if (event.key === "/" && document.activeElement !== input && !(document.activeElement && /input|textarea/i.test(document.activeElement.tagName))) {
-        event.preventDefault();
-        input && input.focus();
-      }
       if (event.key === "Escape") {
         const panel = $("search-panel");
         if (panel) panel.hidden = true;
@@ -453,17 +445,14 @@
         event.preventDefault();
         openTopMatch();
       }
-    });
-    document.querySelectorAll("[data-jump-cat]").forEach(function (link) {
-      link.addEventListener("click", function (event) {
-        const key = link.getAttribute("data-jump-cat");
-        if (!key) return;
+      if ((event.key === "ArrowDown" || event.key === "ArrowUp") && document.activeElement === input) {
+        const hits = searchHits(input.value);
+        if (!hits.length) return;
         event.preventDefault();
-        state.cat = "all";
-        renderCatalog();
-        const section = document.getElementById("cat-" + key);
-        if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
+        if (event.key === "ArrowDown") state.activeHit = (state.activeHit + 1) % hits.length;
+        else state.activeHit = (state.activeHit - 1 + hits.length) % hits.length;
+        renderSearchPanel(input.value);
+      }
     });
   }
 
@@ -476,17 +465,16 @@
   async function initHome() {
     const catalog = await loadCatalog();
     products = (catalog.items || []).map(enrich);
-    renderPriceStrip();
-    renderStores();
     renderCatalog();
     bindHome();
     const params = new URLSearchParams(window.location.search);
-    if (params.get("q")) applyHot(params.get("q"));
+    if (params.get("q")) applyQuery(params.get("q"));
     highlightHash();
     window.addEventListener("hashchange", highlightHash);
   }
 
-  if ($("catalog-root")) {
+  bindChrome();
+  if ($("product-grid")) {
     initHome().catch(function () {
       const empty = $("empty-state");
       if (empty) {
