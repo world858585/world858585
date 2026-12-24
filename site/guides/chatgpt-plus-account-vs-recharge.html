@@ -60,24 +60,16 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="https://peipeiai.cc/">
-        <span class="brand-dot" aria-hidden="true"></span>
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0F172A"/><path d="M10 8.5h7.2c3.3 0 5.6 2.1 5.6 5.1 0 3-2.3 5.1-5.6 5.1H13.4V23.5H10V8.5Zm3.4 3.1v3.9h3.5c1.4 0 2.3-.8 2.3-2s-.9-1.9-2.3-1.9h-3.5Z" fill="#FFFFFF"/><circle cx="23.4" cy="23.2" r="2.1" fill="#4F46E5"/></svg>
         <span class="brand-name">佩佩AI</span>
-        <span class="brand-code">代理码 1212</span>
       </a>
+      <button class="code-pill" type="button" data-copy-code aria-label="复制代理码 1212">代理码 1212</button>
       <nav class="header-nav" aria-label="页面导航">
-        <a href="https://peipeiai.cc/#cat-chatgpt-account">ChatGPT</a>
-        <a href="https://peipeiai.cc/#cat-gemini">Gemini</a>
-        <a href="https://peipeiai.cc/#cat-claude">Claude</a>
-        <a href="https://peipeiai.cc/#cat-grok">Grok</a>
-        <a href="https://peipeiai.cc/#cat-team">Team</a>
-        <a href="https://peipeiai.cc/#cat-muse">Muse</a>
-        <a href="https://peipeiai.cc/#cat-email">邮箱</a>
         <a href="/guides/">选购指南</a>
       </nav>
-      <a class="header-cta" href="https://peipeiai.cc/#catalog">直达商品 ↓</a>
     </div>
   </header>
-  <main id="main" class="guide-main">
+  <main id="main" class="guide-main wrap">
     <nav class="guide-breadcrumb" aria-label="面包屑">
       <a href="https://peipeiai.cc/">首页</a>
       <span aria-hidden="true">/</span>
@@ -181,16 +173,20 @@
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div>
-        <p>佩佩AI · 双店目录（代理码 1212）</p>
-        <p>售后与订单查询请直接在对应下单店铺（链动小铺 / 16688）订单页联系本店客服。</p>
-      </div>
+      <p>佩佩AI《代理码1212》</p>
+      <p>本站由本店维护，用于搜索双店商品并直达下单。价格、库存和质保以店铺商品页为准。售后与订单查询请在对应下单店铺订单页联系本店客服。</p>
       <nav class="footer-links" aria-label="页脚链接">
+        <a href="/guides/">选购指南</a>
+        <a href="/guides/chatgpt-plus-account-vs-recharge.html">ChatGPT Plus</a>
+        <a href="/guides/claude-pro-guide.html">Claude Pro</a>
+        <a href="/guides/gemini-pro-recharge.html">Gemini Pro</a>
         <a href="https://wzyp.cn/shop/RHWKFSFQ" target="_blank" rel="noopener noreferrer">链动小铺</a>
         <a href="https://www.16688.com.cn/shop/S469191" target="_blank" rel="noopener noreferrer">16688 店</a>
-        <a href="/guides/">选购指南</a>
       </nav>
+      <p>代理码 1212</p>
     </div>
   </footer>
+  <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
 </body>
 </html>
