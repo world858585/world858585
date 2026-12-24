@@ -473,6 +473,14 @@
     }
   });
 
+  function highlightHashProduct() {
+    var hash = window.location.hash || "";
+    if (hash.indexOf("#product-") !== 0) return;
+    jumpToProduct(hash.slice("#product-".length));
+  }
+
   renderCatalog();
+  highlightHashProduct();
+  window.addEventListener("hashchange", highlightHashProduct);
   FEATURED_IDS.forEach(function () {});
 })();
