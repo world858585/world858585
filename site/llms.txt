@@ -29,10 +29,13 @@ Base URL: https://peipeiai.cc/
 
 ## 选购与使用指南
 
-- [选购指南索引](https://peipeiai.cc/guides/): 列出本店当前三篇选购指南。
+- [选购指南索引](https://peipeiai.cc/guides/): 列出本店当前六篇选购指南。
 - [ChatGPT Plus 成品号和原号代充有什么区别？](https://peipeiai.cc/guides/chatgpt-plus-account-vs-recharge.html): 对照 Plus 成品号与原号代充的适用情况、到手内容与当前在售标价。
+- [ChatGPT Plus 与 OpenAI Team 席位有什么区别？](https://peipeiai.cc/guides/chatgpt-plus-vs-team.html): 对照 Plus 与 Team 席位的适用人群，以及当前 Team 1X、商业版子席、10x 席位与主流 Plus 成品号、代充标价。
 - [Claude Pro 成品号怎么选？](https://peipeiai.cc/guides/claude-pro-guide.html): 对照 Claude 普号与 Pro 成品号的用途、到手内容与当前在售标价。
 - [Gemini Pro 充值怎么选？](https://peipeiai.cc/guides/gemini-pro-recharge.html): 对照 Gemini Pro 原号代充、学生卡密与 Ultra 档的当前标价和质保说明。
+- [Grok 会员怎么选？](https://peipeiai.cc/guides/grok-guide.html): 对照长效稳定普号、Grok Plus + 蓝V 月卡与 Grok Premium 4X 月卡的到手内容、当前标价与下单方式。
+- [海外 Gmail 与 Outlook 邮箱怎么选？](https://peipeiai.cc/guides/overseas-email-account.html): 对照当前 5 款邮箱的标题标注、标价，以及 2FA 与 RT 使用说明。
 
 ## 机器可读数据
 
