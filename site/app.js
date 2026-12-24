@@ -2,99 +2,184 @@
   const AGENT_CODE = "1212";
   const FEATURED_IDS = [
     "ld-utd3gg",
-    "ld-3w93w9",
+    "s16-G73369811",
     "ld-z77het",
     "ld-d55xbi",
     "s16-G97418451",
-    "ld-fk0tlq",
     "ld-93k1zl",
     "s16-G46023090",
     "s16-G70032947",
-    "s16-G49137624",
   ];
 
-  const CATEGORIES = [
-    { key: "featured", label: "精选主打" },
-    { key: "chatgpt-account", label: "ChatGPT 成品" },
-    { key: "chatgpt-recharge", label: "ChatGPT 代充" },
-    { key: "gemini", label: "Gemini" },
+  const BRANDS = [
+    { key: "featured", label: "精选" },
+    { key: "chatgpt", label: "ChatGPT" },
     { key: "claude", label: "Claude" },
+    { key: "gemini", label: "Gemini" },
     { key: "grok", label: "Grok" },
-    { key: "team", label: "Team" },
+    { key: "team", label: "Team 席位" },
     { key: "muse", label: "Muse" },
-    { key: "email", label: "邮箱" },
+    { key: "email", label: "海外邮箱" },
     { key: "all", label: "全部" },
   ];
 
-  const CURATED_MAP = {
-    "ld-zbh5vo": { cat: "chatgpt-account", badge: "资格号", title: "Plus 2个月半价资格号", spec: "账密+2FA · 需自行开通", keys: "plus 资格 半价 2个月 2fa gpt chatgpt 成品" },
-    "ld-66sxzq": { cat: "chatgpt-account", badge: "资格号", title: "Plus 3个月半价资格号", spec: "账密+2FA · 需自行开通", keys: "plus 资格 半价 3个月 2fa gpt chatgpt 成品" },
-    "s16-G25508255": { cat: "chatgpt-account", badge: "成品号", title: "Plus 日抛成品号", spec: "UPI渠道 · 支持Codex · 保1h", keys: "plus 日抛 成品 upi codex rt gpt" },
-    "s16-G89780272": { cat: "chatgpt-account", badge: "成品号", title: "Plus 独享成品（质保15天）", spec: "Codex免验证 · 30天长效邮箱", keys: "plus 独享 成品 15天 codex gpt" },
-    "ld-lf1hdd": { cat: "chatgpt-account", badge: "成品号", title: "Plus 美区成品（质保24h）", spec: "美区实卡独享 · 可用Codex", keys: "plus 美区 成品 24h 实卡 codex gpt" },
-    "s16-G73369811": { cat: "chatgpt-account", badge: "成品号", title: "Plus 独享成品（质保30天）", spec: "Codex免验证 · 双质保30天", keys: "plus 独享 成品 30天 codex gpt" },
-    "ld-9tv0mo": { cat: "chatgpt-account", badge: "成品号", title: "Plus 越南实卡成品号", spec: "独享 · 全程质保订阅/封号", keys: "plus 越南 实卡 成品 gpt" },
-    "ld-3w93w9": { cat: "chatgpt-account", badge: "成品号", title: "Plus 日区实卡成品号", spec: "支持Codex · 质保30天订阅/封号", keys: "plus 日区 实卡 成品 codex gpt" },
-    "ld-utd3gg": { cat: "chatgpt-account", badge: "成品号", title: "Plus 美区实卡成品号", spec: "支持Codex · 质保28天订阅/封号", keys: "plus 美区 实卡 成品 codex gpt" },
-    "ld-yypyfo": { cat: "chatgpt-account", badge: "成品号", title: "Plus 正规秒充成品号", spec: "独享成品 · 拍下自动发货", keys: "plus 秒充 成品 gpt" },
-    "ld-dfwb2i": { cat: "chatgpt-recharge", badge: "原号代充", title: "ChatGPT Go 埃及区直充", spec: "月卡代充 · 质保1个月", keys: "chatgpt go 埃及 直充 代充 gpt" },
-    "ld-u5anka": { cat: "chatgpt-recharge", badge: "自助卡密", title: "Plus 半价自助充值卡密", spec: "正规秒充 · 原号自助激活", keys: "plus 半价 卡密 自助 原号代充 gpt" },
-    "ld-m56yb7": { cat: "chatgpt-recharge", badge: "原号代充", title: "Plus 菲区原号直充", spec: "月卡直充 · 质保1个月", keys: "plus 菲区 原号 直充 代充 gpt" },
-    "ld-z77het": { cat: "chatgpt-recharge", badge: "原号代充", title: "Plus 本店渠道直充卡密", spec: "秒充到账 · 30天质保 · 可开票", keys: "plus 直充 卡密 原号代充 开票 gpt" },
-    "ld-dazaw1": { cat: "chatgpt-recharge", badge: "Pro代充", title: "Pro 5x 渠道直充卡密", spec: "瑞典/智利区 · 30天质保 · 可开票", keys: "pro 5x 直充 卡密 gpt chatgpt" },
-    "s16-G65673516": { cat: "chatgpt-recharge", badge: "Pro代充", title: "Pro 100 (5x) 菲区CDK秒充", spec: "24h自助 · 30天质保带账单", keys: "pro 100 5x 菲区 cdk 秒充 gpt" },
-    "ld-8wkr0k": { cat: "chatgpt-recharge", badge: "Pro代充", title: "Pro 200 菲区原号直充", spec: "现货自动发 · 30天质保 · 可开票", keys: "pro 200 菲区 原号 直充 gpt" },
-    "s16-G94794700": { cat: "gemini", badge: "学生卡密", title: "Gemini 学生 Plus 卡密", spec: "1次卡密 · 不过退回卡密", keys: "gemini 学生 plus 卡密" },
-    "s16-G97418451": { cat: "gemini", badge: "原号代充", title: "Gemini Pro 20刀原号代充", spec: "iOS渠道 · 质保订阅30天", keys: "gemini pro 20刀 原号代充 ios" },
-    "ld-fk0tlq": { cat: "gemini", badge: "原号代充", title: "Gemini Pro iOS自助代充", spec: "原号直充 · 质保1个月 · 可开票", keys: "gemini pro ios 自助 代充" },
-    "ld-ggfwn0": { cat: "gemini", badge: "原号代充", title: "Gemini AI Pro 20刀直充", spec: "正规秒充 · 原号直充", keys: "gemini ai pro 20刀 直充" },
-    "ld-hcs39q": { cat: "gemini", badge: "Ultra代充", title: "Google AI Ultra 5X 直充", spec: "iOS自助直充 · 原号升级", keys: "gemini google ultra 5x 直充 ios" },
-    "ld-hi3q2z": { cat: "gemini", badge: "Ultra代充", title: "Gemini Ultra 20X 旗舰直充", spec: "欧盟个人号 · 掉标补 · 可开票", keys: "gemini ultra 20x 旗舰 直充" },
-    "ld-7v2sfk": { cat: "claude", badge: "普号", title: "Claude Outlook 普号", spec: "普通成品号 · 拍下即用", keys: "claude outlook 普号" },
-    "ld-8pei7c": { cat: "claude", badge: "成品号", title: "Claude 满月老Gmail成品", spec: "3-4年老Gmail · 美区手搓", keys: "claude gmail 满月 成品" },
-    "s16-G62470903": { cat: "claude", badge: "过验普号", title: "Claude 过验普号（Outlook）", spec: "微软Outlook · 已过验证", keys: "claude 过验 普号 outlook" },
-    "ld-w6nx50": { cat: "claude", badge: "过KYC", title: "Claude 过KYC普号", spec: "微软Outlook · 已过Persona", keys: "claude kyc persona 普号 outlook" },
-    "ld-d55xbi": { cat: "claude", badge: "Pro成品", title: "Claude Pro 20刀成品月卡", spec: "美区成品号 · 质保订阅", keys: "claude pro 20刀 成品 月卡 ccpro" },
-    "s16-G66788518": { cat: "claude", badge: "Pro成品", title: "Claude Pro 美区独享成品", spec: "独享 ccpro · 美区成品号", keys: "claude pro 美区 独享 ccpro" },
-    "ld-m5u08n": { cat: "grok", badge: "普号", title: "Grok 长效稳定普号", spec: "长效微软邮箱 · 适合开订阅", keys: "grok 普号 微软" },
-    "ld-zhuw4s": { cat: "grok", badge: "月卡成品", title: "Grok Plus + 蓝V 月卡", spec: "不含Bot · 成品月卡", keys: "grok plus 蓝v 月卡" },
-    "ld-93k1zl": { cat: "grok", badge: "旗舰月卡", title: "Grok Premium 4X 月卡", spec: "蓝V + Bot + Grok 4X", keys: "grok premium 4x 月卡 蓝v bot" },
-    "s16-G46023090": { cat: "team", badge: "独享席位", title: "Team 1X 个人独享席位", spec: "5X车头 · 独享车位不踢车", keys: "team 1x 席位 车头" },
-    "s16-G87825850": { cat: "team", badge: "商业席位", title: "Team 商业版标准子席位", spec: "商业版子号 · 标准席位", keys: "team 商业 子席位" },
-    "ld-4ugsxn": { cat: "team", badge: "10x席位", title: "Team 10x 席位（新车）", spec: "16点车 · 下单后1h炸车质保", keys: "team 10x 席位 新车" },
-    "s16-G99001373": { cat: "muse", badge: "助力卡密", title: "Muse 助力卡密（1次）", spec: "10亿词元 · 自助卡密", keys: "muse 助力 卡密 1次 10亿" },
-    "s16-G86844650": { cat: "muse", badge: "成品号", title: "Muse 10亿词元成品号", spec: "新号成品 · 质保首登", keys: "muse 成品 10亿" },
-    "s16-G44596000": { cat: "muse", badge: "助力卡密", title: "Muse 助力卡密（30次）", spec: "300亿词元 · 自助卡密", keys: "muse 助力 卡密 30次 300亿" },
-    "s16-G70032947": { cat: "muse", badge: "典藏老号", title: "Muse 310亿典藏老号", spec: "账密登录 · 质保首登24h", keys: "muse 310亿 典藏 老号" },
-    "ld-f976di": { cat: "email", badge: "Outlook", title: "Outlook 邮箱普号", spec: "微软邮箱 · 即买即用", keys: "outlook 邮箱" },
-    "ld-noi06j": { cat: "email", badge: "长效邮箱", title: "Outlook 长效邮箱（含RT）", spec: "含refreshToken · 可开票", keys: "outlook 长效 邮箱 rt refreshtoken" },
-    "s16-G58846046": { cat: "email", badge: "Gmail", title: "美区个人 Gmail（带2FA）", spec: "稳定周号 · 独立环境产出", keys: "gmail 美区 2fa 邮箱" },
-    "s16-G49137624": { cat: "email", badge: "主推Gmail", title: "Gmail 主推号（2FA+辅邮）", spec: "登录不弹扫码 · 全项目可测", keys: "gmail 主推 2fa 辅邮 邮箱" },
-    "s16-G50851899": { cat: "email", badge: "反重力", title: "美区 Gmail 反重力普号", spec: "已过二验 · 带2FA+RT", keys: "gmail 反重力 2fa rt 邮箱" },
+  const SUBTYPES = {
+    chatgpt: [
+      { key: "all", label: "全部" },
+      { key: "chatgpt-card", label: "成品号（实卡·质保）" },
+      { key: "chatgpt-trial", label: "资格号·日抛" },
+      { key: "chatgpt-recharge", label: "原号代充" },
+      { key: "chatgpt-pro", label: "Pro 高阶" },
+    ],
+    gemini: [
+      { key: "all", label: "全部" },
+      { key: "gemini-pro", label: "Pro 原号代充" },
+      { key: "gemini-student", label: "学生卡密" },
+      { key: "gemini-ultra", label: "Ultra 旗舰" },
+    ],
+    claude: [
+      { key: "all", label: "全部" },
+      { key: "claude-plain", label: "普号" },
+      { key: "claude-verified", label: "过验·KYC号" },
+      { key: "claude-pro", label: "Pro 月卡" },
+    ],
+    grok: [
+      { key: "all", label: "全部" },
+      { key: "grok-plain", label: "普号" },
+      { key: "grok-plus", label: "Plus 蓝V" },
+      { key: "grok-premium", label: "Premium 4X" },
+    ],
+    team: [
+      { key: "all", label: "全部" },
+      { key: "team-solo", label: "个人独享" },
+      { key: "team-biz", label: "商业子席" },
+      { key: "team-10x", label: "10x 席位" },
+    ],
+    muse: [
+      { key: "all", label: "全部" },
+      { key: "muse-boost", label: "助力卡密" },
+      { key: "muse-account", label: "成品号" },
+    ],
+    email: [
+      { key: "all", label: "全部" },
+      { key: "email-outlook", label: "Outlook" },
+      { key: "email-gmail", label: "Gmail" },
+    ],
+    all: [
+      { key: "all", label: "全部方式" },
+      { key: "成品号", label: "成品号" },
+      { key: "原号代充", label: "原号代充" },
+      { key: "Team 席位", label: "Team 席位" },
+      { key: "助力卡密", label: "助力卡密" },
+      { key: "邮箱账号", label: "邮箱账号" },
+    ],
   };
 
-  const CAT_LABEL = {
-    "chatgpt-account": "ChatGPT 成品",
-    "chatgpt-recharge": "ChatGPT 代充",
-    gemini: "Gemini",
-    claude: "Claude",
-    grok: "Grok",
-    team: "Team",
-    muse: "Muse",
-    email: "邮箱",
+  const STORES = [
+    { key: "all", label: "全部店铺" },
+    { key: "liandong", label: "链动小铺" },
+    { key: "16688", label: "16688" },
+  ];
+
+  const MANUAL = {
+    account: {
+      title: "成品号使用说明",
+      items: [
+        "到手内容以商品页和发货信息为准，常见包括账号、密码，部分商品含邮箱、2FA 或 RT。",
+        "登录后先核对能否进入账号，以及标题写明的会员状态。",
+        "验收后尽快修改密码；如发货含邮箱或 2FA，按商品说明接管验证方式。",
+        "质保时长和是否覆盖订阅、封号，一律以对应店铺商品页当下文字为准。",
+      ],
+    },
+    recharge: {
+      title: "原号代充与卡密",
+      items: [
+        "原号代充是把会员加到你自己的账号上，不是交付一个新成品号。",
+        "充值前核对商品页要求：是否需要提交账号、是否为自助卡密、渠道和质保。",
+        "卡密类商品按商品页步骤自助激活；直充类按发货或页面说明完成。",
+        "到账后用原账号确认会员状态和到期时间。",
+      ],
+    },
+    team: {
+      title: "Team 席位与邮箱 / Muse",
+      items: [
+        "Team 席位常见做法是邀请你自己的邮箱加入工作空间，与共用同一套账号密码不是同一回事。",
+        "Outlook / Gmail 按发货信息登录；标题写明 2FA 或 RT 的，按发货内容完成验证。",
+        "Muse 助力卡密按商品页说明使用，并留意标题中的号池数量提示。",
+        "Muse 成品号按发货账密登录，质保以商品页为准。",
+      ],
+    },
+    stores: {
+      title: "双店下单与售后",
+      items: [
+        "链动小铺与 16688 都是本店下单入口，选你现在能打开、方便付款的那一家。",
+        "点商品行直达对应店铺下单页；卡密和账号信息以该店发货页为准。",
+        "售后与订单查询请在对应下单店铺的订单页联系本店客服。",
+        "分销合作请提供代理码 1212。",
+      ],
+    },
+  };
+
+  const CURATED_MAP = {
+    "ld-zbh5vo": { cat: "chatgpt-account", sub: "chatgpt-trial", title: "Plus 2个月半价资格号", spec: "需自行开通", keys: "plus 资格 半价 2个月 2fa gpt chatgpt 成品" },
+    "ld-66sxzq": { cat: "chatgpt-account", sub: "chatgpt-trial", title: "Plus 3个月半价资格号", spec: "需自行开通", keys: "plus 资格 半价 3个月 2fa gpt chatgpt 成品" },
+    "s16-G25508255": { cat: "chatgpt-account", sub: "chatgpt-trial", title: "Plus 日抛成品号", spec: "日抛保1h", keys: "plus 日抛 成品 upi codex rt gpt" },
+    "s16-G89780272": { cat: "chatgpt-account", sub: "chatgpt-card", title: "Plus 独享质保15天", spec: "质保15天", keys: "plus 独享 成品 15天 codex gpt" },
+    "ld-lf1hdd": { cat: "chatgpt-account", sub: "chatgpt-card", title: "Plus 美区质保24h", spec: "质保24h", keys: "plus 美区 成品 24h 实卡 codex gpt" },
+    "s16-G73369811": { cat: "chatgpt-account", sub: "chatgpt-card", title: "Plus 独享质保30天", spec: "质保30天", keys: "plus 独享 成品 30天 codex gpt" },
+    "ld-9tv0mo": { cat: "chatgpt-account", sub: "chatgpt-card", title: "Plus 越南实卡成品号", spec: "越南实卡", keys: "plus 越南 实卡 成品 gpt" },
+    "ld-3w93w9": { cat: "chatgpt-account", sub: "chatgpt-card", title: "Plus 日区实卡成品号", spec: "日区实卡", keys: "plus 日区 实卡 成品 codex gpt" },
+    "ld-utd3gg": { cat: "chatgpt-account", sub: "chatgpt-card", title: "Plus 美区实卡成品号", spec: "美区实卡", keys: "plus 美区 实卡 成品 codex gpt" },
+    "ld-yypyfo": { cat: "chatgpt-account", sub: "chatgpt-card", title: "Plus 正规秒充成品号", spec: "秒充发货", keys: "plus 秒充 成品 gpt" },
+    "ld-dfwb2i": { cat: "chatgpt-recharge", sub: "chatgpt-recharge", title: "ChatGPT Go 埃及直充", spec: "Go月卡", keys: "chatgpt go 埃及 直充 代充 gpt" },
+    "ld-u5anka": { cat: "chatgpt-recharge", sub: "chatgpt-recharge", title: "Plus 半价充值卡密", spec: "半价卡密", keys: "plus 半价 卡密 自助 原号代充 gpt" },
+    "ld-m56yb7": { cat: "chatgpt-recharge", sub: "chatgpt-recharge", title: "Plus 菲区原号直充", spec: "菲区月卡", keys: "plus 菲区 原号 直充 代充 gpt" },
+    "ld-z77het": { cat: "chatgpt-recharge", sub: "chatgpt-recharge", title: "Plus 渠道直充卡密", spec: "30天质保", keys: "plus 直充 卡密 原号代充 开票 gpt" },
+    "ld-dazaw1": { cat: "chatgpt-recharge", sub: "chatgpt-pro", title: "Pro 5x 渠道直充卡密", spec: "Pro 5x", keys: "pro 5x 直充 卡密 gpt chatgpt" },
+    "s16-G65673516": { cat: "chatgpt-recharge", sub: "chatgpt-pro", title: "Pro 100 菲区CDK", spec: "菲区CDK", keys: "pro 100 5x 菲区 cdk 秒充 gpt" },
+    "ld-8wkr0k": { cat: "chatgpt-recharge", sub: "chatgpt-pro", title: "Pro 200 菲区原号直充", spec: "Pro 200", keys: "pro 200 菲区 原号 直充 gpt" },
+    "s16-G94794700": { cat: "gemini", sub: "gemini-student", title: "Gemini 学生 Plus 卡密", spec: "学生卡密", keys: "gemini 学生 plus 卡密" },
+    "s16-G97418451": { cat: "gemini", sub: "gemini-pro", title: "Gemini Pro 原号代充", spec: "iOS渠道", keys: "gemini pro 20刀 原号代充 ios" },
+    "ld-fk0tlq": { cat: "gemini", sub: "gemini-pro", title: "Gemini Pro iOS代充", spec: "iOS自助", keys: "gemini pro ios 自助 代充" },
+    "ld-ggfwn0": { cat: "gemini", sub: "gemini-pro", title: "Gemini Pro 20刀直充", spec: "20刀直充", keys: "gemini ai pro 20刀 直充" },
+    "ld-hcs39q": { cat: "gemini", sub: "gemini-ultra", title: "Google AI Ultra 5X 直充", spec: "Ultra 5X", keys: "gemini google ultra 5x 直充 ios" },
+    "ld-hi3q2z": { cat: "gemini", sub: "gemini-ultra", title: "Gemini Ultra 20X直充", spec: "Ultra 20X", keys: "gemini ultra 20x 旗舰 直充" },
+    "ld-7v2sfk": { cat: "claude", sub: "claude-plain", title: "Claude Outlook 普号", spec: "Outlook普号", keys: "claude outlook 普号" },
+    "ld-8pei7c": { cat: "claude", sub: "claude-plain", title: "Claude 满月Gmail", spec: "满月Gmail", keys: "claude gmail 满月 成品" },
+    "s16-G62470903": { cat: "claude", sub: "claude-verified", title: "Claude 过验普号", spec: "过验普号", keys: "claude 过验 普号 outlook" },
+    "ld-w6nx50": { cat: "claude", sub: "claude-verified", title: "Claude 过KYC普号", spec: "过KYC", keys: "claude kyc persona 普号 outlook" },
+    "ld-d55xbi": { cat: "claude", sub: "claude-pro", title: "Claude Pro 成品月卡", spec: "美区月卡", keys: "claude pro 20刀 成品 月卡 ccpro" },
+    "s16-G66788518": { cat: "claude", sub: "claude-pro", title: "Claude Pro 美区独享成品", spec: "美区独享", keys: "claude pro 美区 独享 ccpro" },
+    "ld-m5u08n": { cat: "grok", sub: "grok-plain", title: "Grok 长效稳定普号", spec: "长效普号", keys: "grok 普号 微软" },
+    "ld-zhuw4s": { cat: "grok", sub: "grok-plus", title: "Grok Plus + 蓝V 月卡", spec: "Plus蓝V", keys: "grok plus 蓝v 月卡" },
+    "ld-93k1zl": { cat: "grok", sub: "grok-premium", title: "Grok Premium 4X 月卡", spec: "4X月卡", keys: "grok premium 4x 月卡 蓝v bot" },
+    "s16-G46023090": { cat: "team", sub: "team-solo", title: "Team 1X 独享席位", spec: "独享不踢", keys: "team 1x 席位 车头" },
+    "s16-G87825850": { cat: "team", sub: "team-biz", title: "Team 商业子席位", spec: "商业子席", keys: "team 商业 子席位" },
+    "ld-4ugsxn": { cat: "team", sub: "team-10x", title: "Team 10x 席位（新车）", spec: "10x新车", keys: "team 10x 席位 新车" },
+    "s16-G99001373": { cat: "muse", sub: "muse-boost", title: "Muse 助力卡密（1次）", spec: "1次", keys: "muse 助力 卡密 1次 10亿" },
+    "s16-G86844650": { cat: "muse", sub: "muse-account", title: "Muse 10亿词元成品号", spec: "10亿词元", keys: "muse 成品 10亿" },
+    "s16-G44596000": { cat: "muse", sub: "muse-boost", title: "Muse 助力卡密（30次）", spec: "30次", keys: "muse 助力 卡密 30次 300亿" },
+    "s16-G70032947": { cat: "muse", sub: "muse-account", title: "Muse 310亿典藏老号", spec: "310亿老号", keys: "muse 310亿 典藏 老号" },
+    "ld-f976di": { cat: "email", sub: "email-outlook", title: "Outlook 邮箱普号", spec: "Outlook", keys: "outlook 邮箱" },
+    "ld-noi06j": { cat: "email", sub: "email-outlook", title: "Outlook 长效邮箱", spec: "含RT", keys: "outlook 长效 邮箱 rt refreshtoken" },
+    "s16-G58846046": { cat: "email", sub: "email-gmail", title: "美区 Gmail 带2FA", spec: "带2FA", keys: "gmail 美区 2fa 邮箱" },
+    "s16-G49137624": { cat: "email", sub: "email-gmail", title: "Gmail 主推号", spec: "2FA辅邮", keys: "gmail 主推 2fa 辅邮 邮箱" },
+    "s16-G50851899": { cat: "email", sub: "email-gmail", title: "美区 Gmail 反重力普号", spec: "反重力", keys: "gmail 反重力 2fa rt 邮箱" },
   };
 
   const state = {
-    cat: "featured",
+    brand: "featured",
+    subtype: "all",
+    store: "all",
     query: "",
     activeHit: 0,
+    manual: "account",
+    detailId: "",
   };
 
   let products = [];
 
-  function $(id) {
-    return document.getElementById(id);
-  }
+  function $(id) { return document.getElementById(id); }
 
   function escapeHtml(text) {
     return String(text)
@@ -135,37 +220,149 @@
     return "chatgpt-account";
   }
 
+  function brandOf(cat) {
+    if (cat === "chatgpt-account" || cat === "chatgpt-recharge") return "chatgpt";
+    return cat;
+  }
+
+  function detectSubtype(item, cat) {
+    const raw = ((item.title || "") + " " + (item.category || "") + " " + (item.delivery || "")).toLowerCase();
+    if (cat === "chatgpt-account" || cat === "chatgpt-recharge") {
+      if (/pro\s*\d|pro\s*5x|pro100|pro200|pro 5x/.test(raw) || /\bpro\b/.test(raw) && !/plus/.test(raw)) return "chatgpt-pro";
+      if (/资格|日抛/.test(raw)) return "chatgpt-trial";
+      if (cat === "chatgpt-recharge" || item.delivery === "原号代充") return "chatgpt-recharge";
+      return "chatgpt-card";
+    }
+    if (cat === "gemini") {
+      if (/ultra/.test(raw)) return "gemini-ultra";
+      if (/学生/.test(raw)) return "gemini-student";
+      return "gemini-pro";
+    }
+    if (cat === "claude") {
+      if (/pro|ccpro/.test(raw)) return "claude-pro";
+      if (/kyc|过验|已过|persona/.test(raw)) return "claude-verified";
+      return "claude-plain";
+    }
+    if (cat === "grok") {
+      if (/premium|4x/.test(raw)) return "grok-premium";
+      if (/plus|蓝v/.test(raw)) return "grok-plus";
+      return "grok-plain";
+    }
+    if (cat === "team") {
+      if (/10x/.test(raw)) return "team-10x";
+      if (/商业/.test(raw)) return "team-biz";
+      return "team-solo";
+    }
+    if (cat === "muse") return item.delivery === "助力卡密" || /助力|卡密/.test(raw) ? "muse-boost" : "muse-account";
+    if (cat === "email") return /gmail|谷歌/.test(raw) ? "email-gmail" : "email-outlook";
+    return item.delivery || "all";
+  }
+
+  function storeLabel(item) { return item.store === "16688" ? "16688" : "链动小铺"; }
+  function storeClass(item) { return item.store === "16688" ? "s16" : "ld"; }
+
+  function factList(item) {
+    const raw = String(item.title || "");
+    const facts = [];
+    facts.push("交付方式：" + (item.delivery || "以商品页为准"));
+    facts.push("下单店铺：" + storeLabel(item));
+    const checks = [
+      [/美区/, "标题标注地区：美区"],
+      [/日区/, "标题标注地区：日区"],
+      [/越南/, "标题标注地区：越南"],
+      [/菲区|菲律宾/, "标题标注地区：菲区"],
+      [/埃及/, "标题标注地区：埃及"],
+      [/瑞典/, "标题标注地区：瑞典"],
+      [/智利/, "标题标注地区：智利"],
+      [/欧盟/, "标题标注地区：欧盟"],
+      [/iOS|IOS/, "标题标注渠道：iOS"],
+      [/独享/, "标题标注：独享"],
+      [/账密|账号\+密码|帐密|张密/, "标题包含：账密"],
+      [/2FA|2fa/, "标题包含：2FA"],
+      [/\bRT\b|refreshToken|refresh/, "标题包含：RT"],
+      [/Codex|codex/, "标题包含：Codex"],
+      [/可开票|可开发票/, "标题标注：可开票"],
+      [/不是成品号|充你的号|自己的号/, "标题说明：充到你自己的账号"],
+    ];
+    checks.forEach(function (pair) {
+      if (pair[0].test(raw)) facts.push(pair[1]);
+    });
+    const warranty = raw.match(/质保[^，。|｜\]】\s]{0,16}/);
+    if (warranty) facts.push("标题质保原文：" + warranty[0]);
+    facts.push("店铺原标题：" + raw);
+    return facts;
+  }
+
+  function usageSteps(item) {
+    const delivery = item.delivery || "";
+    if (delivery === "原号代充") {
+      return [
+        "打开商品页，确认这是充到你自己账号的代充或卡密，不是成品号。",
+        "按商品页说明提交账号，或使用卡密自助激活。",
+        "到账后登录原账号，确认会员状态和到期时间。",
+      ];
+    }
+    if (delivery === "Team 席位") {
+      return [
+        "打开商品页，确认席位类型和需要提交的邮箱。",
+        "按发货或页面说明接受邀请，加入对应工作空间。",
+        "确认席位可用；到期与掉席处理以商品页为准。",
+      ];
+    }
+    if (delivery === "助力卡密") {
+      return [
+        "下单后按店铺发货页获取卡密。",
+        "按商品页说明使用助力卡密。",
+        "留意标题中的号池数量提示，异常时带订单号到该店订单页联系本店。",
+      ];
+    }
+    if (delivery === "邮箱账号") {
+      return [
+        "下单后按发货信息登录邮箱。",
+        "如标题写明 2FA 或 RT，按发货内容完成验证。",
+        "验收后尽快修改密码，并保存订单号。",
+      ];
+    }
+    return [
+      "打开商品页，核对标题中的交付内容和质保。",
+      "下单后按发货信息登录，核对账号、密码及标题写明的 2FA、邮箱或 RT。",
+      "验收后尽快修改密码；质保范围以商品页为准。",
+    ];
+  }
+
   function enrich(item) {
     const curated = CURATED_MAP[item.id];
     const cat = curated ? curated.cat : detectCat(item);
     const title = curated ? curated.title : cleanFallback(item.title);
     const spec = curated ? curated.spec : item.delivery || "";
-    const badge = curated ? curated.badge : item.delivery || "在售";
+    const subtype = curated ? curated.sub : detectSubtype(item, cat);
+    const delivery = item.delivery || "";
     const hay = [
       title,
       spec,
-      badge,
       item.title,
       item.category,
       item.delivery,
       item.storeName,
       item.brand,
-      item.stock,
       item.id,
       curated ? curated.keys : "",
-      CAT_LABEL[cat] || "",
       item.store === "liandong" ? "链动 链动小铺 链动店" : "16688 16688店",
-      cat.indexOf("chatgpt") === 0 ? "gpt chatgpt openai plus" : "",
+      cat.indexOf("chatgpt") === 0 ? "gpt chatgpt openai" : "",
       cat === "email" ? "邮箱 gmail outlook" : "",
     ]
       .join(" ")
       .toLowerCase();
     return Object.assign({}, item, {
       cat: cat,
-      badge: badge,
+      brandKey: brandOf(cat),
+      subtype: subtype,
+      delivery: delivery,
       displayTitle: title,
       spec: spec,
       hay: hay,
+      facts: factList(item),
+      steps: usageSteps({ delivery: delivery }),
     });
   }
 
@@ -177,102 +374,142 @@
     });
   }
 
-  function searchHits(query) {
-    return products.filter(function (item) {
-      return matchesQuery(item, query);
-    });
+  function inStore(item) {
+    return state.store === "all" || item.store === state.store;
+  }
+
+  function featuredItems() {
+    return FEATURED_IDS.map(function (id) {
+      return products.find(function (item) { return item.id === id; });
+    }).filter(Boolean);
+  }
+
+  function brandScope(storeKey) {
+    let list;
+    if (state.brand === "featured") list = featuredItems();
+    else if (state.brand === "all") list = products.slice();
+    else list = products.filter(function (item) { return item.brandKey === state.brand; });
+    if (storeKey && storeKey !== "all") list = list.filter(function (item) { return item.store === storeKey; });
+    else if (!storeKey) list = list.filter(inStore);
+    return list;
+  }
+
+  function scopedProducts() {
+    return brandScope();
+  }
+
+  function matchesSubtype(item) {
+    if (state.subtype === "all") return true;
+    if (state.brand === "all") return item.delivery === state.subtype;
+    return item.subtype === state.subtype;
   }
 
   function visibleProducts() {
-    if (state.cat === "featured") {
-      return FEATURED_IDS.map(function (id) {
-        return products.find(function (item) {
-          return item.id === id;
-        });
-      }).filter(Boolean);
-    }
-    if (state.cat === "all") return products.slice();
-    return products.filter(function (item) {
-      return item.cat === state.cat;
-    });
+    return scopedProducts().filter(matchesSubtype);
   }
 
-  function cardHtml(item) {
+  function searchHits(query) {
+    return products.filter(function (item) { return matchesQuery(item, query); });
+  }
+
+  function countBrand(key) {
+    let list;
+    if (key === "featured") list = featuredItems();
+    else if (key === "all") list = products.slice();
+    else list = products.filter(function (item) { return item.brandKey === key; });
+    return list.filter(inStore).length;
+  }
+
+  function showSubtypes() {
+    return state.brand !== "featured";
+  }
+
+  function rowHtml(item) {
+    const spec = [item.delivery, item.spec].filter(Boolean).join(" · ");
     return (
-      '<a class="product-card" id="product-' +
-      escapeHtml(item.id) +
-      '" href="' +
-      escapeHtml(item.url) +
-      '" target="_blank" rel="noopener noreferrer" data-id="' +
-      escapeHtml(item.id) +
-      '">' +
-      '<div class="card-top"><span class="badge">' +
-      escapeHtml(item.badge) +
-      '</span><span class="stock"><i aria-hidden="true"></i>' +
-      escapeHtml(item.stock || "在售") +
-      "</span></div>" +
-      "<h3>" +
-      escapeHtml(item.displayTitle) +
-      "</h3>" +
-      '<p class="spec">' +
-      escapeHtml(item.spec) +
-      " · " +
-      escapeHtml(item.storeName) +
-      "</p>" +
-      '<div class="card-foot"><span class="price">' +
-      formatPrice(item.price) +
-      '</span><span class="buy">去下单 →</span></div></a>'
+      '<div class="product-row" id="product-' + escapeHtml(item.id) + '" data-id="' + escapeHtml(item.id) + '">' +
+      '<a class="row-link" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' +
+      '<span class="store-tag ' + storeClass(item) + '">' + escapeHtml(storeLabel(item)) + "</span>" +
+      '<span class="row-main"><span class="row-title">' + escapeHtml(item.displayTitle) +
+      '</span><span class="row-spec">' + escapeHtml(spec) + "</span></span>" +
+      '<span class="row-price">' + formatPrice(item.price) + "</span></a>" +
+      '<button class="row-info" type="button" data-detail="' + escapeHtml(item.id) + '">说明</button></div>'
     );
   }
 
-  function countFor(key) {
-    if (key === "featured") return FEATURED_IDS.length;
-    if (key === "all") return products.length;
-    return products.filter(function (item) {
-      return item.cat === key;
-    }).length;
+  function renderStoreLinks() {
+    const ld = products.filter(function (item) { return item.store === "liandong"; }).length;
+    const s16 = products.filter(function (item) { return item.store === "16688"; }).length;
+    if ($("store-count-ld")) $("store-count-ld").textContent = ld + " 款";
+    if ($("store-count-16")) $("store-count-16").textContent = s16 + " 款";
   }
 
-  function renderTabs() {
-    const row = $("tab-row");
-    if (!row) return;
-    row.innerHTML = CATEGORIES.map(function (cat) {
-      const count = countFor(cat.key);
-      const label = cat.key === "featured" ? cat.label : cat.label + " (" + count + ")";
-      return (
-        '<button class="tab-btn" type="button" data-cat="' +
-        cat.key +
-        '" aria-pressed="' +
-        (state.cat === cat.key ? "true" : "false") +
-        '">' +
-        escapeHtml(label) +
-        "</button>"
-      );
-    }).join("");
+  function renderFilters() {
+    const catRow = $("cat-row");
+    const subRow = $("sub-row");
+    const storeSwitch = $("store-switch");
+    if (catRow) {
+      catRow.innerHTML = BRANDS.map(function (brand) {
+        return (
+          '<button class="chip" type="button" data-brand="' + brand.key + '" aria-pressed="' +
+          (state.brand === brand.key ? "true" : "false") + '">' +
+          escapeHtml(brand.label + " (" + countBrand(brand.key) + ")") + "</button>"
+        );
+      }).join("");
+    }
+    if (storeSwitch) {
+      storeSwitch.innerHTML = STORES.map(function (store) {
+        const count = brandScope(store.key).filter(matchesSubtype).length;
+        return (
+          '<button type="button" data-store-filter="' + store.key + '" aria-pressed="' +
+          (state.store === store.key ? "true" : "false") + '">' +
+          escapeHtml(store.label) + " <em>" + count + "</em></button>"
+        );
+      }).join("");
+    }
+    if (subRow) {
+      const open = showSubtypes();
+      subRow.hidden = !open;
+      if (!open) {
+        state.subtype = "all";
+        subRow.innerHTML = "";
+        return;
+      }
+      const options = SUBTYPES[state.brand] || SUBTYPES.all;
+      const scope = scopedProducts();
+      const present = {};
+      scope.forEach(function (item) {
+        const key = state.brand === "all" ? item.delivery : item.subtype;
+        if (key) present[key] = (present[key] || 0) + 1;
+      });
+      const visible = options.filter(function (item) {
+        return item.key === "all" || present[item.key];
+      });
+      if (state.subtype !== "all" && !present[state.subtype]) state.subtype = "all";
+      subRow.innerHTML = visible.map(function (item) {
+        const count = item.key === "all" ? scope.length : present[item.key];
+        return (
+          '<button class="chip" type="button" data-subtype="' + item.key + '" aria-pressed="' +
+          (state.subtype === item.key ? "true" : "false") + '">' +
+          escapeHtml(item.label + " (" + count + ")") + "</button>"
+        );
+      }).join("");
+    }
   }
 
   function renderCatalog() {
-    const grid = $("product-grid");
-    if (!grid) return;
-    const list = visibleProducts();
-    grid.innerHTML = list.map(cardHtml).join("");
-    const count = $("match-count");
-    if (count) {
-      if (state.cat === "featured") count.textContent = "当前展示 " + list.length + " 款主打，全站共 " + products.length + " 款可搜索。";
-      else count.textContent = "当前显示 " + list.length + " / " + products.length + " 款在售商品";
-    }
-    const empty = $("empty-state");
-    if (empty) empty.classList.toggle("is-visible", list.length === 0);
-    const expand = $("expand-all");
-    if (expand) expand.hidden = state.cat !== "featured";
-    const title = $("catalog-title");
-    if (title) {
-      const current = CATEGORIES.find(function (cat) {
-        return cat.key === state.cat;
-      });
-      title.textContent = current ? current.label : "精选主打";
-    }
-    renderTabs();
+    const root = $("product-list");
+    if (!root) return;
+    const list = visibleProducts().slice().sort(function (a, b) {
+      if (state.brand === "featured") return FEATURED_IDS.indexOf(a.id) - FEATURED_IDS.indexOf(b.id);
+      return a.price - b.price;
+    });
+    root.innerHTML = list.map(rowHtml).join("");
+    root.classList.toggle("is-split", list.length > 1);
+    const current = BRANDS.find(function (brand) { return brand.key === state.brand; });
+    if ($("list-title")) $("list-title").textContent = current ? current.label : "精选";
+    if ($("empty-state")) $("empty-state").classList.toggle("is-visible", list.length === 0);
+    renderFilters();
   }
 
   function renderSearchPanel(query) {
@@ -287,30 +524,23 @@
     const hits = searchHits(q);
     panel.hidden = false;
     if (!hits.length) {
-      panel.innerHTML = '<p class="search-empty">没有匹配商品。试试 ChatGPT Plus、Claude Pro、成品、代充、Team、16688 或链动。</p>';
+      panel.innerHTML = '<p class="search-empty">没有匹配商品。试试 ChatGPT Plus、Claude Pro、Gemini、Team、16688 或链动小铺。</p>';
       return;
     }
     if (state.activeHit >= hits.length) state.activeHit = 0;
-    panel.innerHTML = hits
-      .map(function (item, index) {
+    panel.innerHTML =
+      '<p class="search-head">找到 ' + hits.length + " 款 · 点击直达对应店铺下单</p>" +
+      hits.map(function (item, index) {
+        const spec = [item.delivery, item.spec].filter(Boolean).join(" · ");
         return (
-          '<a class="search-hit' +
-          (index === state.activeHit ? " is-active" : "") +
-          '" href="' +
-          escapeHtml(item.url) +
-          '" target="_blank" rel="noopener noreferrer">' +
-          "<div><p class=\"search-hit-title\">" +
-          escapeHtml(item.displayTitle) +
-          '</p><p class="search-hit-meta">' +
-          escapeHtml(CAT_LABEL[item.cat] || item.category) +
-          " · " +
-          escapeHtml(item.storeName) +
-          '</p></div><span class="search-hit-price">' +
-          formatPrice(item.price) +
-          '</span><span class="search-hit-buy">去下单 →</span></a>'
+          '<a class="search-hit' + (index === state.activeHit ? " is-active" : "") +
+          '" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="store-tag ' + storeClass(item) + '">' + escapeHtml(storeLabel(item)) + "</span>" +
+          "<span><p class=\"search-hit-title\">" + escapeHtml(item.displayTitle) +
+          '</p><p class="search-hit-meta">' + escapeHtml(spec) +
+          '</p></span><span class="search-hit-price">' + formatPrice(item.price) + "</span></a>"
         );
-      })
-      .join("");
+      }).join("");
   }
 
   function openTopMatch() {
@@ -329,23 +559,70 @@
     renderSearchPanel(query);
   }
 
+  function renderManual() {
+    const tabs = $("manual-tabs");
+    const panel = $("manual-panel");
+    if (!tabs || !panel) return;
+    const keys = ["account", "recharge", "team", "stores"];
+    tabs.innerHTML = keys.map(function (key) {
+      return (
+        '<button class="chip" type="button" data-manual="' + key + '" aria-pressed="' +
+        (state.manual === key ? "true" : "false") + '">' + escapeHtml(MANUAL[key].title) + "</button>"
+      );
+    }).join("");
+    const current = MANUAL[state.manual] || MANUAL.account;
+    panel.innerHTML =
+      "<h3>" + escapeHtml(current.title) + "</h3><ul>" +
+      current.items.map(function (line) { return "<li>" + escapeHtml(line) + "</li>"; }).join("") +
+      "</ul>";
+  }
+
+  function closeDrawer() {
+    const root = $("drawer");
+    if (!root) return;
+    root.hidden = true;
+    state.detailId = "";
+    document.body.style.overflow = "";
+  }
+
+  function openDrawer(id) {
+    const item = products.find(function (entry) { return entry.id === id; });
+    const root = $("drawer");
+    const body = $("drawer-body");
+    const cta = $("drawer-cta");
+    if (!item || !root || !body || !cta) return;
+    state.detailId = id;
+    $("drawer-title").textContent = item.displayTitle;
+    $("drawer-store").className = "store-tag " + storeClass(item);
+    $("drawer-store").textContent = storeLabel(item);
+    body.innerHTML =
+      '<div class="drawer-meta"><span class="drawer-chip">' + escapeHtml(item.category || "") +
+      '</span><span class="drawer-chip">' + escapeHtml(item.delivery || "") + "</span></div>" +
+      '<p class="drawer-price">' + formatPrice(item.price) + "</p>" +
+      "<h3>商品详细说明</h3><ul>" +
+      item.facts.map(function (line) { return "<li>" + escapeHtml(line) + "</li>"; }).join("") +
+      "</ul><h3>使用步骤</h3><ol>" +
+      item.steps.map(function (line) { return "<li>" + escapeHtml(line) + "</li>"; }).join("") +
+      '</ol><p class="drawer-note">实时库存、价格和质保以店铺商品页为准。售后请在对应下单店铺订单页联系本店客服。</p>';
+    cta.innerHTML =
+      '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">前往' +
+      escapeHtml(storeLabel(item)) + "下单 →</a>";
+    root.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
   function showToast(message) {
     const toast = $("toast");
     if (!toast) return;
     toast.hidden = false;
     toast.textContent = message;
     window.clearTimeout(showToast.timer);
-    showToast.timer = window.setTimeout(function () {
-      toast.hidden = true;
-    }, 2200);
+    showToast.timer = window.setTimeout(function () { toast.hidden = true; }, 2200);
   }
 
   async function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
-      try {
-        await navigator.clipboard.writeText(text);
-        return;
-      } catch (error) {}
+      try { await navigator.clipboard.writeText(text); return; } catch (error) {}
     }
     const input = document.createElement("textarea");
     input.value = text;
@@ -381,12 +658,14 @@
   }
 
   function locateProduct(id) {
-    state.cat = "all";
+    state.brand = "all";
+    state.subtype = "all";
+    state.store = "all";
     renderCatalog();
-    const card = document.getElementById("product-" + id);
-    if (card) {
-      card.classList.add("is-target");
-      card.scrollIntoView({ behavior: "smooth", block: "center" });
+    const row = document.getElementById("product-" + id);
+    if (row) {
+      row.classList.add("is-target");
+      row.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   }
 
@@ -397,24 +676,57 @@
   }
 
   function bindHome() {
-    $("tab-row") &&
-      $("tab-row").addEventListener("click", function (event) {
-        const btn = event.target.closest("[data-cat]");
-        if (!btn) return;
-        state.cat = btn.getAttribute("data-cat");
+    document.body.addEventListener("click", function (event) {
+      const detailBtn = event.target.closest("[data-detail]");
+      if (detailBtn) {
+        event.preventDefault();
+        event.stopPropagation();
+        openDrawer(detailBtn.getAttribute("data-detail"));
+        return;
+      }
+      if (event.target.closest("[data-close-drawer]")) {
+        closeDrawer();
+        return;
+      }
+      const brandBtn = event.target.closest("[data-brand]");
+      if (brandBtn) {
+        state.brand = brandBtn.getAttribute("data-brand");
+        state.subtype = "all";
         renderCatalog();
-      });
-    $("expand-all") &&
-      $("expand-all").addEventListener("click", function () {
-        state.cat = "all";
+        return;
+      }
+      const storeBtn = event.target.closest("[data-store-filter]");
+      if (storeBtn) {
+        state.store = storeBtn.getAttribute("data-store-filter");
         renderCatalog();
-        $("catalog") && $("catalog").scrollIntoView({ behavior: "smooth", block: "start" });
-      });
+        return;
+      }
+      const subtypeBtn = event.target.closest("[data-subtype]");
+      if (subtypeBtn) {
+        state.subtype = subtypeBtn.getAttribute("data-subtype");
+        renderCatalog();
+        return;
+      }
+      const manualBtn = event.target.closest("[data-manual]");
+      if (manualBtn) {
+        state.manual = manualBtn.getAttribute("data-manual");
+        renderManual();
+        return;
+      }
+      const hot = event.target.closest("[data-hot]");
+      if (hot) {
+        applyQuery(hot.getAttribute("data-hot"));
+        $("hero-search") && $("hero-search").focus();
+        return;
+      }
+      if (!event.target.closest(".search-shell")) {
+        const panel = $("search-panel");
+        if (panel) panel.hidden = true;
+      }
+    });
     const input = $("hero-search");
     if (input) {
-      input.addEventListener("input", function () {
-        applyQuery(input.value);
-      });
+      input.addEventListener("input", function () { applyQuery(input.value); });
       input.addEventListener("focus", function () {
         if (input.value.trim()) renderSearchPanel(input.value);
       });
@@ -424,22 +736,11 @@
         event.preventDefault();
         openTopMatch();
       });
-    document.querySelectorAll("[data-hot]").forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        applyQuery(chip.getAttribute("data-hot"));
-        input && input.focus();
-      });
-    });
-    document.body.addEventListener("click", function (event) {
-      if (!event.target.closest(".search-shell") && !event.target.closest("[data-hot]")) {
-        const panel = $("search-panel");
-        if (panel) panel.hidden = true;
-      }
-    });
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape") {
         const panel = $("search-panel");
         if (panel) panel.hidden = true;
+        closeDrawer();
       }
       if (event.key === "Enter" && document.activeElement === input) {
         event.preventDefault();
@@ -465,7 +766,9 @@
   async function initHome() {
     const catalog = await loadCatalog();
     products = (catalog.items || []).map(enrich);
+    renderStoreLinks();
     renderCatalog();
+    renderManual();
     bindHome();
     const params = new URLSearchParams(window.location.search);
     if (params.get("q")) applyQuery(params.get("q"));
@@ -474,7 +777,7 @@
   }
 
   bindChrome();
-  if ($("product-grid")) {
+  if ($("product-list")) {
     initHome().catch(function () {
       const empty = $("empty-state");
       if (empty) {
