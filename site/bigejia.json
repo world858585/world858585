@@ -1,8 +1,11 @@
 {
   "schema": "bigejia.v1",
+  "format": "bigejia.v1",
+  "name": "佩佩AI《代理码1212》",
   "shopName": "佩佩AI《代理码1212》",
   "shopUrl": "https://peipeiai.cc/",
   "agentCode": "1212",
+  "currency": "CNY",
   "updatedAt": "2026-12-24T03:28:00Z",
   "items": [
     {
@@ -12,7 +15,10 @@
       "price": 1562.5,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/hi3q2z",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-hi3q2z",
+      "storeUrl": "https://wzyp.cn/item/hi3q2z",
+      "buyUrl": "https://wzyp.cn/item/hi3q2z",
       "store": "链动小铺"
     },
     {
@@ -22,7 +28,10 @@
       "price": 78.75,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/u5anka",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-u5anka",
+      "storeUrl": "https://wzyp.cn/item/u5anka",
+      "buyUrl": "https://wzyp.cn/item/u5anka",
       "store": "链动小铺"
     },
     {
@@ -32,7 +41,10 @@
       "price": 134.88,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/m56yb7",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-m56yb7",
+      "storeUrl": "https://wzyp.cn/item/m56yb7",
+      "buyUrl": "https://wzyp.cn/item/m56yb7",
       "store": "链动小铺"
     },
     {
@@ -42,7 +54,10 @@
       "price": 43.63,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/dfwb2i",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-dfwb2i",
+      "storeUrl": "https://wzyp.cn/item/dfwb2i",
+      "buyUrl": "https://wzyp.cn/item/dfwb2i",
       "store": "链动小铺"
     },
     {
@@ -52,7 +67,10 @@
       "price": 800,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/hcs39q",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-hcs39q",
+      "storeUrl": "https://wzyp.cn/item/hcs39q",
+      "buyUrl": "https://wzyp.cn/item/hcs39q",
       "store": "链动小铺"
     },
     {
@@ -62,7 +80,10 @@
       "price": 250,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/93k1zl",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-93k1zl",
+      "storeUrl": "https://wzyp.cn/item/93k1zl",
+      "buyUrl": "https://wzyp.cn/item/93k1zl",
       "store": "链动小铺"
     },
     {
@@ -72,7 +93,10 @@
       "price": 65,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/zhuw4s",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-zhuw4s",
+      "storeUrl": "https://wzyp.cn/item/zhuw4s",
+      "buyUrl": "https://wzyp.cn/item/zhuw4s",
       "store": "链动小铺"
     },
     {
@@ -82,7 +106,10 @@
       "price": 325,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/d55xbi",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-d55xbi",
+      "storeUrl": "https://wzyp.cn/item/d55xbi",
+      "buyUrl": "https://wzyp.cn/item/d55xbi",
       "store": "链动小铺"
     },
     {
@@ -92,7 +119,10 @@
       "price": 118.75,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/w6nx50",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-w6nx50",
+      "storeUrl": "https://wzyp.cn/item/w6nx50",
+      "buyUrl": "https://wzyp.cn/item/w6nx50",
       "store": "链动小铺"
     },
     {
@@ -102,7 +132,10 @@
       "price": 16.25,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/7v2sfk",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-7v2sfk",
+      "storeUrl": "https://wzyp.cn/item/7v2sfk",
+      "buyUrl": "https://wzyp.cn/item/7v2sfk",
       "store": "链动小铺"
     },
     {
@@ -112,7 +145,10 @@
       "price": 78.75,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/3w93w9",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-3w93w9",
+      "storeUrl": "https://wzyp.cn/item/3w93w9",
+      "buyUrl": "https://wzyp.cn/item/3w93w9",
       "store": "链动小铺"
     },
     {
@@ -122,7 +158,10 @@
       "price": 48.75,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/lf1hdd",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-lf1hdd",
+      "storeUrl": "https://wzyp.cn/item/lf1hdd",
+      "buyUrl": "https://wzyp.cn/item/lf1hdd",
       "store": "链动小铺"
     },
     {
@@ -132,7 +171,10 @@
       "price": 10,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/66sxzq",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-66sxzq",
+      "storeUrl": "https://wzyp.cn/item/66sxzq",
+      "buyUrl": "https://wzyp.cn/item/66sxzq",
       "store": "链动小铺"
     },
     {
@@ -142,7 +184,10 @@
       "price": 7.5,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/zbh5vo",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-zbh5vo",
+      "storeUrl": "https://wzyp.cn/item/zbh5vo",
+      "buyUrl": "https://wzyp.cn/item/zbh5vo",
       "store": "链动小铺"
     },
     {
@@ -152,7 +197,10 @@
       "price": 81.25,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/yypyfo",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-yypyfo",
+      "storeUrl": "https://wzyp.cn/item/yypyfo",
+      "buyUrl": "https://wzyp.cn/item/yypyfo",
       "store": "链动小铺"
     },
     {
@@ -162,7 +210,10 @@
       "price": 7.5,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/noi06j",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-noi06j",
+      "storeUrl": "https://wzyp.cn/item/noi06j",
+      "buyUrl": "https://wzyp.cn/item/noi06j",
       "store": "链动小铺"
     },
     {
@@ -172,7 +223,10 @@
       "price": 18.75,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/m5u08n",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-m5u08n",
+      "storeUrl": "https://wzyp.cn/item/m5u08n",
+      "buyUrl": "https://wzyp.cn/item/m5u08n",
       "store": "链动小铺"
     },
     {
@@ -182,7 +236,10 @@
       "price": 2.5,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/f976di",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-f976di",
+      "storeUrl": "https://wzyp.cn/item/f976di",
+      "buyUrl": "https://wzyp.cn/item/f976di",
       "store": "链动小铺"
     },
     {
@@ -192,7 +249,10 @@
       "price": 143.75,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/fk0tlq",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-fk0tlq",
+      "storeUrl": "https://wzyp.cn/item/fk0tlq",
+      "buyUrl": "https://wzyp.cn/item/fk0tlq",
       "store": "链动小铺"
     },
     {
@@ -202,7 +262,10 @@
       "price": 156.25,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/ggfwn0",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-ggfwn0",
+      "storeUrl": "https://wzyp.cn/item/ggfwn0",
+      "buyUrl": "https://wzyp.cn/item/ggfwn0",
       "store": "链动小铺"
     },
     {
@@ -212,7 +275,10 @@
       "price": 87.5,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/4ugsxn",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-4ugsxn",
+      "storeUrl": "https://wzyp.cn/item/4ugsxn",
+      "buyUrl": "https://wzyp.cn/item/4ugsxn",
       "store": "链动小铺"
     },
     {
@@ -222,7 +288,10 @@
       "price": 78.75,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/utd3gg",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-utd3gg",
+      "storeUrl": "https://wzyp.cn/item/utd3gg",
+      "buyUrl": "https://wzyp.cn/item/utd3gg",
       "store": "链动小铺"
     },
     {
@@ -232,7 +301,10 @@
       "price": 75,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/9tv0mo",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-9tv0mo",
+      "storeUrl": "https://wzyp.cn/item/9tv0mo",
+      "buyUrl": "https://wzyp.cn/item/9tv0mo",
       "store": "链动小铺"
     },
     {
@@ -242,7 +314,10 @@
       "price": 53.63,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/8pei7c",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-8pei7c",
+      "storeUrl": "https://wzyp.cn/item/8pei7c",
+      "buyUrl": "https://wzyp.cn/item/8pei7c",
       "store": "链动小铺"
     },
     {
@@ -252,7 +327,10 @@
       "price": 1225,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/8wkr0k",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-8wkr0k",
+      "storeUrl": "https://wzyp.cn/item/8wkr0k",
+      "buyUrl": "https://wzyp.cn/item/8wkr0k",
       "store": "链动小铺"
     },
     {
@@ -262,7 +340,10 @@
       "price": 762.5,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/dazaw1",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-dazaw1",
+      "storeUrl": "https://wzyp.cn/item/dazaw1",
+      "buyUrl": "https://wzyp.cn/item/dazaw1",
       "store": "链动小铺"
     },
     {
@@ -272,7 +353,10 @@
       "price": 143.75,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://wzyp.cn/item/z77het",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-ld-z77het",
+      "storeUrl": "https://wzyp.cn/item/z77het",
+      "buyUrl": "https://wzyp.cn/item/z77het",
       "store": "链动小铺"
     },
     {
@@ -282,7 +366,10 @@
       "price": 38.5,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://www.16688.com.cn/goods/G46023090",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-s16-G46023090",
+      "storeUrl": "https://www.16688.com.cn/goods/G46023090",
+      "buyUrl": "https://www.16688.com.cn/goods/G46023090",
       "store": "16688"
     },
     {
@@ -292,7 +379,10 @@
       "price": 15.35,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://www.16688.com.cn/goods/G49137624",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-s16-G49137624",
+      "storeUrl": "https://www.16688.com.cn/goods/G49137624",
+      "buyUrl": "https://www.16688.com.cn/goods/G49137624",
       "store": "16688"
     },
     {
@@ -302,7 +392,10 @@
       "price": 14.75,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://www.16688.com.cn/goods/G58846046",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-s16-G58846046",
+      "storeUrl": "https://www.16688.com.cn/goods/G58846046",
+      "buyUrl": "https://www.16688.com.cn/goods/G58846046",
       "store": "16688"
     },
     {
@@ -312,7 +405,10 @@
       "price": 41.25,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://www.16688.com.cn/goods/G50851899",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-s16-G50851899",
+      "storeUrl": "https://www.16688.com.cn/goods/G50851899",
+      "buyUrl": "https://www.16688.com.cn/goods/G50851899",
       "store": "16688"
     },
     {
@@ -322,17 +418,23 @@
       "price": 18.13,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://www.16688.com.cn/goods/G70032947",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-s16-G70032947",
+      "storeUrl": "https://www.16688.com.cn/goods/G70032947",
+      "buyUrl": "https://www.16688.com.cn/goods/G70032947",
       "store": "16688"
     },
     {
       "id": "s16-G87825850",
       "title": "team（商业版） 子号标准席位",
       "category": "OpenAI Team 席位",
-      "price": 60.0,
+      "price": 60,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://www.16688.com.cn/goods/G87825850",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-s16-G87825850",
+      "storeUrl": "https://www.16688.com.cn/goods/G87825850",
+      "buyUrl": "https://www.16688.com.cn/goods/G87825850",
       "store": "16688"
     },
     {
@@ -342,7 +444,10 @@
       "price": 23.75,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://www.16688.com.cn/goods/G25508255",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-s16-G25508255",
+      "storeUrl": "https://www.16688.com.cn/goods/G25508255",
+      "buyUrl": "https://www.16688.com.cn/goods/G25508255",
       "store": "16688"
     },
     {
@@ -352,7 +457,10 @@
       "price": 0.44,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://www.16688.com.cn/goods/G86844650",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-s16-G86844650",
+      "storeUrl": "https://www.16688.com.cn/goods/G86844650",
+      "buyUrl": "https://www.16688.com.cn/goods/G86844650",
       "store": "16688"
     },
     {
@@ -362,7 +470,10 @@
       "price": 3.75,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://www.16688.com.cn/goods/G44596000",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-s16-G44596000",
+      "storeUrl": "https://www.16688.com.cn/goods/G44596000",
+      "buyUrl": "https://www.16688.com.cn/goods/G44596000",
       "store": "16688"
     },
     {
@@ -372,7 +483,10 @@
       "price": 0.13,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://www.16688.com.cn/goods/G99001373",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-s16-G99001373",
+      "storeUrl": "https://www.16688.com.cn/goods/G99001373",
+      "buyUrl": "https://www.16688.com.cn/goods/G99001373",
       "store": "16688"
     },
     {
@@ -382,7 +496,10 @@
       "price": 39.85,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://www.16688.com.cn/goods/G89780272",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-s16-G89780272",
+      "storeUrl": "https://www.16688.com.cn/goods/G89780272",
+      "buyUrl": "https://www.16688.com.cn/goods/G89780272",
       "store": "16688"
     },
     {
@@ -392,7 +509,10 @@
       "price": 68.75,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://www.16688.com.cn/goods/G73369811",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-s16-G73369811",
+      "storeUrl": "https://www.16688.com.cn/goods/G73369811",
+      "buyUrl": "https://www.16688.com.cn/goods/G73369811",
       "store": "16688"
     },
     {
@@ -402,47 +522,62 @@
       "price": 112.5,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://www.16688.com.cn/goods/G62470903",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-s16-G62470903",
+      "storeUrl": "https://www.16688.com.cn/goods/G62470903",
+      "buyUrl": "https://www.16688.com.cn/goods/G62470903",
       "store": "16688"
     },
     {
       "id": "s16-G66788518",
       "title": "Claude Pro  成品号【独享 ccpro】  美区",
       "category": "Claude 成品号",
-      "price": 325.0,
+      "price": 325,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://www.16688.com.cn/goods/G66788518",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-s16-G66788518",
+      "storeUrl": "https://www.16688.com.cn/goods/G66788518",
+      "buyUrl": "https://www.16688.com.cn/goods/G66788518",
       "store": "16688"
     },
     {
       "id": "s16-G97418451",
       "title": "Gemini Pro 20刀 【IOS渠道】【质保订阅30天】月套餐月卡【独享正价】(充你的号 不是成品号)^",
       "category": "Gemini 原号代充",
-      "price": 125.0,
+      "price": 125,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://www.16688.com.cn/goods/G97418451",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-s16-G97418451",
+      "storeUrl": "https://www.16688.com.cn/goods/G97418451",
+      "buyUrl": "https://www.16688.com.cn/goods/G97418451",
       "store": "16688"
     },
     {
       "id": "s16-G94794700",
       "title": "Gemini 学生  plus 卡密（1次）（成功率在70%-80%左右）可多次尝试-不过退回卡密",
       "category": "Gemini 原号代充",
-      "price": 85.0,
+      "price": 85,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://www.16688.com.cn/goods/G94794700",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-s16-G94794700",
+      "storeUrl": "https://www.16688.com.cn/goods/G94794700",
+      "buyUrl": "https://www.16688.com.cn/goods/G94794700",
       "store": "16688"
     },
     {
       "id": "s16-G65673516",
       "title": "GP【保证金两万有保障可开票】OpenAI Pro100 5x  🇵🇭菲律宾正价CDK秒冲24小时自助充值【质保订阅30天带账单】",
       "category": "ChatGPT 原号代充",
-      "price": 800.0,
+      "price": 800,
       "currency": "CNY",
       "inStock": true,
-      "url": "https://www.16688.com.cn/goods/G65673516",
+      "status": "in_stock",
+      "url": "https://peipeiai.cc/#product-s16-G65673516",
+      "storeUrl": "https://www.16688.com.cn/goods/G65673516",
+      "buyUrl": "https://www.16688.com.cn/goods/G65673516",
       "store": "16688"
     }
   ]

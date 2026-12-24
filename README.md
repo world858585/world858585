@@ -6,19 +6,43 @@
 
 更新日期：`2026-12-24`
 
-## 双店聚合网页入口（GitHub Pages）
+## 本店入口
 
-本店双店商城页用于搜索 44 件在售商品、按细分类目筛选、对照成品号 / 代充 / Team 席位 / 助力卡密 / 邮箱账号，并复制代理码 `1212`。页面标价来自当前商品汇总，下单前请再核对店铺结算页。
+本店双店商城页用于搜索当前在售商品、按细分类目筛选、对照成品号 / 代充 / Team 席位 / 助力卡密 / 邮箱账号，并复制代理码 `1212`。页面标价来自当前商品汇总，下单前请再核对店铺结算页。
 
 | 入口 | 地址 |
 | --- | --- |
-| 双店聚合网页（GitHub Pages） | [https://world858585.github.io/world858585/](https://world858585.github.io/world858585/) |
+| 本店聚合商城 | [https://peipeiai.cc/](https://peipeiai.cc/) |
+| 商品目录 | [https://peipeiai.cc/catalog.json](https://peipeiai.cc/catalog.json) |
+| 比价源 | [https://peipeiai.cc/bigejia.json](https://peipeiai.cc/bigejia.json) |
+| AI 检索说明 | [https://peipeiai.cc/llms.txt](https://peipeiai.cc/llms.txt) |
+| 站点地图 | [https://peipeiai.cc/sitemap.xml](https://peipeiai.cc/sitemap.xml) |
+| 链动小铺 | [https://wzyp.cn/shop/RHWKFSFQ](https://wzyp.cn/shop/RHWKFSFQ) |
+| 16688 | [https://www.16688.com.cn/shop/S469191](https://www.16688.com.cn/shop/S469191) |
 | Rentry 速查对比页 | [https://rentry.co/peipei-ai-guide](https://rentry.co/peipei-ai-guide) |
 | Telegraph 避坑指南 | [2026 国内买 ChatGPT / Claude / Gemini / Grok 会员避坑指南](https://telegra.ph/2026-国内买-ChatGPT--Claude--Gemini--Grok-会员避坑指南成品号代充Team-席位怎么选佩佩AI-12-24) |
 | Telegraph 分销入门 | [代理码 1212 对接与买家问答手册](https://telegra.ph/2026-AI-工具数字服务零囤货分销入门代理码-1212-对接与买家问答手册佩佩AI-12-24) |
 | GitHub 主页 | [https://github.com/world858585](https://github.com/world858585) |
 
-网页源码在 [`site/`](site/) 目录。商品目录见 [`site/catalog.json`](site/catalog.json)，比价源见 [`site/bigejia.json`](site/bigejia.json)。推送到 `main` 后，由 GitHub Actions 将 `site/` 部署到上述 Pages 地址，并绑定 `https://peipeiai.cc/`。
+网页源码在 [`site/`](site/) 目录。商品目录见 [`site/catalog.json`](site/catalog.json)，比价源见 [`site/bigejia.json`](site/bigejia.json)，AI 检索说明见 [`site/llms.txt`](site/llms.txt)。推送到 `main` 后，由 GitHub Actions 将 `site/` 部署到 `https://peipeiai.cc/`。
+
+---
+
+## 按需求快速找商品
+
+下面 9 个细分类目与 [`site/catalog.json`](site/catalog.json) 当前分类一致。有没有货、怎么发货、质保几天，一律以店铺商品页当下文字为准。
+
+| 你的需求 | 先看这个类目 |
+| --- | --- |
+| 还没有 ChatGPT / OpenAI 账号，或想尽快登录使用 | ChatGPT 成品号 |
+| 已有自己的 ChatGPT / OpenAI 账号，只想补上会员 | ChatGPT 原号代充 |
+| 希望继续用自己的邮箱，并能接受工作空间席位 | OpenAI Team 席位 |
+| 需要 Claude 可登录账号 | Claude 成品号 |
+| 已有 Gemini 账号，或按商品说明做原号充值 | Gemini 原号代充 |
+| 需要 Grok / XAI 可登录账号 | Grok / XAI 成品号 |
+| 需要 Muse 可登录账号 | Muse 成品号 |
+| 需要 Muse 助力卡密 | Muse 助力卡密 |
+| 需要 Outlook、Gmail 等海外邮箱来接收验证或注册 | 海外邮箱账号 |
 
 ---
 
@@ -143,3 +167,4 @@
 | --- | --- |
 | 2026-12-24 | 建立佩佩AI GitHub 曝光主页；新增选型清单、到手验收 FAQ、代理码 1212 入门工具包。 |
 | 2026-12-24 | 新增双店聚合网页入口（GitHub Pages），并补充 Rentry 速查页与 Telegraph 指南外链。 |
+| 2026-12-24 | 主入口改为 https://peipeiai.cc/ ；补充 llms.txt、IndexNow 校验文件、货名单兼容字段与按需求找商品表。 |
