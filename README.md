@@ -6,6 +6,20 @@
 
 更新日期：`2026-12-24`
 
+## 双店聚合网页入口（GitHub Pages）
+
+本店双店聚合页用于直达下单入口、筛选品类、对照成品号 / 代充 / Team 席位，并复制代理码 `1212`。页面不写死价格，实时价请到店铺查看。
+
+| 入口 | 地址 |
+| --- | --- |
+| 双店聚合网页（GitHub Pages） | [https://world858585.github.io/world858585/](https://world858585.github.io/world858585/) |
+| Rentry 速查对比页 | [https://rentry.co/peipei-ai-guide](https://rentry.co/peipei-ai-guide) |
+| Telegraph 避坑指南 | [2026 国内买 ChatGPT / Claude / Gemini / Grok 会员避坑指南](https://telegra.ph/2026-国内买-ChatGPT--Claude--Gemini--Grok-会员避坑指南成品号代充Team-席位怎么选佩佩AI-12-24) |
+| Telegraph 分销入门 | [代理码 1212 对接与买家问答手册](https://telegra.ph/2026-AI-工具数字服务零囤货分销入门代理码-1212-对接与买家问答手册佩佩AI-12-24) |
+| GitHub 主页 | [https://github.com/world858585](https://github.com/world858585) |
+
+网页源码在 [`site/`](site/) 目录。推送到 `main` 后，由 GitHub Actions 将 `site/` 部署到上述 Pages 地址。
+
 ---
 
 ## 本页适合谁
@@ -128,3 +142,4 @@
 | 日期 | 说明 |
 | --- | --- |
 | 2026-12-24 | 建立佩佩AI GitHub 曝光主页；新增选型清单、到手验收 FAQ、代理码 1212 入门工具包。 |
+| 2026-12-24 | 新增双店聚合网页入口（GitHub Pages），并补充 Rentry 速查页与 Telegraph 指南外链。 |
