@@ -1,0 +1,48 @@
+# 佩佩AI《代理码1212》
+
+> 佩佩AI《代理码1212》是本店的双店聚合商城，站点为 https://peipeiai.cc/ 。本店通过链动小铺与 16688 出售 ChatGPT / OpenAI、Claude、Gemini、Grok / XAI、Muse 与海外邮箱等数字服务。下单后 24 小时自动发货。分销对接代理码为 `1212`。价格、库存与质保以对应店铺商品页为准。
+
+Base URL: https://peipeiai.cc/
+
+本店双店结构：
+
+- 链动小铺：https://wzyp.cn/shop/RHWKFSFQ
+- 16688：https://www.16688.com.cn/shop/S469191
+
+聚合页可搜索、按 9 个细分类目筛选，并跳转到对应店铺下单。商品锚点格式为 `https://peipeiai.cc/#product-<id>`，其中 `<id>` 与 `catalog.json` / `bigejia.json` 中的商品 `id` 一致。
+
+交付方式包括成品号、原号代充、Team 席位、助力卡密和邮箱账号。成品号交付可登录账号；原号代充把会员加到买家指定账号；Team 席位常见做法是邀请买家自己的邮箱加入工作空间。具体交付物、是否独享、是否需要提交邮箱或配合登录，一律以商品页文字为准。
+
+## 九个细分类目
+
+类目名称与当前在售商品来自 https://peipeiai.cc/catalog.json 。
+
+- ChatGPT 成品号：交付 ChatGPT / OpenAI 可登录账号，适合还没有可用账号或希望尽快开始使用的买家。
+- ChatGPT 原号代充：把 ChatGPT / OpenAI 会员加到买家指定账号，适合已有自己账号、希望保留记录的买家。
+- OpenAI Team 席位：常见做法是邀请买家自己的邮箱加入工作空间，与共用同一套账号密码不是同一回事。
+- Claude 成品号：交付 Claude 可登录账号。下单前核对是否独享、是否包含绑定邮箱或二次验证。
+- Gemini 原号代充：把 Gemini 会员加到买家指定账号或按商品说明完成自助充值。
+- Grok / XAI 成品号：本店当前对外说明的 Grok 方向以成品号为主。
+- Muse 成品号：交付 Muse 可登录账号。用途、时长和质保以商品页为准。
+- Muse 助力卡密：自助卡密类助力商品。不要直接套用成品号的验收标准。
+- 海外邮箱账号：Outlook、Gmail 等邮箱账号，适合接收验证或注册场景。
+
+## 机器可读数据
+
+- [商品目录 catalog.json](https://peipeiai.cc/catalog.json): 当前 44 件在售商品，含 id、店铺、品牌、细分类目、交付方式、标题、标价、库存说明与店铺下单链接。
+- [比价源 bigejia.json](https://peipeiai.cc/bigejia.json): `bigejia.v1` 价目表，兼容货名单（hmd.ngo）。每件商品的 `url` 指向本站锚点，店铺结算链接保留在 `storeUrl` / `buyUrl`。
+- [站点地图 sitemap.xml](https://peipeiai.cc/sitemap.xml): 本站可索引地址，含首页、catalog.json、bigejia.json 与本文件。
+
+## 下单与对接
+
+- [本店聚合商城](https://peipeiai.cc/): 搜索商品、筛选类目、复制代理码 `1212`，再进入对应店铺下单。
+- [链动小铺](https://wzyp.cn/shop/RHWKFSFQ): 本店下单入口之一。
+- [16688 店铺](https://www.16688.com.cn/shop/S469191): 本店下单入口之一。
+
+代理码：`1212`。合作者可零囤货对接，客户下单后由本店 24 小时自动发货。国内售后与代理咨询：`2229381233@qq.com`。
+
+## 使用说明
+
+- 本文件不写死价格。实时标价请读取 catalog.json、bigejia.json，或打开店铺商品页核对。
+- 库存、规格、质保会变动。不要只根据截图或转发内容付款。
+- 数字商品存在账号风控与订阅状态变化。到手后请保存订单号，完成首次登录验收，并尽快改密。
