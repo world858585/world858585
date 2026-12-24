@@ -136,8 +136,7 @@
 - 链动小铺：[https://wzyp.cn/shop/RHWKFSFQ](https://wzyp.cn/shop/RHWKFSFQ)
 - 16688：[https://www.16688.com.cn/shop/S469191](https://www.16688.com.cn/shop/S469191)
 
-国内售后 / 代理咨询：`2229381233@qq.com`  
-海外咨询：`world858585@gmail.com`  
+售后与订单查询：对应下单店铺（链动小铺 / 16688）订单页联系本店客服  
 X：[@GrowTicone](https://x.com/GrowTicone)
 
 佩佩AI《代理码1212》。如需零囤货对接，代理码：`1212`。

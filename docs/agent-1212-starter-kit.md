@@ -146,8 +146,7 @@
 | 发货说明 | 下单 24 小时自动发货 |
 | 链动小铺 | [https://wzyp.cn/shop/RHWKFSFQ](https://wzyp.cn/shop/RHWKFSFQ) |
 | 16688 | [https://www.16688.com.cn/shop/S469191](https://www.16688.com.cn/shop/S469191) |
-| 国内售后 / 代理咨询 | `2229381233@qq.com` |
-| 海外咨询 | `world858585@gmail.com` |
+| 售后 / 代理咨询 | 对应下单店铺（链动小铺 / 16688）订单页联系本店客服 |
 | X | [@GrowTicone](https://x.com/GrowTicone) |
 
 来信建议写明：你是代理对接还是订单售后、客户需求类型、已推荐的商品方向、需要协助的问题。涉及具体订单时附上店铺名和订单号。
