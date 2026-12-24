@@ -39,8 +39,8 @@ Base URL: https://peipeiai.cc/
 
 ## 机器可读数据
 
-- [商品目录 catalog.json](https://peipeiai.cc/catalog.json): 当前 44 件在售商品，含 id、店铺、品牌、细分类目、交付方式、标题、标价、库存说明与店铺下单链接。
-- [比价源 bigejia.json](https://peipeiai.cc/bigejia.json): `bigejia.v1` 价目表，兼容货名单（hmd.ngo）。每件商品的 `url` 指向本站锚点，店铺结算链接保留在 `storeUrl` / `buyUrl`。
+- [商品目录 catalog.json](https://peipeiai.cc/catalog.json): 当前 44 件在售商品，含 id、店铺、品牌、细分类目、交付方式、标题、标价、库存说明、`inStock` 与店铺下单链接。页面展示保留「库存充足 / 库存一般」等原文标签。
+- [比价源 bigejia.json](https://peipeiai.cc/bigejia.json): `bigejia.v1` 价目表，兼容货名单（hmd.ngo）。每件商品含 `inStock: true`、`status: "in_stock"` 与数值 `stock`，`url` 指向本站锚点，店铺结算链接保留在 `storeUrl` / `buyUrl`。
 - [站点地图 sitemap.xml](https://peipeiai.cc/sitemap.xml): 本站可索引地址，含首页、选购指南、catalog.json、bigejia.json 与本文件。
 
 ## 下单与对接

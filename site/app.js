@@ -196,6 +196,24 @@
     return "¥" + String(number);
   }
 
+  function stockLabel(item) {
+    const label = item && (item.stockLabel || item.stock);
+    return String(label || "").trim() || "库存充足";
+  }
+
+  function itemInStock(item) {
+    if (!item) return false;
+    if (item.inStock === false) return false;
+    return !/缺货|售罄|无货|没货/.test(stockLabel(item));
+  }
+
+  function machineStock(item) {
+    if (!itemInStock(item)) return 0;
+    const match = stockLabel(item).match(/剩余\s*(\d+)\s*件/);
+    if (match) return Number(match[1]);
+    return 99;
+  }
+
   function cleanFallback(title) {
     return String(title || "")
       .replace(/G、roK|gpok|Gr0k|GroK/gi, "Grok")
@@ -426,12 +444,15 @@
 
   function rowHtml(item) {
     const spec = [item.delivery, item.spec].filter(Boolean).join(" · ");
+    const inStock = itemInStock(item);
     return (
-      '<div class="product-row" id="product-' + escapeHtml(item.id) + '" data-id="' + escapeHtml(item.id) + '">' +
+      '<div class="product-row" id="product-' + escapeHtml(item.id) + '" data-id="' + escapeHtml(item.id) +
+      '" data-in-stock="' + (inStock ? "true" : "false") + '" data-stock="' + machineStock(item) + '">' +
       '<a class="row-link" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' +
       '<span class="store-tag ' + storeClass(item) + '">' + escapeHtml(storeLabel(item)) + "</span>" +
       '<span class="row-main"><span class="row-title">' + escapeHtml(item.displayTitle) +
       '</span><span class="row-spec">' + escapeHtml(spec) + "</span></span>" +
+      '<span class="row-stock">' + escapeHtml(stockLabel(item)) + "</span>" +
       '<span class="row-price">' + formatPrice(item.price) + "</span></a>" +
       '<button class="row-info" type="button" data-detail="' + escapeHtml(item.id) + '">说明</button></div>'
     );
@@ -537,7 +558,7 @@
           '" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' +
           '<span class="store-tag ' + storeClass(item) + '">' + escapeHtml(storeLabel(item)) + "</span>" +
           "<span><p class=\"search-hit-title\">" + escapeHtml(item.displayTitle) +
-          '</p><p class="search-hit-meta">' + escapeHtml(spec) +
+          '</p><p class="search-hit-meta">' + escapeHtml(spec + " · " + stockLabel(item)) +
           '</p></span><span class="search-hit-price">' + formatPrice(item.price) + "</span></a>"
         );
       }).join("");
@@ -597,7 +618,8 @@
     $("drawer-store").textContent = storeLabel(item);
     body.innerHTML =
       '<div class="drawer-meta"><span class="drawer-chip">' + escapeHtml(item.category || "") +
-      '</span><span class="drawer-chip">' + escapeHtml(item.delivery || "") + "</span></div>" +
+      '</span><span class="drawer-chip">' + escapeHtml(item.delivery || "") +
+      '</span><span class="drawer-chip">' + escapeHtml(stockLabel(item)) + "</span></div>" +
       '<p class="drawer-price">' + formatPrice(item.price) + "</p>" +
       "<h3>商品详细说明</h3><ul>" +
       item.facts.map(function (line) { return "<li>" + escapeHtml(line) + "</li>"; }).join("") +
