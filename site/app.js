@@ -798,7 +798,162 @@
     window.addEventListener("hashchange", highlightHash);
   }
 
+  function isStandalone() {
+    return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  }
+
+  function isWeChatOrQQ() {
+    const ua = navigator.userAgent || "";
+    return /MicroMessenger/i.test(ua) || /\bQQ\//i.test(ua);
+  }
+
+  function isIOS() {
+    const ua = navigator.userAgent || "";
+    return /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+
+  const pwaState = { deferred: null };
+
+  function pwaLogoSrc() {
+    return location.pathname.indexOf("/guides/") !== -1 ? "/assets/logo.webp" : "assets/logo.webp";
+  }
+
+  function ensurePwaSheet() {
+    if ($("pwa-sheet")) return;
+    const root = document.createElement("div");
+    root.className = "pwa-root";
+    root.id = "pwa-sheet";
+    root.hidden = true;
+    root.innerHTML =
+      '<div class="pwa-backdrop" data-close-pwa></div>' +
+      '<div class="pwa-panel" role="dialog" aria-modal="true" aria-labelledby="pwa-title">' +
+      '<div class="pwa-handle" aria-hidden="true"></div>' +
+      '<div class="pwa-top"><h2 id="pwa-title">添加到桌面</h2>' +
+      '<button class="drawer-close" type="button" data-close-pwa aria-label="关闭添加到桌面">×</button></div>' +
+      '<div class="pwa-preview"><img src="' + pwaLogoSrc() + '" width="64" height="64" alt="">' +
+      "<div><strong>佩佩AI</strong><span>peipeiai.cc</span></div></div>" +
+      '<div class="pwa-body" id="pwa-body"></div></div>';
+    document.body.appendChild(root);
+  }
+
+  function renderPwaBody() {
+    const body = $("pwa-body");
+    if (!body) return;
+    if (isWeChatOrQQ()) {
+      body.innerHTML =
+        '<p class="pwa-banner">当前在微信/QQ 内置浏览器中，请先点击右上角「···」选择「在默认浏览器中打开」，再添加到桌面。</p>' +
+        '<div class="pwa-copy"><code>https://peipeiai.cc/</code>' +
+        '<button class="btn btn-line" type="button" data-copy-home>复制链接</button></div>';
+      return;
+    }
+    if (pwaState.deferred) {
+      body.innerHTML =
+        "<p>把佩佩AI放到手机桌面，下次打开更方便。商品和价格仍以页面最新内容为准。</p>" +
+        '<div class="pwa-actions"><button class="btn btn-solid" type="button" data-pwa-install>一键添加到手机桌面</button></div>';
+      return;
+    }
+    if (isIOS()) {
+      body.innerHTML =
+        "<p>在 iPhone / iPad 上，用 Safari 按下面两步添加：</p>" +
+        '<ol class="pwa-steps"><li>点击浏览器底部「分享」图标</li>' +
+        "<li>下滑点击「添加到主屏幕」，再点右上角「添加」</li></ol>";
+      return;
+    }
+    body.innerHTML =
+      "<p>在浏览器菜单中选择「添加到主屏幕」「安装应用」或「创建快捷方式」。也可以复制本店链接发给需要的人。</p>" +
+      '<div class="pwa-copy"><code>https://peipeiai.cc/</code>' +
+      '<button class="btn btn-line" type="button" data-copy-home>复制链接</button></div>';
+  }
+
+  function openPwaSheet() {
+    ensurePwaSheet();
+    renderPwaBody();
+    const root = $("pwa-sheet");
+    if (!root) return;
+    root.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closePwaSheet() {
+    const root = $("pwa-sheet");
+    if (!root) return;
+    root.hidden = true;
+    if (!$("drawer") || $("drawer").hidden) document.body.style.overflow = "";
+  }
+
+  async function installPwa() {
+    if (!pwaState.deferred) return;
+    const promptEvent = pwaState.deferred;
+    pwaState.deferred = null;
+    promptEvent.prompt();
+    try { await promptEvent.userChoice; } catch (error) {}
+    closePwaSheet();
+    syncAddHomeButton();
+  }
+
+  async function copyHomeLink() {
+    try {
+      await copyText("https://peipeiai.cc/");
+      showToast("已复制 https://peipeiai.cc/");
+    } catch (error) {
+      showToast("复制失败，请手动记下 peipeiai.cc");
+    }
+  }
+
+  function syncAddHomeButton() {
+    const standalone = isStandalone();
+    document.documentElement.classList.toggle("is-standalone", standalone);
+    document.querySelectorAll("[data-open-pwa]").forEach(function (btn) {
+      btn.hidden = standalone;
+    });
+  }
+
+  function registerServiceWorker() {
+    if (!("serviceWorker" in navigator)) return;
+    const register = function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {});
+    };
+    if (document.readyState === "complete") register();
+    else window.addEventListener("load", register);
+  }
+
+  function bindPwa() {
+    ensurePwaSheet();
+    syncAddHomeButton();
+    window.addEventListener("beforeinstallprompt", function (event) {
+      event.preventDefault();
+      pwaState.deferred = event;
+    });
+    window.addEventListener("appinstalled", function () {
+      pwaState.deferred = null;
+      syncAddHomeButton();
+      closePwaSheet();
+    });
+    document.body.addEventListener("click", function (event) {
+      if (event.target.closest("[data-open-pwa]")) {
+        openPwaSheet();
+        return;
+      }
+      if (event.target.closest("[data-close-pwa]")) {
+        closePwaSheet();
+        return;
+      }
+      if (event.target.closest("[data-pwa-install]")) {
+        installPwa();
+        return;
+      }
+      if (event.target.closest("[data-copy-home]")) {
+        copyHomeLink();
+      }
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closePwaSheet();
+    });
+    registerServiceWorker();
+  }
+
   bindChrome();
+  bindPwa();
   if ($("product-list")) {
     initHome().catch(function () {
       const empty = $("empty-state");
