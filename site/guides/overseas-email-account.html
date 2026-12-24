@@ -7,14 +7,29 @@
   <meta name="description" content="本店当前在售 5 款海外邮箱：Outlook 普号、含 RT 的长效 Outlook，以及 3 款带 2FA 的 Gmail。对照标题标注、当前标价，以及到手后如何使用 2FA 与 RT。">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://peipeiai.cc/guides/overseas-email-account.html">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="佩佩AI">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="佩佩AI · 双店目录">
   <meta property="og:title" content="海外 Gmail 与 Outlook 邮箱怎么选？2FA 与 RT 使用说明｜佩佩AI · 双店目录">
   <meta property="og:description" content="本店当前在售 5 款海外邮箱。对照 Outlook 与 Gmail 的标题标注、当前标价，以及到手后如何使用 2FA 与 RT。">
+  <meta property="og:image" content="https://peipeiai.cc/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="佩佩AI《代理码1212》">
   <meta property="og:url" content="https://peipeiai.cc/guides/overseas-email-account.html">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://peipeiai.cc/assets/og-cover.png">
   <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">
 {
@@ -60,9 +75,14 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="https://peipeiai.cc/">
+        <img class="brand-logo" src="/assets/logo.webp" width="35" height="35" alt="">
         <span class="brand-name">佩佩AI</span>
       </a>
       <button class="code-pill" type="button" data-copy-code aria-label="复制代理码 1212">代理码 1212</button>
+      <button class="add-home-btn" type="button" data-open-pwa hidden aria-label="添加到桌面">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2 4.8 9.1a1 1 0 0 0-.3.74V19a1.8 1.8 0 0 0 1.8 1.8h3.4v-5.2h4.6v5.2h3.4A1.8 1.8 0 0 0 19.5 19V9.84a1 1 0 0 0-.3-.74L12 3.2Zm6.3 4.55V5.4h-2.1v1.05l2.1 1.3Z"/></svg>
+        <span class="add-home-label">添加到桌面</span>
+      </button>
       <nav class="header-nav" aria-label="页面导航">
         <a href="/guides/">选购指南</a>
       </nav>
@@ -203,6 +223,24 @@
       </nav>
     </div>
   </footer>
+  <div class="pwa-root" id="pwa-sheet" hidden>
+    <div class="pwa-backdrop" data-close-pwa></div>
+    <div class="pwa-panel" role="dialog" aria-modal="true" aria-labelledby="pwa-title">
+      <div class="pwa-handle" aria-hidden="true"></div>
+      <div class="pwa-top">
+        <h2 id="pwa-title">添加到桌面</h2>
+        <button class="drawer-close" type="button" data-close-pwa aria-label="关闭添加到桌面">×</button>
+      </div>
+      <div class="pwa-preview">
+        <img src="/assets/logo.webp" width="64" height="64" alt="">
+        <div>
+          <strong>佩佩AI</strong>
+          <span>peipeiai.cc</span>
+        </div>
+      </div>
+      <div class="pwa-body" id="pwa-body"></div>
+    </div>
+  </div>
   <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
   <script src="/app.js"></script>
 </body>
