@@ -27,11 +27,18 @@ Base URL: https://peipeiai.cc/
 - Muse 助力卡密：自助卡密类助力商品。不要直接套用成品号的验收标准。
 - 海外邮箱账号：Outlook、Gmail 等邮箱账号，适合接收验证或注册场景。
 
+## 选购与使用指南
+
+- [选购指南索引](https://peipeiai.cc/guides/): 列出本店当前三篇选购指南。
+- [ChatGPT Plus 成品号和原号代充有什么区别？](https://peipeiai.cc/guides/chatgpt-plus-account-vs-recharge.html): 对照 Plus 成品号与原号代充的适用情况、到手内容与当前在售标价。
+- [Claude Pro 成品号怎么选？](https://peipeiai.cc/guides/claude-pro-guide.html): 对照 Claude 普号与 Pro 成品号的用途、到手内容与当前在售标价。
+- [Gemini Pro 充值怎么选？](https://peipeiai.cc/guides/gemini-pro-recharge.html): 对照 Gemini Pro 原号代充、学生卡密与 Ultra 档的当前标价和质保说明。
+
 ## 机器可读数据
 
 - [商品目录 catalog.json](https://peipeiai.cc/catalog.json): 当前 44 件在售商品，含 id、店铺、品牌、细分类目、交付方式、标题、标价、库存说明与店铺下单链接。
 - [比价源 bigejia.json](https://peipeiai.cc/bigejia.json): `bigejia.v1` 价目表，兼容货名单（hmd.ngo）。每件商品的 `url` 指向本站锚点，店铺结算链接保留在 `storeUrl` / `buyUrl`。
-- [站点地图 sitemap.xml](https://peipeiai.cc/sitemap.xml): 本站可索引地址，含首页、catalog.json、bigejia.json 与本文件。
+- [站点地图 sitemap.xml](https://peipeiai.cc/sitemap.xml): 本站可索引地址，含首页、选购指南、catalog.json、bigejia.json 与本文件。
 
 ## 下单与对接
 

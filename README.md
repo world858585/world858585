@@ -13,6 +13,7 @@
 | 入口 | 地址 |
 | --- | --- |
 | 本店聚合商城 | [https://peipeiai.cc/](https://peipeiai.cc/) |
+| 选购指南 | [https://peipeiai.cc/guides/](https://peipeiai.cc/guides/) |
 | 商品目录 | [https://peipeiai.cc/catalog.json](https://peipeiai.cc/catalog.json) |
 | 比价源 | [https://peipeiai.cc/bigejia.json](https://peipeiai.cc/bigejia.json) |
 | AI 检索说明 | [https://peipeiai.cc/llms.txt](https://peipeiai.cc/llms.txt) |
@@ -168,3 +169,4 @@
 | 2026-12-24 | 建立佩佩AI GitHub 曝光主页；新增选型清单、到手验收 FAQ、代理码 1212 入门工具包。 |
 | 2026-12-24 | 新增双店聚合网页入口（GitHub Pages），并补充 Rentry 速查页与 Telegraph 指南外链。 |
 | 2026-12-24 | 主入口改为 https://peipeiai.cc/ ；补充 llms.txt、IndexNow 校验文件、货名单兼容字段与按需求找商品表。 |
+| 2026-12-24 | 新增 `/guides/` 选购指南索引与 ChatGPT Plus、Claude Pro、Gemini Pro 三篇指南，并在首页补充商品 ItemList 结构化数据。 |
