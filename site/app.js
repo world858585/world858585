@@ -39,50 +39,50 @@
   ];
 
   const CURATED_MAP = {
-    "ld-zbh5vo": { cat: "chatgpt-account", title: "Plus 2个月半价资格号", spec: "账密+2FA · 需自行开通", keys: "plus 资格 半价 2个月 2fa gpt chatgpt 成品" },
-    "ld-66sxzq": { cat: "chatgpt-account", title: "Plus 3个月半价资格号", spec: "账密+2FA · 需自行开通", keys: "plus 资格 半价 3个月 2fa gpt chatgpt 成品" },
-    "s16-G25508255": { cat: "chatgpt-account", title: "Plus 日抛成品号", spec: "UPI渠道 · 支持Codex · 保1h", keys: "plus 日抛 成品 upi codex rt gpt" },
-    "s16-G89780272": { cat: "chatgpt-account", title: "Plus 独享成品（质保15天）", spec: "Codex免验证 · 30天长效邮箱", keys: "plus 独享 成品 15天 codex gpt" },
-    "ld-lf1hdd": { cat: "chatgpt-account", title: "Plus 美区成品（质保24h）", spec: "美区实卡独享 · 可用Codex", keys: "plus 美区 成品 24h 实卡 codex gpt" },
-    "s16-G73369811": { cat: "chatgpt-account", title: "Plus 独享成品（质保30天）", spec: "Codex免验证 · 双质保30天", keys: "plus 独享 成品 30天 codex gpt" },
-    "ld-9tv0mo": { cat: "chatgpt-account", title: "Plus 越南实卡成品号", spec: "独享 · 全程质保订阅/封号", keys: "plus 越南 实卡 成品 gpt" },
-    "ld-3w93w9": { cat: "chatgpt-account", title: "Plus 日区实卡成品号", spec: "支持Codex · 质保30天订阅/封号", keys: "plus 日区 实卡 成品 codex gpt" },
-    "ld-utd3gg": { cat: "chatgpt-account", title: "Plus 美区实卡成品号", spec: "支持Codex · 质保28天订阅/封号", keys: "plus 美区 实卡 成品 codex gpt" },
-    "ld-yypyfo": { cat: "chatgpt-account", title: "Plus 正规秒充成品号", spec: "独享成品 · 拍下自动发货", keys: "plus 秒充 成品 gpt" },
-    "ld-dfwb2i": { cat: "chatgpt-recharge", title: "ChatGPT Go 埃及区直充", spec: "月卡代充 · 质保1个月", keys: "chatgpt go 埃及 直充 代充 gpt" },
-    "ld-u5anka": { cat: "chatgpt-recharge", title: "Plus 半价自助充值卡密", spec: "正规秒充 · 原号自助激活", keys: "plus 半价 卡密 自助 原号代充 gpt" },
-    "ld-m56yb7": { cat: "chatgpt-recharge", title: "Plus 菲区原号直充", spec: "月卡直充 · 质保1个月", keys: "plus 菲区 原号 直充 代充 gpt" },
-    "ld-z77het": { cat: "chatgpt-recharge", title: "Plus 本店渠道直充卡密", spec: "秒充到账 · 30天质保 · 可开票", keys: "plus 直充 卡密 原号代充 开票 gpt" },
-    "ld-dazaw1": { cat: "chatgpt-recharge", title: "Pro 5x 渠道直充卡密", spec: "瑞典/智利区 · 30天质保 · 可开票", keys: "pro 5x 直充 卡密 gpt chatgpt" },
-    "s16-G65673516": { cat: "chatgpt-recharge", title: "Pro 100 (5x) 菲区CDK秒充", spec: "24h自助 · 30天质保带账单", keys: "pro 100 5x 菲区 cdk 秒充 gpt" },
-    "ld-8wkr0k": { cat: "chatgpt-recharge", title: "Pro 200 菲区原号直充", spec: "现货自动发 · 30天质保 · 可开票", keys: "pro 200 菲区 原号 直充 gpt" },
-    "s16-G94794700": { cat: "gemini", title: "Gemini 学生 Plus 卡密", spec: "1次卡密 · 不过退回卡密", keys: "gemini 学生 plus 卡密" },
-    "s16-G97418451": { cat: "gemini", title: "Gemini Pro 20刀原号代充", spec: "iOS渠道 · 质保订阅30天", keys: "gemini pro 20刀 原号代充 ios" },
-    "ld-fk0tlq": { cat: "gemini", title: "Gemini Pro iOS自助代充", spec: "原号直充 · 质保1个月 · 可开票", keys: "gemini pro ios 自助 代充" },
-    "ld-ggfwn0": { cat: "gemini", title: "Gemini AI Pro 20刀直充", spec: "正规秒充 · 原号直充", keys: "gemini ai pro 20刀 直充" },
-    "ld-hcs39q": { cat: "gemini", title: "Google AI Ultra 5X 直充", spec: "iOS自助直充 · 原号升级", keys: "gemini google ultra 5x 直充 ios" },
-    "ld-hi3q2z": { cat: "gemini", title: "Gemini Ultra 20X 旗舰直充", spec: "欧盟个人号 · 掉标补 · 可开票", keys: "gemini ultra 20x 旗舰 直充" },
-    "ld-7v2sfk": { cat: "claude", title: "Claude Outlook 普号", spec: "普通成品号 · 拍下即用", keys: "claude outlook 普号" },
-    "ld-8pei7c": { cat: "claude", title: "Claude 满月老Gmail成品", spec: "3-4年老Gmail · 美区手搓", keys: "claude gmail 满月 成品" },
-    "s16-G62470903": { cat: "claude", title: "Claude 过验普号（Outlook）", spec: "微软Outlook · 已过验证", keys: "claude 过验 普号 outlook" },
-    "ld-w6nx50": { cat: "claude", title: "Claude 过KYC普号", spec: "微软Outlook · 已过Persona", keys: "claude kyc persona 普号 outlook" },
-    "ld-d55xbi": { cat: "claude", title: "Claude Pro 20刀成品月卡", spec: "美区成品号 · 质保订阅", keys: "claude pro 20刀 成品 月卡 ccpro" },
-    "s16-G66788518": { cat: "claude", title: "Claude Pro 美区独享成品", spec: "独享 ccpro · 美区成品号", keys: "claude pro 美区 独享 ccpro" },
-    "ld-m5u08n": { cat: "grok", title: "Grok 长效稳定普号", spec: "长效微软邮箱 · 适合开订阅", keys: "grok 普号 微软" },
-    "ld-zhuw4s": { cat: "grok", title: "Grok Plus + 蓝V 月卡", spec: "不含Bot · 成品月卡", keys: "grok plus 蓝v 月卡" },
-    "ld-93k1zl": { cat: "grok", title: "Grok Premium 4X 月卡", spec: "蓝V + Bot + Grok 4X", keys: "grok premium 4x 月卡 蓝v bot" },
-    "s16-G46023090": { cat: "team", title: "Team 1X 个人独享席位", spec: "5X车头 · 独享车位不踢车", keys: "team 1x 席位 车头" },
-    "s16-G87825850": { cat: "team", title: "Team 商业版标准子席位", spec: "商业版子号 · 标准席位", keys: "team 商业 子席位" },
-    "ld-4ugsxn": { cat: "team", title: "Team 10x 席位（新车）", spec: "16点车 · 下单后1h炸车质保", keys: "team 10x 席位 新车" },
-    "s16-G99001373": { cat: "muse", title: "Muse 助力卡密（1次）", spec: "10亿词元 · 自助卡密", keys: "muse 助力 卡密 1次 10亿" },
-    "s16-G86844650": { cat: "muse", title: "Muse 10亿词元成品号", spec: "新号成品 · 质保首登", keys: "muse 成品 10亿" },
-    "s16-G44596000": { cat: "muse", title: "Muse 助力卡密（30次）", spec: "300亿词元 · 自助卡密", keys: "muse 助力 卡密 30次 300亿" },
-    "s16-G70032947": { cat: "muse", title: "Muse 310亿典藏老号", spec: "账密登录 · 质保首登24h", keys: "muse 310亿 典藏 老号" },
-    "ld-f976di": { cat: "email", title: "Outlook 邮箱普号", spec: "微软邮箱 · 即买即用", keys: "outlook 邮箱" },
-    "ld-noi06j": { cat: "email", title: "Outlook 长效邮箱（含RT）", spec: "含refreshToken · 可开票", keys: "outlook 长效 邮箱 rt refreshtoken" },
-    "s16-G58846046": { cat: "email", title: "美区个人 Gmail（带2FA）", spec: "稳定周号 · 独立环境产出", keys: "gmail 美区 2fa 邮箱" },
-    "s16-G49137624": { cat: "email", title: "Gmail 主推号（2FA+辅邮）", spec: "登录不弹扫码 · 全项目可测", keys: "gmail 主推 2fa 辅邮 邮箱" },
-    "s16-G50851899": { cat: "email", title: "美区 Gmail 反重力普号", spec: "已过二验 · 带2FA+RT", keys: "gmail 反重力 2fa rt 邮箱" },
+    "ld-zbh5vo": { cat: "chatgpt-account", title: "Plus 2个月半价资格号", spec: "需自行开通", keys: "plus 资格 半价 2个月 2fa gpt chatgpt 成品" },
+    "ld-66sxzq": { cat: "chatgpt-account", title: "Plus 3个月半价资格号", spec: "需自行开通", keys: "plus 资格 半价 3个月 2fa gpt chatgpt 成品" },
+    "s16-G25508255": { cat: "chatgpt-account", title: "Plus 日抛成品号", spec: "日抛保1h", keys: "plus 日抛 成品 upi codex rt gpt" },
+    "s16-G89780272": { cat: "chatgpt-account", title: "Plus 独享成品（质保15天）", spec: "质保15天", keys: "plus 独享 成品 15天 codex gpt" },
+    "ld-lf1hdd": { cat: "chatgpt-account", title: "Plus 美区成品（质保24h）", spec: "质保24h", keys: "plus 美区 成品 24h 实卡 codex gpt" },
+    "s16-G73369811": { cat: "chatgpt-account", title: "Plus 独享成品（质保30天）", spec: "质保30天", keys: "plus 独享 成品 30天 codex gpt" },
+    "ld-9tv0mo": { cat: "chatgpt-account", title: "Plus 越南实卡成品号", spec: "越南实卡", keys: "plus 越南 实卡 成品 gpt" },
+    "ld-3w93w9": { cat: "chatgpt-account", title: "Plus 日区实卡成品号", spec: "日区实卡", keys: "plus 日区 实卡 成品 codex gpt" },
+    "ld-utd3gg": { cat: "chatgpt-account", title: "Plus 美区实卡成品号", spec: "美区实卡", keys: "plus 美区 实卡 成品 codex gpt" },
+    "ld-yypyfo": { cat: "chatgpt-account", title: "Plus 正规秒充成品号", spec: "秒充发货", keys: "plus 秒充 成品 gpt" },
+    "ld-dfwb2i": { cat: "chatgpt-recharge", title: "ChatGPT Go 埃及区直充", spec: "Go月卡", keys: "chatgpt go 埃及 直充 代充 gpt" },
+    "ld-u5anka": { cat: "chatgpt-recharge", title: "Plus 半价自助充值卡密", spec: "半价卡密", keys: "plus 半价 卡密 自助 原号代充 gpt" },
+    "ld-m56yb7": { cat: "chatgpt-recharge", title: "Plus 菲区原号直充", spec: "菲区月卡", keys: "plus 菲区 原号 直充 代充 gpt" },
+    "ld-z77het": { cat: "chatgpt-recharge", title: "Plus 本店渠道直充卡密", spec: "30天质保", keys: "plus 直充 卡密 原号代充 开票 gpt" },
+    "ld-dazaw1": { cat: "chatgpt-recharge", title: "Pro 5x 渠道直充卡密", spec: "Pro 5x", keys: "pro 5x 直充 卡密 gpt chatgpt" },
+    "s16-G65673516": { cat: "chatgpt-recharge", title: "Pro 100 (5x) 菲区CDK秒充", spec: "菲区CDK", keys: "pro 100 5x 菲区 cdk 秒充 gpt" },
+    "ld-8wkr0k": { cat: "chatgpt-recharge", title: "Pro 200 菲区原号直充", spec: "Pro 200", keys: "pro 200 菲区 原号 直充 gpt" },
+    "s16-G94794700": { cat: "gemini", title: "Gemini 学生 Plus 卡密", spec: "学生卡密", keys: "gemini 学生 plus 卡密" },
+    "s16-G97418451": { cat: "gemini", title: "Gemini Pro 20刀原号代充", spec: "iOS渠道", keys: "gemini pro 20刀 原号代充 ios" },
+    "ld-fk0tlq": { cat: "gemini", title: "Gemini Pro iOS自助代充", spec: "iOS自助", keys: "gemini pro ios 自助 代充" },
+    "ld-ggfwn0": { cat: "gemini", title: "Gemini AI Pro 20刀直充", spec: "20刀直充", keys: "gemini ai pro 20刀 直充" },
+    "ld-hcs39q": { cat: "gemini", title: "Google AI Ultra 5X 直充", spec: "Ultra 5X", keys: "gemini google ultra 5x 直充 ios" },
+    "ld-hi3q2z": { cat: "gemini", title: "Gemini Ultra 20X 旗舰直充", spec: "Ultra 20X", keys: "gemini ultra 20x 旗舰 直充" },
+    "ld-7v2sfk": { cat: "claude", title: "Claude Outlook 普号", spec: "Outlook普号", keys: "claude outlook 普号" },
+    "ld-8pei7c": { cat: "claude", title: "Claude 满月老Gmail成品", spec: "满月Gmail", keys: "claude gmail 满月 成品" },
+    "s16-G62470903": { cat: "claude", title: "Claude 过验普号（Outlook）", spec: "过验普号", keys: "claude 过验 普号 outlook" },
+    "ld-w6nx50": { cat: "claude", title: "Claude 过KYC普号", spec: "过KYC", keys: "claude kyc persona 普号 outlook" },
+    "ld-d55xbi": { cat: "claude", title: "Claude Pro 20刀成品月卡", spec: "美区月卡", keys: "claude pro 20刀 成品 月卡 ccpro" },
+    "s16-G66788518": { cat: "claude", title: "Claude Pro 美区独享成品", spec: "美区独享", keys: "claude pro 美区 独享 ccpro" },
+    "ld-m5u08n": { cat: "grok", title: "Grok 长效稳定普号", spec: "长效普号", keys: "grok 普号 微软" },
+    "ld-zhuw4s": { cat: "grok", title: "Grok Plus + 蓝V 月卡", spec: "Plus蓝V", keys: "grok plus 蓝v 月卡" },
+    "ld-93k1zl": { cat: "grok", title: "Grok Premium 4X 月卡", spec: "4X月卡", keys: "grok premium 4x 月卡 蓝v bot" },
+    "s16-G46023090": { cat: "team", title: "Team 1X 个人独享席位", spec: "独享不踢", keys: "team 1x 席位 车头" },
+    "s16-G87825850": { cat: "team", title: "Team 商业版标准子席位", spec: "商业子席", keys: "team 商业 子席位" },
+    "ld-4ugsxn": { cat: "team", title: "Team 10x 席位（新车）", spec: "10x新车", keys: "team 10x 席位 新车" },
+    "s16-G99001373": { cat: "muse", title: "Muse 助力卡密（1次）", spec: "1次", keys: "muse 助力 卡密 1次 10亿" },
+    "s16-G86844650": { cat: "muse", title: "Muse 10亿词元成品号", spec: "10亿词元", keys: "muse 成品 10亿" },
+    "s16-G44596000": { cat: "muse", title: "Muse 助力卡密（30次）", spec: "30次", keys: "muse 助力 卡密 30次 300亿" },
+    "s16-G70032947": { cat: "muse", title: "Muse 310亿典藏老号", spec: "310亿老号", keys: "muse 310亿 典藏 老号" },
+    "ld-f976di": { cat: "email", title: "Outlook 邮箱普号", spec: "Outlook", keys: "outlook 邮箱" },
+    "ld-noi06j": { cat: "email", title: "Outlook 长效邮箱（含RT）", spec: "含RT", keys: "outlook 长效 邮箱 rt refreshtoken" },
+    "s16-G58846046": { cat: "email", title: "美区个人 Gmail（带2FA）", spec: "带2FA", keys: "gmail 美区 2fa 邮箱" },
+    "s16-G49137624": { cat: "email", title: "Gmail 主推号（2FA+辅邮）", spec: "2FA辅邮", keys: "gmail 主推 2fa 辅邮 邮箱" },
+    "s16-G50851899": { cat: "email", title: "美区 Gmail 反重力普号", spec: "反重力", keys: "gmail 反重力 2fa rt 邮箱" },
   };
 
   const state = {
@@ -232,9 +232,12 @@
     return list.filter(inStore).length;
   }
 
+  function isBrandCategory(key) {
+    return key !== "featured" && key !== "all";
+  }
+
   function rowHtml(item) {
     const spec = [item.delivery, item.spec].filter(Boolean).join(" · ");
-    const stock = item.stock ? ' <span class="row-stock">' + escapeHtml(item.stock) + "</span>" : "";
     return (
       '<a class="product-row" id="product-' +
       escapeHtml(item.id) +
@@ -254,7 +257,6 @@
       escapeHtml(item.displayTitle) +
       '</span><span class="row-spec">' +
       escapeHtml(spec) +
-      stock +
       "</span></span>" +
       '<span class="row-price">' +
       formatPrice(item.price) +
@@ -274,7 +276,7 @@
   function renderFilters() {
     const catRow = $("cat-row");
     const subRow = $("sub-row");
-    const storeRow = $("store-row");
+    const storeSwitch = $("store-switch");
     if (catRow) {
       catRow.innerHTML = BRANDS.map(function (brand) {
         const count = countBrand(brand.key);
@@ -289,10 +291,11 @@
         );
       }).join("");
     }
-    if (storeRow) {
-      storeRow.innerHTML = STORES.map(function (store) {
+    if (storeSwitch) {
+      storeSwitch.innerHTML = STORES.map(function (store, index) {
         return (
-          '<button class="chip" type="button" data-store-filter="' +
+          (index ? '<span class="store-sep" aria-hidden="true">/</span>' : "") +
+          '<button class="store-text" type="button" data-store-filter="' +
           store.key +
           '" aria-pressed="' +
           (state.store === store.key ? "true" : "false") +
@@ -303,6 +306,13 @@
       }).join("");
     }
     if (subRow) {
+      const showDelivery = isBrandCategory(state.brand);
+      subRow.hidden = !showDelivery;
+      if (!showDelivery) {
+        state.delivery = "all";
+        subRow.innerHTML = "";
+        return;
+      }
       const scope = scopedProducts();
       const present = {};
       scope.forEach(function (item) {
@@ -341,10 +351,8 @@
     root.innerHTML = list.map(rowHtml).join("");
     root.classList.toggle("is-split", list.length > 1);
     const head = $("list-title");
-    const meta = $("list-meta");
     const current = BRANDS.find(function (brand) { return brand.key === state.brand; });
     if (head) head.textContent = current ? current.label : "精选";
-    if (meta) meta.textContent = list.length + " 款";
     const empty = $("empty-state");
     if (empty) empty.classList.toggle("is-visible", list.length === 0);
     renderFilters();
@@ -477,27 +485,26 @@
   }
 
   function bindHome() {
-    $("filter-bar") &&
-      $("filter-bar").addEventListener("click", function (event) {
-        const brandBtn = event.target.closest("[data-brand]");
-        if (brandBtn) {
-          state.brand = brandBtn.getAttribute("data-brand");
-          state.delivery = "all";
-          renderCatalog();
-          return;
-        }
-        const storeBtn = event.target.closest("[data-store-filter]");
-        if (storeBtn) {
-          state.store = storeBtn.getAttribute("data-store-filter");
-          renderCatalog();
-          return;
-        }
-        const deliveryBtn = event.target.closest("[data-delivery]");
-        if (deliveryBtn) {
-          state.delivery = deliveryBtn.getAttribute("data-delivery");
-          renderCatalog();
-        }
-      });
+    document.body.addEventListener("click", function (event) {
+      const brandBtn = event.target.closest("[data-brand]");
+      if (brandBtn) {
+        state.brand = brandBtn.getAttribute("data-brand");
+        state.delivery = "all";
+        renderCatalog();
+        return;
+      }
+      const storeBtn = event.target.closest("[data-store-filter]");
+      if (storeBtn) {
+        state.store = storeBtn.getAttribute("data-store-filter");
+        renderCatalog();
+        return;
+      }
+      const deliveryBtn = event.target.closest("[data-delivery]");
+      if (deliveryBtn) {
+        state.delivery = deliveryBtn.getAttribute("data-delivery");
+        renderCatalog();
+      }
+    });
     const input = $("hero-search");
     if (input) {
       input.addEventListener("input", function () {
