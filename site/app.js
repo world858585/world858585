@@ -478,12 +478,12 @@
     if (!panel) {
       panel = document.createElement("details");
       panel.id = "store-category-panel";
-      panel.style.margin = "12px 0";
-      panel.innerHTML = '<summary style="cursor:pointer;font-weight:700;padding:8px 0">浏览两家店铺全部分类</summary><div id="store-category-content"></div>';
+      panel.className = "store-category-panel";
+      panel.innerHTML = '<summary>浏览两家店铺全部分类</summary><div id="store-category-content"></div>';
       catRow.insertAdjacentElement("afterend", panel);
     }
     const content = $("store-category-content");
-    content.innerHTML = '<p style="font-size:13px;color:#666;line-height:1.6">数字仅为本站已收录且核实店铺分类的商品数；0 不代表店铺无商品。未核实分类的商品仍可使用上方搜索或进入店铺查看。</p>' +
+    content.innerHTML = '<p class="category-note">数字仅为本站已收录且核实店铺分类的商品数；0 不代表店铺无商品。未核实分类的商品仍可使用上方搜索或进入店铺查看。</p>' +
       ["liandong", "16688"].map(function (store) {
         const title = store === "liandong" ? "链动小铺" : "16688";
         const buttons = STORE_CATEGORIES[store].map(function (name, index) {
@@ -491,7 +491,7 @@
           const selected = state.storeCategory && state.storeCategory.store === store && state.storeCategory.name === name;
           return '<button class="chip" type="button" data-store-category="' + store + ':' + index + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' + escapeHtml(name + ' (' + count + ')') + '</button>';
         }).join(' ');
-        return '<div style="margin:10px 0"><strong>' + title + '</strong><div class="cat-row" style="margin-top:8px">' + buttons + '</div></div>';
+        return '<div class="category-store-group"><strong>' + title + '</strong><div class="cat-row">' + buttons + '</div></div>';
       }).join('');
   }
 
@@ -775,6 +775,10 @@
           state.brand = "all";
           state.subtype = "all";
           renderCatalog();
+          const panel = $("store-category-panel");
+          if (panel) panel.open = false;
+          const catalog = $("catalog");
+          if (catalog) catalog.scrollIntoView({ behavior: "smooth", block: "start" });
         }
         return;
       }
