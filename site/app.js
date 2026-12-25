@@ -4,8 +4,8 @@
   // These two product pages currently report unavailable; do not infer stock.
   const UNVERIFIED_PRODUCT_IDS = ["s16-G46023090", "s16-G89780272"];
 
-  // Names are copied from the public store category lists. Membership is added
-  // only where the individual public product page explicitly displays it.
+  // Names are copied from public store category lists. Membership is verified
+  // by product details or a complete category list matched to product title and price.
   const STORE_CATEGORIES = {
     liandong: ["XAI 充值", "Gemini成品", "邮箱", "Muse成品", "API额度", "Claude API", "XAI API", "Codex API", "Gemini API", "XAI成品", "Claude成品", "U卡", "Muse助力", "OpenAI充值", "Claude充值", "Gemini充值", "账号接马", "OpenAI team", "其他", "Openai成品"],
     "16688": ["Muse成品", "Gemini成品", "Claude成品", "OpenAI成品", "XAI成品", "OpenAI充值", "Claude充值", "Gemini充值", "邮箱", "Muse助力", "账号接M", "虚拟卡", "G Team", "其他", "API额度", "Claude API", "XAI API", "Codex API", "Gemini API", "XAI充值", "未分类"]
@@ -18,7 +18,20 @@
     "s16-G99001373": "Muse助力", "s16-G73369811": "OpenAI成品",
     "s16-G62470903": "Claude成品", "s16-G66788518": "Claude成品",
     "s16-G97418451": "Gemini充值", "s16-G94794700": "Gemini充值",
-    "s16-G65673516": "OpenAI充值"
+    "s16-G65673516": "OpenAI充值",
+    "ld-hi3q2z": "Gemini充值", "ld-hcs39q": "Gemini充值",
+    "ld-fk0tlq": "Gemini充值", "ld-ggfwn0": "Gemini充值",
+    "ld-u5anka": "OpenAI充值", "ld-m56yb7": "OpenAI充值",
+    "ld-dfwb2i": "OpenAI充值", "ld-8wkr0k": "OpenAI充值",
+    "ld-dazaw1": "OpenAI充值", "ld-z77het": "OpenAI充值",
+    "ld-d55xbi": "Claude成品", "ld-w6nx50": "Claude成品",
+    "ld-7v2sfk": "Claude成品", "ld-8pei7c": "Claude成品",
+    "ld-noi06j": "邮箱", "ld-4ugsxn": "OpenAI team",
+    "ld-3w93w9": "Openai成品", "ld-lf1hdd": "Openai成品",
+    "ld-66sxzq": "Openai成品", "ld-zbh5vo": "Openai成品",
+    "ld-utd3gg": "Openai成品", "ld-9tv0mo": "Openai成品",
+    "ld-93k1zl": "其他", "ld-zhuw4s": "其他",
+    "ld-m5u08n": "其他", "ld-yypyfo": "其他"
   };
 
   const BRANDS = [
