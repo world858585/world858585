@@ -1,15 +1,25 @@
 (function () {
   const AGENT_CODE = "1212";
-  const FEATURED_IDS = [
-    "ld-utd3gg",
-    "s16-G73369811",
-    "ld-z77het",
-    "ld-d55xbi",
-    "s16-G97418451",
-    "ld-93k1zl",
-    "s16-G46023090",
-    "s16-G70032947",
-  ];
+  const FEATURED_LIMIT = 8;
+  // These two product pages currently report unavailable; do not infer stock.
+  const UNVERIFIED_PRODUCT_IDS = ["s16-G46023090", "s16-G89780272"];
+
+  // Names are copied from the public store category lists. Membership is added
+  // only where the individual public product page explicitly displays it.
+  const STORE_CATEGORIES = {
+    liandong: ["XAI 充值", "Gemini成品", "邮箱", "Muse成品", "API额度", "Claude API", "XAI API", "Codex API", "Gemini API", "XAI成品", "Claude成品", "U卡", "Muse助力", "OpenAI充值", "Claude充值", "Gemini充值", "账号接马", "OpenAI team", "其他", "Openai成品"],
+    "16688": ["Muse成品", "Gemini成品", "Claude成品", "OpenAI成品", "XAI成品", "OpenAI充值", "Claude充值", "Gemini充值", "邮箱", "Muse助力", "账号接M", "虚拟卡", "G Team", "其他", "API额度", "Claude API", "XAI API", "Codex API", "Gemini API", "XAI充值", "未分类"]
+  };
+  const VERIFIED_STORE_CATEGORY = {
+    "s16-G49137624": "邮箱", "s16-G58846046": "邮箱",
+    "s16-G50851899": "Gemini成品", "s16-G70032947": "Muse成品",
+    "s16-G87825850": "G Team", "s16-G25508255": "OpenAI成品",
+    "s16-G86844650": "Muse成品", "s16-G44596000": "Muse助力",
+    "s16-G99001373": "Muse助力", "s16-G73369811": "OpenAI成品",
+    "s16-G62470903": "Claude成品", "s16-G66788518": "Claude成品",
+    "s16-G97418451": "Gemini充值", "s16-G94794700": "Gemini充值",
+    "s16-G65673516": "OpenAI充值"
+  };
 
   const BRANDS = [
     { key: "featured", label: "精选" },
@@ -171,6 +181,7 @@
     brand: "featured",
     subtype: "all",
     store: "all",
+    storeCategory: null,
     query: "",
     activeHit: 0,
     manual: "account",
@@ -397,9 +408,11 @@
   }
 
   function featuredItems() {
-    return FEATURED_IDS.map(function (id) {
-      return products.find(function (item) { return item.id === id; });
-    }).filter(Boolean);
+    return products.filter(function (item) {
+      return itemInStock(item) && UNVERIFIED_PRODUCT_IDS.indexOf(item.id) === -1 && Number.isFinite(Number(item.price));
+    }).slice().sort(function (a, b) {
+      return a.price - b.price || a.displayTitle.localeCompare(b.displayTitle);
+    }).slice(0, FEATURED_LIMIT);
   }
 
   function brandScope(storeKey) {
@@ -407,6 +420,9 @@
     if (state.brand === "featured") list = featuredItems();
     else if (state.brand === "all") list = products.slice();
     else list = products.filter(function (item) { return item.brandKey === state.brand; });
+    if (state.storeCategory) list = list.filter(function (item) {
+      return item.store === state.storeCategory.store && VERIFIED_STORE_CATEGORY[item.id] === state.storeCategory.name;
+    });
     if (storeKey && storeKey !== "all") list = list.filter(function (item) { return item.store === storeKey; });
     else if (!storeKey) list = list.filter(inStore);
     return list;
@@ -439,7 +455,31 @@
   }
 
   function showSubtypes() {
-    return state.brand !== "featured";
+    return state.brand !== "featured" && !state.storeCategory;
+  }
+
+  function renderStoreCategories() {
+    let panel = $("store-category-panel");
+    const catRow = $("cat-row");
+    if (!catRow) return;
+    if (!panel) {
+      panel = document.createElement("details");
+      panel.id = "store-category-panel";
+      panel.style.margin = "12px 0";
+      panel.innerHTML = '<summary style="cursor:pointer;font-weight:700;padding:8px 0">浏览两家店铺全部分类</summary><div id="store-category-content"></div>';
+      catRow.insertAdjacentElement("afterend", panel);
+    }
+    const content = $("store-category-content");
+    content.innerHTML = '<p style="font-size:13px;color:#666;line-height:1.6">数字仅为本站已收录且核实店铺分类的商品数；0 不代表店铺无商品。未核实分类的商品仍可使用上方搜索或进入店铺查看。</p>' +
+      ["liandong", "16688"].map(function (store) {
+        const title = store === "liandong" ? "链动小铺" : "16688";
+        const buttons = STORE_CATEGORIES[store].map(function (name, index) {
+          const count = products.filter(function (item) { return item.store === store && VERIFIED_STORE_CATEGORY[item.id] === name; }).length;
+          const selected = state.storeCategory && state.storeCategory.store === store && state.storeCategory.name === name;
+          return '<button class="chip" type="button" data-store-category="' + store + ':' + index + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' + escapeHtml(name + ' (' + count + ')') + '</button>';
+        }).join(' ');
+        return '<div style="margin:10px 0"><strong>' + title + '</strong><div class="cat-row" style="margin-top:8px">' + buttons + '</div></div>';
+      }).join('');
   }
 
   function rowHtml(item) {
@@ -478,6 +518,7 @@
         );
       }).join("");
     }
+    renderStoreCategories();
     if (storeSwitch) {
       storeSwitch.innerHTML = STORES.map(function (store) {
         const count = brandScope(store.key).filter(matchesSubtype).length;
@@ -522,13 +563,13 @@
     const root = $("product-list");
     if (!root) return;
     const list = visibleProducts().slice().sort(function (a, b) {
-      if (state.brand === "featured") return FEATURED_IDS.indexOf(a.id) - FEATURED_IDS.indexOf(b.id);
-      return a.price - b.price;
+      return a.price - b.price || a.displayTitle.localeCompare(b.displayTitle);
     });
     root.innerHTML = list.map(rowHtml).join("");
     root.classList.toggle("is-split", list.length > 1);
     const current = BRANDS.find(function (brand) { return brand.key === state.brand; });
-    if ($("list-title")) $("list-title").textContent = current ? current.label : "精选";
+    if ($("list-title")) $("list-title").textContent = state.storeCategory ? (state.storeCategory.store === "liandong" ? "链动小铺 · " : "16688 · ") + state.storeCategory.name : (state.brand === "featured" ? "低价精选" : (current ? current.label : "精选"));
+    if ($("empty-state")) $("empty-state").textContent = state.storeCategory ? "本站暂未收录或核实此分类的商品，请搜索商品或进入对应店铺查看。" : "当前筛选下没有商品。";
     if ($("empty-state")) $("empty-state").classList.toggle("is-visible", list.length === 0);
     renderFilters();
   }
@@ -683,6 +724,7 @@
     state.brand = "all";
     state.subtype = "all";
     state.store = "all";
+    state.storeCategory = null;
     renderCatalog();
     const row = document.getElementById("product-" + id);
     if (row) {
@@ -710,9 +752,23 @@
         closeDrawer();
         return;
       }
+      const categoryBtn = event.target.closest("[data-store-category]");
+      if (categoryBtn) {
+        const parts = categoryBtn.getAttribute("data-store-category").split(":");
+        const name = STORE_CATEGORIES[parts[0]] && STORE_CATEGORIES[parts[0]][Number(parts[1])];
+        if (name) {
+          state.storeCategory = { store: parts[0], name: name };
+          state.store = parts[0];
+          state.brand = "all";
+          state.subtype = "all";
+          renderCatalog();
+        }
+        return;
+      }
       const brandBtn = event.target.closest("[data-brand]");
       if (brandBtn) {
         state.brand = brandBtn.getAttribute("data-brand");
+        state.storeCategory = null;
         state.subtype = "all";
         renderCatalog();
         return;
@@ -720,6 +776,7 @@
       const storeBtn = event.target.closest("[data-store-filter]");
       if (storeBtn) {
         state.store = storeBtn.getAttribute("data-store-filter");
+        state.storeCategory = null;
         renderCatalog();
         return;
       }
