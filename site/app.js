@@ -10,16 +10,20 @@
     liandong: ["XAI 充值", "Gemini成品", "邮箱", "Muse成品", "API额度", "Claude API", "XAI API", "Codex API", "Gemini API", "XAI成品", "Claude成品", "U卡", "Muse助力", "OpenAI充值", "Claude充值", "Gemini充值", "账号接马", "OpenAI team", "其他", "Openai成品"],
     "16688": ["Muse成品", "Gemini成品", "Claude成品", "OpenAI成品", "XAI成品", "OpenAI充值", "Claude充值", "Gemini充值", "邮箱", "Muse助力", "账号接M", "虚拟卡", "G Team", "其他", "API额度", "Claude API", "XAI API", "Codex API", "Gemini API", "XAI充值", "未分类"]
   };
-  // Only case/whitespace variants are merged. Every other original category remains available.
-  function categoryKey(name) { return String(name || "").replace(/\s+/g, "").toLowerCase(); }
+  // Merge spelling variants and the two verified OpenAI/G Team seat categories.
+  function categoryKey(name) {
+    const key = String(name || "").replace(/\s+/g, "").toLowerCase();
+    return key === "gteam" || key === "openaiteam" ? "openaiteam" : key;
+  }
   const UNIFIED_CATEGORIES = [];
   const CATEGORY_KEYS = {};
   Object.keys(STORE_CATEGORIES).forEach(function (store) {
     STORE_CATEGORIES[store].forEach(function (name) {
       const key = categoryKey(name);
       if (!CATEGORY_KEYS[key]) {
-        CATEGORY_KEYS[key] = name;
-        UNIFIED_CATEGORIES.push(name);
+        const label = key === "openaiteam" ? "OpenAI Team" : name;
+        CATEGORY_KEYS[key] = label;
+        UNIFIED_CATEGORIES.push(label);
       }
     });
   });
