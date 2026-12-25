@@ -444,10 +444,10 @@
       "delivery": "成品号",
       "title": "「典藏款绝版老号」 Muse成品号|310亿token 支持账密登录 质保首登 24小时",
       "price": 18.13,
-      "stock": "库存充足",
+      "stock": "缺货",
       "url": "https://www.16688.com.cn/goods/G70032947",
-      "stockLabel": "库存充足",
-      "inStock": true
+      "stockLabel": "缺货",
+      "inStock": false
     },
     {
       "id": "s16-G87825850",
@@ -471,11 +471,11 @@
       "category": "ChatGPT 成品号",
       "delivery": "成品号",
       "title": "【Plus成品号】UPI渠道 | 日抛 | 可Codex | 带RT | 保1小时 | 张密2FA邮箱url",
-      "price": 23.75,
-      "stock": "库存充足",
+      "price": 31.25,
+      "stock": "缺货",
       "url": "https://www.16688.com.cn/goods/G25508255",
-      "stockLabel": "库存充足",
-      "inStock": true
+      "stockLabel": "缺货",
+      "inStock": false
     },
     {
       "id": "s16-G86844650",
@@ -598,10 +598,10 @@
       "delivery": "原号代充",
       "title": "Gemini 学生  plus 卡密（1次）（成功率在70%-80%左右）可多次尝试-不过退回卡密",
       "price": 85.0,
-      "stock": "剩余2件",
+      "stock": "缺货",
       "url": "https://www.16688.com.cn/goods/G94794700",
-      "stockLabel": "剩余2件",
-      "inStock": true
+      "stockLabel": "缺货",
+      "inStock": false
     },
     {
       "id": "s16-G65673516",
