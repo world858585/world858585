@@ -10,6 +10,19 @@
     liandong: ["XAI 充值", "Gemini成品", "邮箱", "Muse成品", "API额度", "Claude API", "XAI API", "Codex API", "Gemini API", "XAI成品", "Claude成品", "U卡", "Muse助力", "OpenAI充值", "Claude充值", "Gemini充值", "账号接马", "OpenAI team", "其他", "Openai成品"],
     "16688": ["Muse成品", "Gemini成品", "Claude成品", "OpenAI成品", "XAI成品", "OpenAI充值", "Claude充值", "Gemini充值", "邮箱", "Muse助力", "账号接M", "虚拟卡", "G Team", "其他", "API额度", "Claude API", "XAI API", "Codex API", "Gemini API", "XAI充值", "未分类"]
   };
+  // Only case/whitespace variants are merged. Every other original category remains available.
+  function categoryKey(name) { return String(name || "").replace(/\s+/g, "").toLowerCase(); }
+  const UNIFIED_CATEGORIES = [];
+  const CATEGORY_KEYS = {};
+  Object.keys(STORE_CATEGORIES).forEach(function (store) {
+    STORE_CATEGORIES[store].forEach(function (name) {
+      const key = categoryKey(name);
+      if (!CATEGORY_KEYS[key]) {
+        CATEGORY_KEYS[key] = name;
+        UNIFIED_CATEGORIES.push(name);
+      }
+    });
+  });
   const VERIFIED_STORE_CATEGORY = {
     "s16-G49137624": "邮箱", "s16-G58846046": "邮箱",
     "s16-G50851899": "Gemini成品", "s16-G70032947": "Muse成品",
@@ -191,7 +204,7 @@
   };
 
   const state = {
-    brand: "featured",
+    brand: "all",
     subtype: "all",
     store: "all",
     storeCategory: null,
@@ -434,7 +447,7 @@
     else if (state.brand === "all") list = products.slice();
     else list = products.filter(function (item) { return item.brandKey === state.brand; });
     if (state.storeCategory) list = list.filter(function (item) {
-      return item.store === state.storeCategory.store && VERIFIED_STORE_CATEGORY[item.id] === state.storeCategory.name;
+      return categoryKey(VERIFIED_STORE_CATEGORY[item.id]) === categoryKey(state.storeCategory.name);
     });
     if (storeKey && storeKey !== "all") list = list.filter(function (item) { return item.store === storeKey; });
     else if (!storeKey) list = list.filter(inStore);
@@ -472,27 +485,17 @@
   }
 
   function renderStoreCategories() {
-    let panel = $("store-category-panel");
     const catRow = $("cat-row");
     if (!catRow) return;
-    if (!panel) {
-      panel = document.createElement("details");
-      panel.id = "store-category-panel";
-      panel.className = "store-category-panel";
-      panel.innerHTML = '<summary>浏览两家店铺全部分类</summary><div id="store-category-content"></div>';
-      catRow.insertAdjacentElement("afterend", panel);
-    }
-    const content = $("store-category-content");
-    content.innerHTML = '<p class="category-note">数字仅为本站已收录且核实店铺分类的商品数；0 不代表店铺无商品。未核实分类的商品仍可使用上方搜索或进入店铺查看。</p>' +
-      ["liandong", "16688"].map(function (store) {
-        const title = store === "liandong" ? "链动小铺" : "16688";
-        const buttons = STORE_CATEGORIES[store].map(function (name, index) {
-          const count = products.filter(function (item) { return item.store === store && VERIFIED_STORE_CATEGORY[item.id] === name; }).length;
-          const selected = state.storeCategory && state.storeCategory.store === store && state.storeCategory.name === name;
-          return '<button class="chip" type="button" data-store-category="' + store + ':' + index + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' + escapeHtml(name + ' (' + count + ')') + '</button>';
-        }).join(' ');
-        return '<div class="category-store-group"><strong>' + title + '</strong><div class="cat-row">' + buttons + '</div></div>';
-      }).join('');
+    catRow.setAttribute("aria-label", "统一商品分类");
+    catRow.setAttribute("role", "toolbar");
+    catRow.innerHTML = UNIFIED_CATEGORIES.map(function (name, index) {
+        const count = products.filter(function (item) {
+          return categoryKey(VERIFIED_STORE_CATEGORY[item.id]) === categoryKey(name);
+        }).length;
+        const selected = state.storeCategory && categoryKey(state.storeCategory.name) === categoryKey(name);
+        return '<button class="chip" type="button" data-category="' + index + '" aria-pressed="' + (selected ? "true" : "false") + '" aria-label="' + escapeHtml(name + "，本站已确认归属商品 " + count + " 件；0 不代表店铺无货") + '">' + escapeHtml(name + " (" + count + ")") + "</button>";
+      }).join("");
   }
 
   function rowHtml(item) {
@@ -519,18 +522,8 @@
   }
 
   function renderFilters() {
-    const catRow = $("cat-row");
     const subRow = $("sub-row");
     const storeSwitch = $("store-switch");
-    if (catRow) {
-      catRow.innerHTML = BRANDS.map(function (brand) {
-        return (
-          '<button class="chip" type="button" data-brand="' + brand.key + '" aria-pressed="' +
-          (state.brand === brand.key ? "true" : "false") + '">' +
-          escapeHtml(brand.label + " (" + countBrand(brand.key) + ")") + "</button>"
-        );
-      }).join("");
-    }
     renderStoreCategories();
     if (storeSwitch) {
       storeSwitch.innerHTML = STORES.map(function (store) {
@@ -581,7 +574,7 @@
     root.innerHTML = list.map(rowHtml).join("");
     root.classList.toggle("is-split", list.length > 1);
     const current = BRANDS.find(function (brand) { return brand.key === state.brand; });
-    if ($("list-title")) $("list-title").textContent = state.storeCategory ? (state.storeCategory.store === "liandong" ? "链动小铺 · " : "16688 · ") + state.storeCategory.name : (state.brand === "featured" ? "低价精选" : (current ? current.label : "精选"));
+    if ($("list-title")) $("list-title").textContent = state.storeCategory ? state.storeCategory.name : (current ? current.label : "商品目录");
     if ($("empty-state")) $("empty-state").textContent = state.storeCategory ? "本站暂未收录或核实此分类的商品，请搜索商品或进入对应店铺查看。" : "当前筛选下没有商品。";
     if ($("empty-state")) $("empty-state").classList.toggle("is-visible", list.length === 0);
     renderFilters();
@@ -782,6 +775,16 @@
         }
         return;
       }
+      const unifiedCategoryBtn = event.target.closest("[data-category]");
+      if (unifiedCategoryBtn) {
+        const selected = unifiedCategoryBtn.getAttribute("data-category");
+        state.storeCategory = { name: UNIFIED_CATEGORIES[Number(selected)] };
+        state.brand = "all";
+        state.store = "all";
+        state.subtype = "all";
+        renderCatalog();
+        return;
+      }
       const brandBtn = event.target.closest("[data-brand]");
       if (brandBtn) {
         state.brand = brandBtn.getAttribute("data-brand");
@@ -862,6 +865,12 @@
   async function initHome() {
     const catalog = await loadCatalog();
     products = (catalog.items || []).map(enrich);
+    const firstPopulatedCategory = UNIFIED_CATEGORIES.find(function (name) {
+      return products.some(function (item) {
+        return categoryKey(VERIFIED_STORE_CATEGORY[item.id]) === categoryKey(name);
+      });
+    });
+    if (firstPopulatedCategory) state.storeCategory = { name: firstPopulatedCategory };
     renderStoreLinks();
     renderCatalog();
     renderManual();

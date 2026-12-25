@@ -201,6 +201,7 @@ button { cursor: pointer; }
 .cat-row, .sub-row {
   display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
 }
+.cat-row { flex-wrap: nowrap; overscroll-behavior-inline: contain; }
 .cat-row::-webkit-scrollbar, .sub-row::-webkit-scrollbar { display: none; }
 .sub-row { margin-top: 6px; }
 .sub-row[hidden] { display: none; }
@@ -498,6 +499,8 @@ noscript ul { margin: 12px 0 0; padding-left: 1.2em; }
   .hot-row {
     display: none;
   }
+  .filter-inner { padding: 7px 0; }
+  .cat-row { max-width: 100%; padding: 1px 1px 3px; }
 }
 
 @media (max-width: 420px) {
