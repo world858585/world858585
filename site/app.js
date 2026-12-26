@@ -195,7 +195,7 @@
     "ld-93k1zl": { cat: "grok", sub: "grok-premium", title: "Grok Premium 4X 月卡", spec: "4X月卡", keys: "grok premium 4x 月卡 蓝v bot" },
     "s16-G46023090": { cat: "team", sub: "team-solo", title: "Team 1X 独享席位", spec: "独享不踢", keys: "team 1x 席位 车头" },
     "s16-G87825850": { cat: "team", sub: "team-biz", title: "Team 商业子席位", spec: "商业子席", keys: "team 商业 子席位" },
-    "ld-4ugsxn": { cat: "team", sub: "team-10x", title: "Team 10x 席位（新车）", spec: "10x新车", keys: "team 10x 席位 新车" },
+    "ld-4ugsxn": { cat: "team", sub: "team-10x", title: "Team 10x 非轮转席位", spec: "降智车", keys: "team 10x 非轮转 降智车 siwc" },
     "s16-G99001373": { cat: "muse", sub: "muse-boost", title: "Muse 助力卡密（1次）", spec: "1次", keys: "muse 助力 卡密 1次 10亿" },
     "s16-G86844650": { cat: "muse", sub: "muse-account", title: "Muse 10亿词元成品号", spec: "10亿词元", keys: "muse 成品 10亿" },
     "s16-G44596000": { cat: "muse", sub: "muse-boost", title: "Muse 助力卡密（30次）", spec: "30次", keys: "muse 助力 卡密 30次 300亿" },
