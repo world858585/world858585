@@ -452,7 +452,7 @@
     else if (state.brand === "all") list = products.slice();
     else list = products.filter(function (item) { return item.brandKey === state.brand; });
     if (state.storeCategory) list = list.filter(function (item) {
-      return categoryKey(VERIFIED_STORE_CATEGORY[item.id]) === categoryKey(state.storeCategory.name);
+      return categoryKey(item.storeCategory || VERIFIED_STORE_CATEGORY[item.id]) === categoryKey(state.storeCategory.name);
     });
     if (storeKey && storeKey !== "all") list = list.filter(function (item) { return item.store === storeKey; });
     else if (!storeKey) list = list.filter(inStore);
@@ -496,7 +496,7 @@
     catRow.setAttribute("role", "toolbar");
     catRow.innerHTML = UNIFIED_CATEGORIES.map(function (name, index) {
         const count = products.filter(function (item) {
-          return categoryKey(VERIFIED_STORE_CATEGORY[item.id]) === categoryKey(name);
+          return categoryKey(item.storeCategory || VERIFIED_STORE_CATEGORY[item.id]) === categoryKey(name);
         }).length;
         const selected = state.storeCategory && categoryKey(state.storeCategory.name) === categoryKey(name);
         return '<button class="chip" type="button" data-category="' + index + '" aria-pressed="' + (selected ? "true" : "false") + '" aria-label="' + escapeHtml(name + "，本站已确认归属商品 " + count + " 件；0 不代表店铺无货") + '">' + escapeHtml(name + " (" + count + ")") + "</button>";
@@ -577,7 +577,7 @@
     const list = visibleProducts().slice().sort(function (a, b) {
       return a.price - b.price || a.displayTitle.localeCompare(b.displayTitle);
     });
-    root.innerHTML = list.map(rowHtml).join("");
+    root.innerHTML = list.slice(0,200).map(rowHtml).join("") + (list.length>200 ? '<p class="search-head">共 ' + list.length + ' 款，已显示前 200 款，请用上方搜索或分类缩小范围，点击商品直达详情页。</p>' : "");
     root.classList.toggle("is-split", list.length > 1);
     const current = BRANDS.find(function (brand) { return brand.key === state.brand; });
     if ($("list-title")) $("list-title").textContent = state.storeCategory ? state.storeCategory.name : (current ? current.label : "商品目录");
@@ -605,7 +605,7 @@
     panel.innerHTML =
       '<p class="search-head">找到 ' + hits.length + " 款 · 点击直达对应商品页</p>" +
       (hits.some(function (item) { return item.store === "16688"; }) ? '<a class="search-store-link" href="' + STORE_16688_URL + '" target="_blank" rel="noopener noreferrer">逛16688店铺 · 查看全部商品 ↗</a>' : "") +
-      hits.map(function (item, index) {
+      hits.slice(0,100).map(function (item, index) {
         const spec = [item.delivery, item.spec].filter(Boolean).join(" · ");
         return (
           '<a class="search-hit' + (index === state.activeHit ? " is-active" : "") +
@@ -874,13 +874,7 @@
   async function initHome() {
     const catalog = await loadCatalog();
     products = (catalog.items || []).map(enrich);
-    const firstPopulatedCategory = UNIFIED_CATEGORIES.find(function (name) {
-      return products.some(function (item) {
-        return categoryKey(VERIFIED_STORE_CATEGORY[item.id]) === categoryKey(name);
-      });
-    });
-    if (firstPopulatedCategory) state.storeCategory = { name: firstPopulatedCategory };
-    renderStoreLinks();
+        renderStoreLinks();
     renderCatalog();
     renderManual();
     bindHome();
