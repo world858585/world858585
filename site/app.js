@@ -1,6 +1,7 @@
 (function () {
   const AGENT_CODE = "1212";
   const FEATURED_LIMIT = 8;
+  const STORE_16688_URL = "https://www.16688.com.cn/shop/S469191";
   // These two product pages currently report unavailable; do not infer stock.
   const UNVERIFIED_PRODUCT_IDS = ["s16-G46023090", "s16-G89780272"];
 
@@ -514,7 +515,8 @@
       '</span><span class="row-spec">' + escapeHtml(spec) + "</span></span>" +
       '<span class="row-stock">' + escapeHtml(stockLabel(item)) + "</span>" +
       '<span class="row-price">' + formatPrice(item.price) + "</span></a>" +
-      '<button class="row-info" type="button" data-detail="' + escapeHtml(item.id) + '">说明</button></div>'
+      '<button class="row-info" type="button" data-detail="' + escapeHtml(item.id) + '">说明</button>' +
+      (item.store === "16688" ? '<a class="row-store-link" href="' + STORE_16688_URL + '" target="_blank" rel="noopener noreferrer">逛16688店铺 · 查看全部商品 ↗</a>' : "") + '</div>'
     );
   }
 
@@ -596,12 +598,13 @@
     const hits = searchHits(q);
     panel.hidden = false;
     if (!hits.length) {
-      panel.innerHTML = '<p class="search-empty">没有匹配商品。试试 ChatGPT Plus、Claude Pro、Gemini、Team、16688 或链动小铺。</p>';
+      panel.innerHTML = '<p class="search-empty">本站没有匹配商品，可去店铺浏览更多。</p><a class="search-store-link" href="' + STORE_16688_URL + '" target="_blank" rel="noopener noreferrer">逛16688店铺 · 查看全部商品 ↗</a>';
       return;
     }
     if (state.activeHit >= hits.length) state.activeHit = 0;
     panel.innerHTML =
-      '<p class="search-head">找到 ' + hits.length + " 款 · 点击直达对应店铺下单</p>" +
+      '<p class="search-head">找到 ' + hits.length + " 款 · 点击直达对应商品页</p>" +
+      (hits.some(function (item) { return item.store === "16688"; }) ? '<a class="search-store-link" href="' + STORE_16688_URL + '" target="_blank" rel="noopener noreferrer">逛16688店铺 · 查看全部商品 ↗</a>' : "") +
       hits.map(function (item, index) {
         const spec = [item.delivery, item.spec].filter(Boolean).join(" · ");
         return (
@@ -672,14 +675,16 @@
       '</span><span class="drawer-chip">' + escapeHtml(item.delivery || "") +
       '</span><span class="drawer-chip">' + escapeHtml(stockLabel(item)) + "</span></div>" +
       '<p class="drawer-price">' + formatPrice(item.price) + "</p>" +
+      (item.store === "16688" ? '<p class="store-browse-hint">想看更多？点击下方“逛16688店铺”浏览全部商品。</p>' : "") +
       "<h3>商品详细说明</h3><ul>" +
       item.facts.map(function (line) { return "<li>" + escapeHtml(line) + "</li>"; }).join("") +
       "</ul><h3>使用步骤</h3><ol>" +
       item.steps.map(function (line) { return "<li>" + escapeHtml(line) + "</li>"; }).join("") +
       '</ol><p class="drawer-note">实时库存、价格和质保以店铺商品页为准。售后请在对应下单店铺订单页联系本店客服。</p>';
     cta.innerHTML =
-      '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">前往' +
-      escapeHtml(storeLabel(item)) + "下单 →</a>";
+      '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">查看' +
+      escapeHtml(storeLabel(item)) + "商品页 →</a>" +
+      (item.store === "16688" ? '<a class="drawer-store-link" href="' + STORE_16688_URL + '" target="_blank" rel="noopener noreferrer">逛16688店铺 · 查看全部商品 ↗</a>' : "");
     root.hidden = false;
     document.body.style.overflow = "hidden";
   }
