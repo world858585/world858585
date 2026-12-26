@@ -43,7 +43,7 @@
     "ld-dazaw1": "OpenAI充值", "ld-z77het": "OpenAI充值",
     "ld-d55xbi": "Claude成品", "ld-w6nx50": "Claude成品",
     "ld-7v2sfk": "Claude成品", "ld-8pei7c": "Claude成品",
-    "ld-noi06j": "邮箱", "ld-4ugsxn": "OpenAI team",
+    "ld-noi06j": "邮箱", "ld-f976di": "邮箱", "ld-4ugsxn": "OpenAI team",
     "ld-3w93w9": "Openai成品", "ld-lf1hdd": "Openai成品",
     "ld-66sxzq": "Openai成品", "ld-zbh5vo": "Openai成品",
     "ld-utd3gg": "Openai成品", "ld-9tv0mo": "Openai成品",
