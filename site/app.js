@@ -230,7 +230,7 @@
   };
 
   const state = {
-    brand: "all",
+    brand: "featured",
     subtype: "all",
     store: "all",
     storeCategory: null,
@@ -596,7 +596,7 @@
     if (!root) return;
     let list = visibleProducts().slice();
     if (state.storeCategory) {
-      list = list.filter(function(i){return itemInStock(i) && i.price>=3;});
+      list = list.filter(function(i){return itemInStock(i) && i.price>=10;});
       list.sort(function(a,b){return a.price-b.price;});
       const seen={}; list=list.filter(function(i){const k=i.displayTitle.replace(/[0-9¥￥\s]/g,'').slice(0,18); if(seen[k])return false; seen[k]=1; return true;}).slice(0,60);
     }
@@ -770,7 +770,7 @@
     const row = document.getElementById("product-" + id);
     if (row) {
       row.classList.add("is-target");
-      row.scrollIntoView({ behavior: "smooth", block: "center" });
+      row.scrollIntoView({ behavior: "auto", block: "center" });
     }
   }
 
@@ -806,7 +806,7 @@
           const panel = $("store-category-panel");
           if (panel) panel.open = false;
           const catalog = $("catalog");
-          if (catalog) catalog.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (catalog) catalog.scrollIntoView({ behavior: "auto", block: "start" });
         }
         return;
       }
@@ -819,7 +819,7 @@
         state.store = "all";
         state.subtype = "all";
         renderCatalog();
-        const lt = $("list-title"); if (lt) lt.scrollIntoView({behavior:"smooth",block:"start"});
+        const lt = $("list-title"); if (lt) lt.scrollIntoView({behavior:"auto",block:"start"});
         return;
       }
       const brandBtn = event.target.closest("[data-brand]");
