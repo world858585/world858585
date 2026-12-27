@@ -807,11 +807,13 @@
       const unifiedCategoryBtn = event.target.closest("[data-category]");
       if (unifiedCategoryBtn) {
         const selected = unifiedCategoryBtn.getAttribute("data-category");
-        state.storeCategory = { name: UNIFIED_CATEGORIES[Number(selected)] };
+        const catName = UNIFIED_CATEGORIES[Number(selected)];
+        state.storeCategory = (state.storeCategory && state.storeCategory.name === catName) ? null : { name: catName };
         state.brand = "all";
         state.store = "all";
         state.subtype = "all";
         renderCatalog();
+        const lt = $("list-title"); if (lt) lt.scrollIntoView({behavior:"smooth",block:"start"});
         return;
       }
       const brandBtn = event.target.closest("[data-brand]");

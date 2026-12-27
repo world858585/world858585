@@ -212,7 +212,7 @@ button { cursor: pointer; }
   font-size: 12px; font-weight: 650; white-space: nowrap;
 }
 .chip:hover { border-color: var(--line-strong); color: var(--ink); }
-.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chip[aria-pressed="true"] { background:#0a7d4f; border-color:#0a7d4f; color:#fff; font-weight:800; transform:scale(1.05); box-shadow:0 4px 14px rgb(10 125 79 / 35%); } .chip:active{transform:scale(.96)}
 
 .catalog { padding: 0 0 18px; }
 .list-head {
