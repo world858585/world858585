@@ -460,11 +460,16 @@
   }
 
   function featuredItems() {
-    return products.filter(function (item) {
-      return itemInStock(item) && item.price>=30 && item.price<=300 && /plus.*(代充|成品|月卡)|claude pro|gemini pro|pro 5x|pro 10x|grok/i.test(item.title) && UNVERIFIED_PRODUCT_IDS.indexOf(item.id) === -1;
-    }).slice().sort(function (a, b) {
-      const as=itemInStock(a)?0:1, bs=itemInStock(b)?0:1; if(as!==bs) return as-bs; const aj=a.price<1?1:0, bj=b.price<1?1:0; if(aj!==bj) return aj-bj; return a.price-b.price;
-    }).slice(0, FEATURED_LIMIT);
+    var groups=[/plus.*代充/i,/plus.*(成品|月卡)/i,/claude pro/i,/gemini pro/i,/pro 5x/i,/pro 10x/i,/grok/i,/cursor/i];
+    var pool=products.filter(function(item){return itemInStock(item)&&item.price>=30&&item.price<=1500&&UNVERIFIED_PRODUCT_IDS.indexOf(item.id)===-1&&!/接马|邀请卡|visa/i.test(item.title);});
+    var out=[],seen={};
+    for(var round=0;round<4&&out.length<FEATURED_LIMIT;round++){
+      groups.forEach(function(g){
+        var cand=pool.filter(function(i){return g.test(i.title)&&!seen[i.id];}).sort(function(a,b){return a.price-b.price;})[0];
+        if(cand&&out.length<FEATURED_LIMIT){seen[cand.id]=1;out.push(cand);}
+      });
+    }
+    return out;
   }
 
   function brandScope(storeKey) {
