@@ -814,7 +814,7 @@
       if (unifiedCategoryBtn) {
         const selected = unifiedCategoryBtn.getAttribute("data-category");
         const catName = UNIFIED_CATEGORIES[Number(selected)];
-        state.storeCategory = (state.storeCategory && state.storeCategory.name === catName) ? null : { name: catName };
+        state.storeCategory = { name: catName };
         state.brand = "all";
         state.store = "all";
         state.subtype = "all";
@@ -833,7 +833,6 @@
       const storeBtn = event.target.closest("[data-store-filter]");
       if (storeBtn) {
         state.store = storeBtn.getAttribute("data-store-filter");
-        state.storeCategory = null;
         renderCatalog();
         return;
       }
