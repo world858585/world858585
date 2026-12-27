@@ -520,7 +520,7 @@
           return categoryKey(deriveStoreCategory(item)) === categoryKey(name);
         }).length;
         const selected = state.storeCategory && categoryKey(state.storeCategory.name) === categoryKey(name);
-        return '<button class="chip" type="button" data-category="' + index + '" aria-pressed="' + (selected ? "true" : "false") + '" aria-label="' + escapeHtml(name + "，本站已确认归属商品 " + count + " 件；0 不代表店铺无货") + '">' + escapeHtml(name + " (" + count + ")") + "</button>";
+        return '<button class="chip" type="button" data-category="' + index + '" aria-pressed="' + (selected ? "true" : "false") + '" aria-label="' + escapeHtml(name + "，本站已确认归属商品 " + count + " 件；0 不代表店铺无货") + '">' + escapeHtml(name) + "</button>";
       }).join("");
   }
 
