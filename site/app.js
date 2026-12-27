@@ -603,7 +603,7 @@
     list = list.sort(function (a, b) {
       const as=itemInStock(a)?0:1, bs=itemInStock(b)?0:1; if(as!==bs) return as-bs; const aj=a.price<1?1:0, bj=b.price<1?1:0; if(aj!==bj) return aj-bj; return a.price-b.price;
     });
-    root.innerHTML = list.slice(0,200).map(rowHtml).join("") + (list.length>200 ? '<p class="search-head">共 ' + list.length + ' 款，已显示前 200 款，请用上方搜索或分类缩小范围，点击商品直达详情页。</p>' : "");
+    root.innerHTML = list.slice(0,200).map(rowHtml).join("") + (state.storeCategory ? '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px"><a href="'+STORE_CHAIN_URL+'" target="_blank" style="display:block;padding:16px;border-radius:14px;background:#0a7d4f;color:#fff;text-decoration:none;font-weight:800;text-align:center">逛链动小铺<br><span style="font-weight:400;font-size:13px">全部商品 · 点击进店</span></a><a href="'+STORE_16688_URL+'" target="_blank" style="display:block;padding:16px;border-radius:14px;background:#1a56db;color:#fff;text-decoration:none;font-weight:800;text-align:center">逛16688店铺<br><span style="font-weight:400;font-size:13px">全部商品 · 点击进店</span></a></div>' : "") + (list.length>200 ? '<p class="search-head">共 ' + list.length + ' 款，已显示前 200 款，请用上方搜索或分类缩小范围，点击商品直达详情页。</p>' : "");
     root.classList.toggle("is-split", list.length > 1);
     const current = BRANDS.find(function (brand) { return brand.key === state.brand; });
     if ($("list-title")) $("list-title").textContent = state.storeCategory ? state.storeCategory.name : (current ? current.label : "商品目录");
