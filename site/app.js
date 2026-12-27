@@ -551,7 +551,7 @@
     const subRow = $("sub-row");
     const storeSwitch = $("store-switch");
     renderStoreCategories();
-    if (storeSwitch) {
+    if (storeSwitch) { storeSwitch.style.display = state.storeCategory ? "none" : "";
       storeSwitch.innerHTML = STORES.map(function (store) {
         const count = brandScope(store.key).filter(matchesSubtype).length;
         return (
@@ -598,7 +598,7 @@
     if (state.storeCategory) {
       list = list.filter(function(i){return itemInStock(i) && i.price>=10;});
       list.sort(function(a,b){return a.price-b.price;});
-      const seen={}; list=list.filter(function(i){const k=i.displayTitle.replace(/[0-9¥￥\s]/g,'').slice(0,18); if(seen[k])return false; seen[k]=1; return true;}).slice(0,60);
+      const seen={}; list=list.filter(function(i){const k=i.displayTitle.replace(/[0-9¥￥\s]/g,'').slice(0,18); if(seen[k])return false; seen[k]=1; return true;}).slice(0,20);
     }
     list = list.sort(function (a, b) {
       const as=itemInStock(a)?0:1, bs=itemInStock(b)?0:1; if(as!==bs) return as-bs; const aj=a.price<1?1:0, bj=b.price<1?1:0; if(aj!==bj) return aj-bj; return a.price-b.price;
