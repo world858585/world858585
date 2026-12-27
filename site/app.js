@@ -53,6 +53,26 @@
     "ld-m5u08n": "其他", "ld-yypyfo": "其他"
   };
 
+
+  function deriveStoreCategory(item) {
+    if (item.storeCategory) return item.storeCategory;
+    if (VERIFIED_STORE_CATEGORY[item.id]) return VERIFIED_STORE_CATEGORY[item.id];
+    const c = item.category || ""; const t = (item.title || "").toLowerCase();
+    if (c.indexOf("Muse 助力") !== -1) return "Muse助力";
+    if (c.indexOf("Muse") !== -1) return "Muse成品";
+    if (c.indexOf("Gemini 成品") !== -1) return "Gemini成品";
+    if (c.indexOf("Gemini") !== -1) return "Gemini充值";
+    if (c.indexOf("Claude 成品") !== -1) return "Claude成品";
+    if (c.indexOf("Claude") !== -1) return "Claude充值";
+    if (c.indexOf("Grok") !== -1 && c.indexOf("成品") !== -1) return "XAI成品";
+    if (c.indexOf("Grok") !== -1) return "XAI充值";
+    if (c.indexOf("Team") !== -1) return "OpenAI team";
+    if (c.indexOf("邮箱") !== -1) return "邮箱";
+    if (c.indexOf("ChatGPT 成品") !== -1) return "Openai成品";
+    if (c.indexOf("ChatGPT") !== -1) return "OpenAI充值";
+    if (t.indexOf("接马") !== -1 || t.indexOf("接码") !== -1) return "账号接马";
+    return "其他";
+  }
   const BRANDS = [
     { key: "featured", label: "精选" },
     { key: "chatgpt", label: "ChatGPT" },
@@ -453,7 +473,7 @@
     else if (state.brand === "all") list = products.slice();
     else list = products.filter(function (item) { return item.brandKey === state.brand; });
     if (state.storeCategory) list = list.filter(function (item) {
-      return categoryKey(item.storeCategory || VERIFIED_STORE_CATEGORY[item.id]) === categoryKey(state.storeCategory.name);
+      return categoryKey(deriveStoreCategory(item)) === categoryKey(state.storeCategory.name);
     });
     if (storeKey && storeKey !== "all") list = list.filter(function (item) { return item.store === storeKey; });
     else if (!storeKey) list = list.filter(inStore);
@@ -497,7 +517,7 @@
     catRow.setAttribute("role", "toolbar");
     catRow.innerHTML = UNIFIED_CATEGORIES.map(function (name, index) {
         const count = products.filter(function (item) {
-          return categoryKey(item.storeCategory || VERIFIED_STORE_CATEGORY[item.id]) === categoryKey(name);
+          return categoryKey(deriveStoreCategory(item)) === categoryKey(name);
         }).length;
         const selected = state.storeCategory && categoryKey(state.storeCategory.name) === categoryKey(name);
         return '<button class="chip" type="button" data-category="' + index + '" aria-pressed="' + (selected ? "true" : "false") + '" aria-label="' + escapeHtml(name + "，本站已确认归属商品 " + count + " 件；0 不代表店铺无货") + '">' + escapeHtml(name + " (" + count + ")") + "</button>";
@@ -516,8 +536,7 @@
       '</span><span class="row-spec">' + escapeHtml(spec) + "</span></span>" +
       '<span class="row-stock">' + escapeHtml(stockLabel(item)) + "</span>" +
       '<span class="row-price">' + formatPrice(item.price) + "</span></a>" +
-      '<button class="row-info" type="button" data-detail="' + escapeHtml(item.id) + '">说明</button>' +
-      (item.store === "16688" ? '<a class="row-store-link" href="' + STORE_16688_URL + '" target="_blank" rel="noopener noreferrer">逛16688店铺 · 查看全部商品 ↗</a>' : '<a class="row-store-link" href="' + STORE_CHAIN_URL + '" target="_blank" rel="noopener noreferrer">逛链动小铺 · 查看全部商品 ↗</a>') + '</div>'
+      '<button class="row-info" type="button" data-detail="' + escapeHtml(item.id) + '">说明</button>' + + '</div>'
     );
   }
 
