@@ -55,7 +55,7 @@
 
 
   function deriveStoreCategory(item) {
-    if (item.storeCategory) return item.storeCategory;
+    if (item.storeCategory && item.storeCategory!=="其他") return item.storeCategory;
     if (VERIFIED_STORE_CATEGORY[item.id]) return VERIFIED_STORE_CATEGORY[item.id];
     const c = item.category || ""; const t = (item.title || "").toLowerCase();
     if (c.indexOf("Muse 助力") !== -1) return "Muse助力";
