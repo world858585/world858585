@@ -1,6 +1,6 @@
 (function () {
   const AGENT_CODE = "1212";
-  const FEATURED_LIMIT = 8;
+  const FEATURED_LIMIT = 20;
   const STORE_16688_URL = "https://www.16688.com.cn/shop/S469191";
   const STORE_CHAIN_URL = "https://wzyp.cn/shop/RHWKFSFQ";
   // These two product pages currently report unavailable; do not infer stock.
@@ -461,7 +461,7 @@
 
   function featuredItems() {
     return products.filter(function (item) {
-      return itemInStock(item) && UNVERIFIED_PRODUCT_IDS.indexOf(item.id) === -1 && Number.isFinite(Number(item.price));
+      return itemInStock(item) && item.price>=30 && item.price<=300 && /plus|claude|gemini|grok|muse/i.test(item.title) && UNVERIFIED_PRODUCT_IDS.indexOf(item.id) === -1;
     }).slice().sort(function (a, b) {
       const as=itemInStock(a)?0:1, bs=itemInStock(b)?0:1; if(as!==bs) return as-bs; const aj=a.price<1?1:0, bj=b.price<1?1:0; if(aj!==bj) return aj-bj; return a.price-b.price;
     }).slice(0, FEATURED_LIMIT);
