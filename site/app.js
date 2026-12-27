@@ -2,6 +2,7 @@
   const AGENT_CODE = "1212";
   const FEATURED_LIMIT = 8;
   const STORE_16688_URL = "https://www.16688.com.cn/shop/S469191";
+  const STORE_CHAIN_URL = "https://wzyp.cn/shop/RHWKFSFQ";
   // These two product pages currently report unavailable; do not infer stock.
   const UNVERIFIED_PRODUCT_IDS = ["s16-G46023090", "s16-G89780272"];
 
@@ -516,7 +517,7 @@
       '<span class="row-stock">' + escapeHtml(stockLabel(item)) + "</span>" +
       '<span class="row-price">' + formatPrice(item.price) + "</span></a>" +
       '<button class="row-info" type="button" data-detail="' + escapeHtml(item.id) + '">说明</button>' +
-      (item.store === "16688" ? '<a class="row-store-link" href="' + STORE_16688_URL + '" target="_blank" rel="noopener noreferrer">逛16688店铺 · 查看全部商品 ↗</a>' : "") + '</div>'
+      (item.store === "16688" ? '<a class="row-store-link" href="' + STORE_16688_URL + '" target="_blank" rel="noopener noreferrer">逛16688店铺 · 查看全部商品 ↗</a>' : '<a class="row-store-link" href="' + STORE_CHAIN_URL + '" target="_blank" rel="noopener noreferrer">逛链动小铺 · 查看全部商品 ↗</a>') + '</div>'
     );
   }
 
@@ -675,7 +676,7 @@
       '</span><span class="drawer-chip">' + escapeHtml(item.delivery || "") +
       '</span><span class="drawer-chip">' + escapeHtml(stockLabel(item)) + "</span></div>" +
       '<p class="drawer-price">' + formatPrice(item.price) + "</p>" +
-      (item.store === "16688" ? '<p class="store-browse-hint">想看更多？点击下方“逛16688店铺”浏览全部商品。</p>' : "") +
+      '<p class="store-browse-hint">想看更多？点击下方进店浏览全部商品。</p>' +
       "<h3>商品详细说明</h3><ul>" +
       item.facts.map(function (line) { return "<li>" + escapeHtml(line) + "</li>"; }).join("") +
       "</ul><h3>使用步骤</h3><ol>" +
@@ -684,7 +685,7 @@
     cta.innerHTML =
       '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">查看' +
       escapeHtml(storeLabel(item)) + "商品页 →</a>" +
-      (item.store === "16688" ? '<a class="drawer-store-link" href="' + STORE_16688_URL + '" target="_blank" rel="noopener noreferrer">逛16688店铺 · 查看全部商品 ↗</a>' : "");
+      (item.store === "16688" ? '<a class="drawer-store-link" href="' + STORE_16688_URL + '" target="_blank" rel="noopener noreferrer">进16688店铺逛逛 · 查看全部商品 ↗</a>' : '<a class="drawer-store-link" href="' + STORE_CHAIN_URL + '" target="_blank" rel="noopener noreferrer">进链动小铺逛逛 · 查看全部商品 ↗</a>');
     root.hidden = false;
     document.body.style.overflow = "hidden";
   }
