@@ -594,7 +594,13 @@
   function renderCatalog() {
     const root = $("product-list");
     if (!root) return;
-    const list = visibleProducts().slice().sort(function (a, b) {
+    let list = visibleProducts().slice();
+    if (state.storeCategory) {
+      list = list.filter(function(i){return itemInStock(i) && i.price>=3;});
+      list.sort(function(a,b){return a.price-b.price;});
+      const seen={}; list=list.filter(function(i){const k=i.displayTitle.replace(/[0-9¥￥\s]/g,'').slice(0,18); if(seen[k])return false; seen[k]=1; return true;}).slice(0,60);
+    }
+    list = list.sort(function (a, b) {
       const as=itemInStock(a)?0:1, bs=itemInStock(b)?0:1; if(as!==bs) return as-bs; const aj=a.price<1?1:0, bj=b.price<1?1:0; if(aj!==bj) return aj-bj; return a.price-b.price;
     });
     root.innerHTML = list.slice(0,200).map(rowHtml).join("") + (list.length>200 ? '<p class="search-head">共 ' + list.length + ' 款，已显示前 200 款，请用上方搜索或分类缩小范围，点击商品直达详情页。</p>' : "");
