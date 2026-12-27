@@ -536,7 +536,7 @@
       '</span><span class="row-spec">' + escapeHtml(spec) + "</span></span>" +
       '<span class="row-stock">' + escapeHtml(stockLabel(item)) + "</span>" +
       '<span class="row-price">' + formatPrice(item.price) + "</span></a>" +
-      '<button class="row-info" type="button" data-detail="' + escapeHtml(item.id) + '">说明</button>' + + '</div>'
+      '<button class="row-info" type="button" data-detail="' + escapeHtml(item.id) + '">说明</button>' +'</div>'
     );
   }
 
