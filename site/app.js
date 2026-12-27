@@ -461,7 +461,7 @@
 
   function featuredItems() {
     return products.filter(function (item) {
-      return itemInStock(item) && item.price>=30 && item.price<=300 && /plus|claude|gemini|grok|muse/i.test(item.title) && UNVERIFIED_PRODUCT_IDS.indexOf(item.id) === -1;
+      return itemInStock(item) && item.price>=30 && item.price<=300 && /plus.*(代充|成品|月卡)|claude pro|gemini pro|pro 5x|pro 10x|grok/i.test(item.title) && UNVERIFIED_PRODUCT_IDS.indexOf(item.id) === -1;
     }).slice().sort(function (a, b) {
       const as=itemInStock(a)?0:1, bs=itemInStock(b)?0:1; if(as!==bs) return as-bs; const aj=a.price<1?1:0, bj=b.price<1?1:0; if(aj!==bj) return aj-bj; return a.price-b.price;
     }).slice(0, FEATURED_LIMIT);
