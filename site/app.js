@@ -492,7 +492,7 @@
   function brandScope(storeKey) {
     let list;
     if (state.brand === "featured") list = featuredItems();
-    else if (SPECIAL_BRANDS[state.brand]) list = products.filter(function(item){return SPECIAL_BRANDS[state.brand].test(item.title);});
+    else if (SPECIAL_BRANDS[state.brand]) list = products.filter(function(item){return SPECIAL_BRANDS[state.brand].test(item.title)&&!/资格号|不是成品/.test(item.title);});
     else if (state.brand === "all") list = products.slice();
     else list = products.filter(function (item) { return item.brandKey === state.brand; });
     if (state.storeCategory) list = list.filter(function (item) {
@@ -524,7 +524,7 @@
   function countBrand(key) {
     let list;
     if (key === "featured") list = featuredItems();
-    else if (SPECIAL_BRANDS[key]) list = products.filter(function(item){return SPECIAL_BRANDS[key].test(item.title);});
+    else if (SPECIAL_BRANDS[key]) list = products.filter(function(item){return SPECIAL_BRANDS[key].test(item.title)&&!/资格号|不是成品/.test(item.title);});
     else if (key === "all") list = products.slice();
     else list = products.filter(function (item) { return item.brandKey === key; });
     return list.filter(inStore).length;
