@@ -465,7 +465,7 @@
       {re:/plus.*(成品|月卡)/i,ex:/grok|gr0k|gork|gemini|xai/i},
       {re:/plus.*(代充|直充|官方充值|卡充)/i,ex:/grok|gr0k|gork|gemini|xai|续费/i},
       {re:/claude pro/i,ex:/普号|接马/i},
-      {re:/gemini pro.*(正规|实付|直充|代充|月卡|成品)/i,ex:/学生|号池/i},
+      {re:/gemini pro/i,ex:/接马/i},
       {re:/(grok|gr0k|gork|xai).*(plus|premium|super)/i,ex:/接马/i},
       {re:/pro\s*5x|pro100/i,ex:/json|共享|速刷/i},
       {re:/pro\s*10x/i,ex:/json|共享|速刷/i},
