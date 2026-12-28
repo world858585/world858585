@@ -85,6 +85,9 @@
     { key: "team", label: "Team 席位" },
     { key: "muse", label: "Muse" },
     { key: "email", label: "海外邮箱" },
+    { key: "api", label: "API额度" },
+    { key: "tools", label: "AI工具" },
+    { key: "jm", label: "账号接马" },
     { key: "all", label: "全部" },
   ];
 
@@ -301,6 +304,9 @@
     if (category.indexOf("Team") !== -1) return "team";
     if (category.indexOf("Muse") !== -1) return "muse";
     if (category.indexOf("邮箱") !== -1) return "email";
+    if (category.indexOf("API") !== -1) return "api";
+    if (category.indexOf("AI工具") !== -1) return "tools";
+    if (category.indexOf("接马") !== -1) return "jm";
     return "chatgpt-account";
   }
 
