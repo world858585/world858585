@@ -470,6 +470,8 @@
       {re:/(grok|gr0k|gork|xai).*(plus|premium|super)/i,ex:/接马/i},
       {re:/pro\s*5x|pro100/i,ex:/json|共享|速刷/i},
       {re:/pro\s*10x/i,ex:/json|共享|速刷/i},
+      {re:/codex.*(额度|点数|畅用)/i,ex:/接马|邀请/i},
+      {re:/plus.*(日抛|质保1天|质保一天)/i,ex:/grok|gemini/i},
       {re:/cursor/i,ex:/接马/i}
     ];
     var pool=products.filter(function(item){return itemInStock(item)&&machineStock(item)>=3&&item.price>=0.05&&item.price<=1500&&UNVERIFIED_PRODUCT_IDS.indexOf(item.id)===-1&&!/接马|邀请卡|visa|资格号/i.test(item.title);});
