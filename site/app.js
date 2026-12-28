@@ -75,6 +75,9 @@
   }
   const BRANDS = [
     { key: "featured", label: "精选" },
+    { key: "codex", label: "Codex额度" },
+    { key: "daypass", label: "Plus日抛" },
+    { key: "carpool", label: "拼车" },
     { key: "chatgpt", label: "ChatGPT" },
     { key: "claude", label: "Claude" },
     { key: "gemini", label: "Gemini" },
@@ -485,9 +488,11 @@
     return out.sort(function(a,b){return a.price-b.price;});
   }
 
+  var SPECIAL_BRANDS={codex:/codex.*(额度|点数|畅用)/i,daypass:/plus.*(日抛|质保1天|质保一天|质保1小时)/i,carpool:/拼车/i};
   function brandScope(storeKey) {
     let list;
     if (state.brand === "featured") list = featuredItems();
+    else if (SPECIAL_BRANDS[state.brand]) list = products.filter(function(item){return SPECIAL_BRANDS[state.brand].test(item.title);});
     else if (state.brand === "all") list = products.slice();
     else list = products.filter(function (item) { return item.brandKey === state.brand; });
     if (state.storeCategory) list = list.filter(function (item) {
@@ -519,6 +524,7 @@
   function countBrand(key) {
     let list;
     if (key === "featured") list = featuredItems();
+    else if (SPECIAL_BRANDS[key]) list = products.filter(function(item){return SPECIAL_BRANDS[key].test(item.title);});
     else if (key === "all") list = products.slice();
     else list = products.filter(function (item) { return item.brandKey === key; });
     return list.filter(inStore).length;
