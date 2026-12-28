@@ -460,16 +460,26 @@
   }
 
   function featuredItems() {
-    var groups=[/plus.*代充/i,/plus.*(成品|月卡)/i,/claude pro/i,/gemini pro/i,/pro 5x/i,/pro 10x/i,/grok/i,/cursor/i];
-    var pool=products.filter(function(item){return itemInStock(item)&&item.price>=30&&item.price<=1500&&UNVERIFIED_PRODUCT_IDS.indexOf(item.id)===-1&&!/接马|邀请卡|visa/i.test(item.title);});
+    // 实惠优先：每组只取有货(库存>=5)最便宜的真核心品，排除资格号/号池/拼车/短质保等低价噱头
+    var groups=[
+      {re:/plus.*(成品|月卡)/i,ex:/grok|gr0k|gork|gemini|xai/i},
+      {re:/plus.*(代充|直充|官方充值|卡充)/i,ex:/grok|gr0k|gork|gemini|xai|续费/i},
+      {re:/claude pro/i,ex:/普号|接马/i},
+      {re:/gemini pro.*(正规|实付|直充|代充|月卡|成品)/i,ex:/学生|号池/i},
+      {re:/(grok|gr0k|gork|xai).*(plus|premium|super)/i,ex:/接马/i},
+      {re:/pro\s*5x|pro100/i,ex:/json|共享|速刷/i},
+      {re:/pro\s*10x/i,ex:/json|共享|速刷/i},
+      {re:/cursor/i,ex:/接马/i}
+    ];
+    var pool=products.filter(function(item){return itemInStock(item)&&machineStock(item)>=5&&item.price>=30&&item.price<=1500&&UNVERIFIED_PRODUCT_IDS.indexOf(item.id)===-1&&!/接马|邀请|visa|资格|号池|共享|拼车|无售后|不保|质保1小时|质保首登|一次性|体验卡|日抛|半价/i.test(item.title);});
     var out=[],seen={};
-    for(var round=0;round<4&&out.length<FEATURED_LIMIT;round++){
+    for(var round=0;round<3&&out.length<FEATURED_LIMIT;round++){
       groups.forEach(function(g){
-        var cand=pool.filter(function(i){return g.test(i.title)&&!seen[i.id];}).sort(function(a,b){return a.price-b.price;})[0];
+        var cand=pool.filter(function(i){return g.re.test(i.title)&&!g.ex.test(i.title)&&!seen[i.id];}).sort(function(a,b){return a.price-b.price;})[0];
         if(cand&&out.length<FEATURED_LIMIT){seen[cand.id]=1;out.push(cand);}
       });
     }
-    return out;
+    return out.sort(function(a,b){return a.price-b.price;});
   }
 
   function brandScope(storeKey) {
