@@ -460,7 +460,7 @@
   }
 
   function featuredItems() {
-    // 实惠优先：每组只取有货(库存>=5)最便宜的真核心品，排除资格号/号池/拼车/短质保等低价噱头
+    // 低价优先：每组只取有货最便宜的，质保1小时/拼车/号池等低价款照样推荐，买家就爱便宜
     var groups=[
       {re:/plus.*(成品|月卡)/i,ex:/grok|gr0k|gork|gemini|xai/i},
       {re:/plus.*(代充|直充|官方充值|卡充)/i,ex:/grok|gr0k|gork|gemini|xai|续费/i},
@@ -471,7 +471,7 @@
       {re:/pro\s*10x/i,ex:/json|共享|速刷/i},
       {re:/cursor/i,ex:/接马/i}
     ];
-    var pool=products.filter(function(item){return itemInStock(item)&&machineStock(item)>=5&&item.price>=30&&item.price<=1500&&UNVERIFIED_PRODUCT_IDS.indexOf(item.id)===-1&&!/接马|邀请|visa|资格|号池|共享|拼车|无售后|不保|质保1小时|质保首登|一次性|体验卡|日抛|半价/i.test(item.title);});
+    var pool=products.filter(function(item){return itemInStock(item)&&machineStock(item)>=3&&item.price>=20&&item.price<=1500&&UNVERIFIED_PRODUCT_IDS.indexOf(item.id)===-1&&!/接马|邀请卡|visa|资格号/i.test(item.title);});
     var out=[],seen={};
     for(var round=0;round<3&&out.length<FEATURED_LIMIT;round++){
       groups.forEach(function(g){
