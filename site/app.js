@@ -541,6 +541,8 @@
   }
 
   function renderStoreCategories() {
+    const brandRow = $("brand-row");
+    if (brandRow) brandRow.innerHTML = BRANDS.map(function(b){return '<button class="chip" type="button" data-brand="'+b.key+'" aria-pressed="'+(state.brand===b.key&&!state.storeCategory?'true':'false')+'">'+escapeHtml(b.label)+'</button>';}).join("");
     const catRow = $("cat-row");
     if (!catRow) return;
     catRow.setAttribute("aria-label", "统一商品分类");
