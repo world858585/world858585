@@ -497,7 +497,8 @@
   var SPECIAL_BRANDS={codex:/codex.*(额度|点数|畅用)/i,daypass:/plus.*(日抛|质保1天|质保一天|质保1小时)/i,carpool:/拼车/i};
   function brandScope(storeKey) {
     let list;
-    if (state.brand === "featured") list = featuredItems();
+    if (state.storeCategory) list = products.slice();
+    else if (state.brand === "featured") list = featuredItems();
     else if (SPECIAL_BRANDS[state.brand]) list = products.filter(function(item){return SPECIAL_BRANDS[state.brand].test(item.title)&&!/资格号|不是成品/.test(item.title);});
     else if (state.brand === "all") list = products.slice();
     else list = products.filter(function (item) { return item.brandKey === state.brand; });
@@ -627,8 +628,8 @@
     const root = $("product-list");
     if (!root) return;
     let list = visibleProducts().slice();
-    if (state.storeCategory) {
-      list = list.filter(function(i){return itemInStock(i) && i.price>=10;});
+    if (state.storeCategory || SPECIAL_BRANDS[state.brand]) {
+      list = list.filter(function(i){return itemInStock(i) && i.price>=0.05;});
       list.sort(function(a,b){return a.price-b.price;});
       const seen={}; list=list.filter(function(i){const k=i.displayTitle.replace(/[0-9¥￥\s]/g,'').slice(0,18); if(seen[k])return false; seen[k]=1; return true;}).slice(0,20);
     }
