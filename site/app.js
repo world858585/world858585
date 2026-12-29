@@ -483,7 +483,7 @@
       {re:/plus.*(日抛|质保1天|质保一天)/i,ex:/grok|gemini/i},
       {re:/cursor/i,ex:/接马/i}
     ];
-    var pool=products.filter(function(item){return itemInStock(item)&&machineStock(item)>=3&&item.price>=0.05&&item.price<=1500&&UNVERIFIED_PRODUCT_IDS.indexOf(item.id)===-1&&!/接马|邀请卡|visa|资格号/i.test(item.title);});
+    var pool=products.filter(function(item){return itemInStock(item)&&machineStock(item)>=3&&item.price>=0.05&&item.price<=1500&&UNVERIFIED_PRODUCT_IDS.indexOf(item.id)===-1&&!/接马|邀请卡|visa|资格号|自营/i.test(item.title);});
     var out=[],seen={};
     for(var round=0;round<3&&out.length<FEATURED_LIMIT;round++){
       groups.forEach(function(g){
@@ -499,7 +499,7 @@
     let list;
     if (state.storeCategory) list = products.slice();
     else if (state.brand === "featured") list = featuredItems();
-    else if (SPECIAL_BRANDS[state.brand]) list = products.filter(function(item){return SPECIAL_BRANDS[state.brand].test(item.title)&&!/资格号|不是成品/.test(item.title);});
+    else if (SPECIAL_BRANDS[state.brand]) list = products.filter(function(item){return SPECIAL_BRANDS[state.brand].test(item.title)&&!/资格号|不是成品|好友邀请|邀请奖励/.test(item.title);});
     else if (state.brand === "all") list = products.slice();
     else list = products.filter(function (item) { return item.brandKey === state.brand; });
     if (state.storeCategory) list = list.filter(function (item) {
@@ -525,13 +525,13 @@
   }
 
   function searchHits(query) {
-    return products.filter(function (item) { return matchesQuery(item, query); });
+    return products.filter(function (item) { return matchesQuery(item, query); }).sort(function(a,b){const as=itemInStock(a)?0:1,bs=itemInStock(b)?0:1; if(as!==bs)return as-bs; return a.price-b.price;});
   }
 
   function countBrand(key) {
     let list;
     if (key === "featured") list = featuredItems();
-    else if (SPECIAL_BRANDS[key]) list = products.filter(function(item){return SPECIAL_BRANDS[key].test(item.title)&&!/资格号|不是成品/.test(item.title);});
+    else if (SPECIAL_BRANDS[key]) list = products.filter(function(item){return SPECIAL_BRANDS[key].test(item.title)&&!/资格号|不是成品|好友邀请|邀请奖励/.test(item.title);});
     else if (key === "all") list = products.slice();
     else list = products.filter(function (item) { return item.brandKey === key; });
     return list.filter(inStore).length;
@@ -633,10 +633,10 @@
       list.sort(function(a,b){return a.price-b.price;});
       const seen={}; list=list.filter(function(i){const k=i.displayTitle.replace(/[0-9¥￥\s]/g,'').slice(0,18); if(seen[k])return false; seen[k]=1; return true;}).slice(0,20);
     }
-    list = list.sort(function (a, b) {
+    if (!(state.storeCategory || SPECIAL_BRANDS[state.brand])) list = list.sort(function (a, b) {
       const as=itemInStock(a)?0:1, bs=itemInStock(b)?0:1; if(as!==bs) return as-bs; const aj=a.price<1?1:0, bj=b.price<1?1:0; if(aj!==bj) return aj-bj; return a.price-b.price;
     });
-    root.innerHTML = list.slice(0,200).map(rowHtml).join("") + (state.storeCategory ? '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px"><a href="'+STORE_CHAIN_URL+'" target="_blank" style="display:block;padding:16px;border-radius:14px;background:#0a7d4f;color:#fff;text-decoration:none;font-weight:800;text-align:center">逛链动小铺<br><span style="font-weight:400;font-size:13px">全部商品 · 点击进店</span></a><a href="'+STORE_16688_URL+'" target="_blank" style="display:block;padding:16px;border-radius:14px;background:#1a56db;color:#fff;text-decoration:none;font-weight:800;text-align:center">逛16688店铺<br><span style="font-weight:400;font-size:13px">全部商品 · 点击进店</span></a></div>' : "") + (list.length>200 ? '<p class="search-head">共 ' + list.length + ' 款，已显示前 200 款，请用上方搜索或分类缩小范围，点击商品直达详情页。</p>' : "");
+    root.innerHTML = list.slice(0,200).map(rowHtml).join("") + ((state.storeCategory || SPECIAL_BRANDS[state.brand]) ? '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px"><a href="'+STORE_CHAIN_URL+'" target="_blank" style="display:block;padding:16px;border-radius:14px;background:#0a7d4f;color:#fff;text-decoration:none;font-weight:800;text-align:center">逛链动小铺<br><span style="font-weight:400;font-size:13px">全部商品 · 点击进店</span></a><a href="'+STORE_16688_URL+'" target="_blank" style="display:block;padding:16px;border-radius:14px;background:#1a56db;color:#fff;text-decoration:none;font-weight:800;text-align:center">逛16688店铺<br><span style="font-weight:400;font-size:13px">全部商品 · 点击进店</span></a></div>' : "") + (list.length>200 ? '<p class="search-head">共 ' + list.length + ' 款，已显示前 200 款，请用上方搜索或分类缩小范围，点击商品直达详情页。</p>' : "");
     root.classList.toggle("is-split", list.length > 1);
     const current = BRANDS.find(function (brand) { return brand.key === state.brand; });
     if ($("list-title")) $("list-title").textContent = state.storeCategory ? state.storeCategory.name : (current ? current.label : "商品目录");
@@ -664,7 +664,7 @@
     panel.innerHTML =
       '<p class="search-head">找到 ' + hits.length + " 款 · 点击直达对应商品页</p>" +
       (hits.some(function (item) { return item.store === "16688"; }) ? '<a class="search-store-link" href="' + STORE_16688_URL + '" target="_blank" rel="noopener noreferrer">逛16688店铺 · 查看全部商品 ↗</a>' : "") +
-      hits.slice(0,100).map(function (item, index) {
+      hits.map(function (item, index) {
         const spec = [item.delivery, item.spec].filter(Boolean).join(" · ");
         return (
           '<a class="search-hit' + (index === state.activeHit ? " is-active" : "") +
