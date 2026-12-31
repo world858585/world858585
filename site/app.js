@@ -350,6 +350,7 @@
 
   function storeLabel(item) { return item.store === "16688" ? "16688" : "链动小铺"; }
   function storeClass(item) { return item.store === "16688" ? "s16" : "ld"; }
+  function couponLabel(item) { return item.store === "16688" ? "满100减5 · 下单自动减" : "满50减2 / 满100减5 / 满200减12 · 下单自动减"; }
 
   function factList(item) {
     const raw = String(item.title || "");
@@ -566,7 +567,7 @@
       '<a class="row-link" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' +
       '<span class="store-tag ' + storeClass(item) + '">' + escapeHtml(storeLabel(item)) + "</span>" +
       '<span class="row-main"><span class="row-title">' + escapeHtml(item.displayTitle) +
-      '</span><span class="row-spec">' + escapeHtml(spec) + "</span></span>" +
+      '</span><span class="row-spec">' + escapeHtml(spec) + '</span><span class="coupon-badge">' + escapeHtml(couponLabel(item)) + "</span></span>" +
       '<span class="row-stock">' + escapeHtml(stockLabel(item)) + "</span>" +
       '<span class="row-price">' + formatPrice(item.price) + "</span></a>" +
       '<button class="row-info" type="button" data-detail="' + escapeHtml(item.id) + '">说明</button>' +'</div>'
@@ -671,7 +672,7 @@
           '" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' +
           '<span class="store-tag ' + storeClass(item) + '">' + escapeHtml(storeLabel(item)) + "</span>" +
           "<span><p class=\"search-hit-title\">" + escapeHtml(item.displayTitle) +
-          '</p><p class="search-hit-meta">' + escapeHtml(spec + " · " + stockLabel(item)) +
+          '</p><p class="search-hit-meta">' + escapeHtml(spec + " · " + stockLabel(item) + " · " + couponLabel(item)) +
           '</p></span><span class="search-hit-price">' + formatPrice(item.price) + "</span></a>"
         );
       }).join("");

@@ -126,6 +126,11 @@ button { cursor: pointer; }
 }
 .hero-lead { margin: 0 0 12px; color: var(--ink-2); font-size: 14px; }
 
+.coupon-banner { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; margin:0 0 12px; padding:10px 12px; border:1px solid #f2c94c; border-radius:12px; background:#fff8db; color:#7a4b00; font-size:13px; line-height:1.45; }
+.coupon-banner strong { color:#b45309; white-space:nowrap; }
+.coupon-banner a { color:#7a4b00; font-weight:700; text-decoration:none; }
+.coupon-banner a:hover { text-decoration:underline; }
+.coupon-badge { display:inline-block; margin-top:3px; padding:1px 6px; border-radius:5px; background:#fff1c2; color:#92400e; font-size:11px; font-weight:750; line-height:1.5; white-space:normal; }
 .search-shell { position: relative; z-index: 36; }
 .search-box {
   display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px;
