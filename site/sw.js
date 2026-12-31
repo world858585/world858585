@@ -1,4 +1,4 @@
-const CACHE = "peipeiai-static-v1";
+const CACHE = "peipeiai-static-v2";
 const PRECACHE = [
   "/",
   "/index.html",
