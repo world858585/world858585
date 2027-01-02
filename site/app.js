@@ -6,88 +6,49 @@
   // These two product pages currently report unavailable; do not infer stock.
   const UNVERIFIED_PRODUCT_IDS = ["s16-G46023090", "s16-G89780272"];
 
-  // Names are copied from public store category lists. Membership is verified
-  // by product details or a complete category list matched to product title and price.
-  const STORE_CATEGORIES = {
-    liandong: ["XAI 充值", "Gemini成品", "邮箱", "Muse成品", "API额度", "Claude API", "XAI API", "Codex API", "Gemini API", "XAI成品", "Claude成品", "U卡", "Muse助力", "OpenAI充值", "Claude充值", "Gemini充值", "账号接马", "OpenAI team", "其他", "Openai成品"],
-    "16688": ["Muse成品", "Gemini成品", "Claude成品", "OpenAI成品", "XAI成品", "OpenAI充值", "Claude充值", "Gemini充值", "邮箱", "Muse助力", "账号接M", "虚拟卡", "G Team", "其他", "API额度", "Claude API", "XAI API", "Codex API", "Gemini API", "XAI充值", "未分类"]
-  };
-  // Merge spelling variants and the two verified OpenAI/G Team seat categories.
-  function categoryKey(name) {
-    const key = String(name || "").replace(/\s+/g, "").toLowerCase();
-    return key === "gteam" || key === "openaiteam" ? "openaiteam" : key;
-  }
-  const UNIFIED_CATEGORIES = [];
-  const CATEGORY_KEYS = {};
-  Object.keys(STORE_CATEGORIES).forEach(function (store) {
-    STORE_CATEGORIES[store].forEach(function (name) {
-      const key = categoryKey(name);
-      if (!CATEGORY_KEYS[key]) {
-        const label = key === "openaiteam" ? "OpenAI Team" : name;
-        CATEGORY_KEYS[key] = label;
-        UNIFIED_CATEGORIES.push(label);
-      }
-    });
-  });
-  const VERIFIED_STORE_CATEGORY = {
-    "s16-G49137624": "邮箱", "s16-G58846046": "邮箱",
-    "s16-G50851899": "Gemini成品", "s16-G70032947": "Muse成品",
-    "s16-G87825850": "G Team", "s16-G25508255": "OpenAI成品",
-    "s16-G86844650": "Muse成品", "s16-G44596000": "Muse助力",
-    "s16-G99001373": "Muse助力", "s16-G73369811": "OpenAI成品",
-    "s16-G62470903": "Claude成品", "s16-G66788518": "Claude成品",
-    "s16-G97418451": "Gemini充值", "s16-G94794700": "Gemini充值",
-    "s16-G65673516": "OpenAI充值",
-    "ld-hi3q2z": "Gemini充值", "ld-hcs39q": "Gemini充值",
-    "ld-fk0tlq": "Gemini充值", "ld-ggfwn0": "Gemini充值",
-    "ld-u5anka": "OpenAI充值", "ld-m56yb7": "OpenAI充值",
-    "ld-dfwb2i": "OpenAI充值", "ld-8wkr0k": "OpenAI充值",
-    "ld-dazaw1": "OpenAI充值", "ld-z77het": "OpenAI充值",
-    "ld-d55xbi": "Claude成品", "ld-w6nx50": "Claude成品",
-    "ld-7v2sfk": "Claude成品", "ld-8pei7c": "Claude成品",
-    "ld-noi06j": "邮箱", "ld-f976di": "邮箱", "ld-4ugsxn": "OpenAI team",
-    "ld-3w93w9": "Openai成品", "ld-lf1hdd": "Openai成品",
-    "ld-66sxzq": "Openai成品", "ld-zbh5vo": "Openai成品",
-    "ld-utd3gg": "Openai成品", "ld-9tv0mo": "Openai成品",
-    "ld-93k1zl": "其他", "ld-zhuw4s": "其他",
-    "ld-m5u08n": "其他", "ld-yypyfo": "其他"
-  };
+  // 与两店新细分类对齐（2027-01-03），顺序照竞品
+  const UNIFIED_CATEGORIES = ["G Plus成品","G Plus代充/CDK","G Plus日抛/首登","G Team","G Pro成品","G Pro代充","Codex额度","Gemini成品","Gemini代充","Claude成品","Claude代充","Claude普号","Muse成品","Muse助力","API额度","海外邮箱","U卡","短信验证","其他AI"];
+  function categoryKey(name){return String(name||"").replace(/\s+/g,"").toLowerCase();}
 
 
   function deriveStoreCategory(item) {
-    if (item.storeCategory && item.storeCategory!=="其他") return item.storeCategory;
-    if (VERIFIED_STORE_CATEGORY[item.id]) return VERIFIED_STORE_CATEGORY[item.id];
-    const c = item.category || ""; const t = (item.title || "").toLowerCase();
-    if (c.indexOf("Muse 助力") !== -1) return "Muse助力";
-    if (c.indexOf("Muse") !== -1) return "Muse成品";
-    if (c.indexOf("Gemini 成品") !== -1) return "Gemini成品";
-    if (c.indexOf("Gemini") !== -1) return "Gemini充值";
-    if (c.indexOf("Claude 成品") !== -1) return "Claude成品";
-    if (c.indexOf("Claude") !== -1) return "Claude充值";
-    if (c.indexOf("Grok") !== -1 && c.indexOf("成品") !== -1) return "XAI成品";
-    if (c.indexOf("Grok") !== -1) return "XAI充值";
-    if (c.indexOf("Team") !== -1) return "OpenAI team";
-    if (c.indexOf("邮箱") !== -1) return "邮箱";
-    if (c.indexOf("ChatGPT 成品") !== -1) return "Openai成品";
-    if (c.indexOf("ChatGPT") !== -1) return "OpenAI充值";
-    if (t.indexOf("接马") !== -1 || t.indexOf("接码") !== -1) return "账号接马";
-    return "其他";
+    const t=(item.title||"").toLowerCase(); const raw=item.title||"";
+    const recharge=/代充|直充|充值|代冲|卡充|卡冲|cdk/.test(t)&&!/成品/.test(raw);
+    if(/教程|图文|焚诀/.test(raw)&&!/成品号|代充|直充/.test(raw)) return "其他AI";
+    if(/api/.test(t)&&/额度|体验卡|中转/.test(raw)) return "API额度";
+    if(/muse/.test(t)&&/邀请|助力/.test(raw)) return "Muse助力";
+    if(/muse/.test(t)) return "Muse成品";
+    if(/接马|接码|接🐎|接🐴|短信验证|接短信/.test(raw)) return "短信验证";
+    if(/codex/.test(t)&&/额度|点数|畅用|中转/.test(raw)) return "Codex额度";
+    if(/畅用卡/.test(raw)) return "Codex额度";
+    if(/team|拼车/.test(t)||/拼车|席位/.test(raw)) return "G Team";
+    if(/claude|cc\s*pro|kiro/.test(t)||/max\s*(5|20)x/.test(t)){
+      if(/普号/.test(raw)&&!/pro成品|成品号/.test(raw)) return "Claude普号";
+      return recharge?"Claude代充":"Claude成品";
+    }
+    if(/gemini|google ai/.test(t)||/反重力/.test(raw)){
+      if(/成品|家庭组|号池|席位/.test(raw)&&!recharge) return "Gemini成品";
+      return "Gemini代充";
+    }
+    if(/pro\s*(5|10|20|25|50)x|pro\s*(100|200|500)\b|g\s*pro|gp\s*pro/.test(t)) return recharge?"G Pro代充":"G Pro成品";
+    if((/icloud|gmail|outlook|hotmail/.test(t)||/邮箱/.test(raw))&&!/plus|成品号/.test(t+raw)) return "海外邮箱";
+    if(/plus|chatgpt|gpt|codex|openai|k12/.test(t)||/鸡皮踢|教育版/.test(raw)){
+      if(/资格/.test(raw)) return "其他AI";
+      if(/日抛|首登|质保1小时|质保1天|质保一天/.test(raw)&&!/非日抛/.test(raw)) return "G Plus日抛/首登";
+      if(recharge) return "G Plus代充/CDK";
+      if(/free/.test(t)) return "Codex额度";
+      return "G Plus成品";
+    }
+    if(/u卡|虚拟卡|visa|mastercard/.test(t)||/虚拟卡|U卡|万事达/.test(raw)) return "U卡";
+    if(/gmail|outlook|hotmail|icloud/.test(t)||/邮箱/.test(raw)) return "海外邮箱";
+    if(/api|中转/.test(t)||/额度|点数|兑换码/.test(raw)) return "API额度";
+    return "其他AI";
   }
   const BRANDS = [
     { key: "featured", label: "精选" },
     { key: "codex", label: "Codex额度" },
     { key: "daypass", label: "Plus日抛" },
     { key: "carpool", label: "拼车" },
-    { key: "chatgpt", label: "ChatGPT" },
-    { key: "claude", label: "Claude" },
-    { key: "gemini", label: "Gemini" },
-    { key: "grok", label: "Grok" },
-    { key: "team", label: "Team 席位" },
-    { key: "muse", label: "Muse" },
-    { key: "email", label: "海外邮箱" },
-    { key: "api", label: "API额度" },
-    { key: "tools", label: "AI工具" },
-    { key: "jm", label: "账号接马" },
     { key: "all", label: "全部" },
   ];
 
@@ -561,7 +522,7 @@
           return categoryKey(deriveStoreCategory(item)) === categoryKey(name);
         }).length;
         const selected = state.storeCategory && categoryKey(state.storeCategory.name) === categoryKey(name);
-        return '<button class="chip" type="button" data-category="' + index + '" aria-pressed="' + (selected ? "true" : "false") + '" aria-label="' + escapeHtml(name + "，本站已确认归属商品 " + count + " 件；0 不代表店铺无货") + '">' + escapeHtml(name) + "</button>";
+        return '<button class="chip" type="button" data-category="' + index + '" aria-pressed="' + (selected ? "true" : "false") + '" aria-label="' + escapeHtml(name) + '">' + escapeHtml(name) + "</button>";
       }).join("");
   }
 
@@ -626,7 +587,7 @@
         return (
           '<button class="chip" type="button" data-subtype="' + item.key + '" aria-pressed="' +
           (state.subtype === item.key ? "true" : "false") + '">' +
-          escapeHtml(item.label + " (" + count + ")") + "</button>"
+          escapeHtml(item.label) + "</button>"
         );
       }).join("");
     }
@@ -837,7 +798,7 @@
       const categoryBtn = event.target.closest("[data-store-category]");
       if (categoryBtn) {
         const parts = categoryBtn.getAttribute("data-store-category").split(":");
-        const name = STORE_CATEGORIES[parts[0]] && STORE_CATEGORIES[parts[0]][Number(parts[1])];
+        const name = UNIFIED_CATEGORIES[Number(parts[1])];
         if (name) {
           state.storeCategory = { store: parts[0], name: name };
           state.store = parts[0];
