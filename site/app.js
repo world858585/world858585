@@ -9,8 +9,8 @@
   // Names are copied from public store category lists. Membership is verified
   // by product details or a complete category list matched to product title and price.
   const STORE_CATEGORIES = {
-    liandong: ["XAI 充值", "Gemini成品", "邮箱", "Muse成品", "API额度", "Claude API", "XAI API", "Codex API", "Gemini API", "XAI成品", "Claude成品", "数字支付卡", "Muse助力", "OpenAI充值", "Claude充值", "Gemini充值", "账号短信验证", "OpenAI team", "其他", "Openai成品"],
-    "16688": ["Muse成品", "Gemini成品", "Claude成品", "OpenAI成品", "XAI成品", "OpenAI充值", "Claude充值", "Gemini充值", "邮箱", "Muse助力", "账号接M", "线上支付卡", "G Team", "其他", "API额度", "Claude API", "XAI API", "Codex API", "Gemini API", "XAI充值", "未分类"]
+    liandong: ["XAI 充值", "Gemini成品", "邮箱", "Muse成品", "API额度", "Claude API", "XAI API", "Codex API", "Gemini API", "XAI成品", "Claude成品", "U卡", "Muse助力", "OpenAI充值", "Claude充值", "Gemini充值", "账号接马", "OpenAI team", "其他", "Openai成品"],
+    "16688": ["Muse成品", "Gemini成品", "Claude成品", "OpenAI成品", "XAI成品", "OpenAI充值", "Claude充值", "Gemini充值", "邮箱", "Muse助力", "账号接M", "虚拟卡", "G Team", "其他", "API额度", "Claude API", "XAI API", "Codex API", "Gemini API", "XAI充值", "未分类"]
   };
   // Merge spelling variants and the two verified OpenAI/G Team seat categories.
   function categoryKey(name) {
@@ -70,7 +70,7 @@
     if (c.indexOf("邮箱") !== -1) return "邮箱";
     if (c.indexOf("ChatGPT 成品") !== -1) return "Openai成品";
     if (c.indexOf("ChatGPT") !== -1) return "OpenAI充值";
-    if (t.indexOf("短信验证") !== -1 || t.indexOf("短信验证") !== -1) return "账号短信验证";
+    if (t.indexOf("接马") !== -1 || t.indexOf("接码") !== -1) return "账号接马";
     return "其他";
   }
   const BRANDS = [
@@ -87,7 +87,7 @@
     { key: "email", label: "海外邮箱" },
     { key: "api", label: "API额度" },
     { key: "tools", label: "AI工具" },
-    { key: "jm", label: "账号短信验证" },
+    { key: "jm", label: "账号接马" },
     { key: "all", label: "全部" },
   ];
 
@@ -288,6 +288,9 @@
       .replace(/G、roK|gpok|Gr0k|GroK/gi, "Grok")
       .replace(/GP Plus|G Plus|G PLUS|G plus/g, "Plus")
       .replace(/秒冲/g, "秒充")
+      .replace(/源头直供|源头厂家担保|源头产出|一手源头/g, "")
+      .replace(/(?:店铺|尼克|雪诺|GG)?自营/g, "")
+      .replace(/源头/g, "")
       .replace(/[【】\[\]（）()]/g, " ")
       .replace(/\s+/g, " ")
       .trim()
@@ -306,7 +309,7 @@
     if (category.indexOf("邮箱") !== -1) return "email";
     if (category.indexOf("API") !== -1) return "api";
     if (category.indexOf("AI工具") !== -1) return "tools";
-    if (category.indexOf("短信验证") !== -1) return "jm";
+    if (category.indexOf("接马") !== -1) return "jm";
     return "chatgpt-account";
   }
 
@@ -441,6 +444,10 @@
       item.store === "liandong" ? "链动 链动小铺 链动店" : "16688 16688店",
       cat.indexOf("chatgpt") === 0 ? "gpt chatgpt openai" : "",
       cat === "email" ? "邮箱 gmail outlook" : "",
+      /muse/i.test(item.title||"") && /邀请|助力|卡密/.test(item.title||"") ? "muse邀请助力 muse 邀请 助力 邀请一次 助力卡密" : "",
+      /拼车/.test(item.title||"") ? "plus拼车 拼车" : "",
+      /日抛|质保1小时|质保1天/.test(item.title||"") && /plus/i.test(item.title||"") ? "plus日抛 日抛" : "",
+      /codex/i.test(item.title||"") && /额度|点数|畅用|中转/.test(item.title||"") ? "codex额度 codex 额度 中转额度" : "",
     ]
       .join(" ")
       .toLowerCase();
@@ -460,8 +467,9 @@
   function matchesQuery(item, query) {
     const q = String(query || "").trim().toLowerCase();
     if (!q) return true;
+    const hayCompact = item.hay.replace(/\s+/g, "");
     return q.split(/\s+/).every(function (token) {
-      return item.hay.indexOf(token) !== -1;
+      return item.hay.indexOf(token) !== -1 || hayCompact.indexOf(token) !== -1;
     });
   }
 
@@ -472,19 +480,17 @@
   function featuredItems() {
     // 低价优先：每组只取有货最便宜的，质保1小时/拼车/号池等低价款照样推荐，买家就爱便宜
     var groups=[
-      {re:/muse.*(成品|助力|邀请)/i,ex:/短信验证/i},
-      {re:/plus.*(成品|月卡)/i,ex:/grok|gr0k|gork|gemini|xai/i},
-      {re:/plus.*(代充|直充|卡充)/i,ex:/grok|gr0k|gork|gemini|xai|续费/i},
-      {re:/claude pro/i,ex:/普号|短信验证/i},
-      {re:/gemini pro/i,ex:/短信验证/i},
-      {re:/(grok|gr0k|gork|xai).*(plus|premium|super)/i,ex:/短信验证/i},
-      {re:/pro\s*5x|pro100/i,ex:/json|共享|速刷/i},
-      {re:/pro\s*10x/i,ex:/json|共享|速刷/i},
-      {re:/codex.*(额度|点数|畅用)/i,ex:/短信验证|邀请/i},
-      {re:/plus.*(日抛|质保1天|质保一天)/i,ex:/grok|gemini/i},
-      {re:/cursor/i,ex:/短信验证/i}
+      {re:/muse.*(邀请|助力)/i,ex:/接马|成品号/i},
+      {re:/codex.*(额度|点数|畅用)/i,ex:/接马|邀请/i},
+      {re:/plus.*(日抛|质保1小时|质保1天|质保一天)/i,ex:/grok|gemini|非日抛|资格/i},
+      {re:/拼车/i,ex:/资格/i},
+      {re:/team.*(席位|2x|5x|10x|标准)/i,ex:/优惠码|协议支付|接马/i},
+      {re:/plus.*(成品|独享)/i,ex:/grok|gr0k|gork|gemini|xai|资格|不是|拼车|日抛/i},
+      {re:/gemini pro.*(号池|席位|家庭组|成品)/i,ex:/接马|资格/i},
+      {re:/claude pro.*(成品|代充|充值)/i,ex:/普号|接马/i},
+      {re:/plus.*(代充|直充|官方充值|卡充)/i,ex:/grok|gr0k|gork|gemini|xai|续费|资格|半价/i}
     ];
-    var pool=products.filter(function(item){return itemInStock(item)&&machineStock(item)>=3&&item.price>=0.05&&item.price<=1500&&UNVERIFIED_PRODUCT_IDS.indexOf(item.id)===-1&&!/短信验证|邀请卡|visa|资格号|自营/i.test(item.title);});
+    var pool=products.filter(function(item){return itemInStock(item)&&machineStock(item)>=3&&item.price>=0.05&&item.price<=80&&UNVERIFIED_PRODUCT_IDS.indexOf(item.id)===-1&&!/接马|邀请卡|visa|资格|半价资格|普号|不是成品|手动别购买|优惠码|office|microsoft/i.test(item.title);});
     var out=[],seen={};
     for(var round=0;round<3&&out.length<FEATURED_LIMIT;round++){
       groups.forEach(function(g){
@@ -496,11 +502,12 @@
   }
 
   var SPECIAL_BRANDS={codex:/codex.*(额度|点数|畅用)/i,daypass:/plus.*(日抛|质保1天|质保一天|质保1小时)/i,carpool:/拼车/i};
+  var SPECIAL_EX={codex:/接马|邀请/i,daypass:/grok|gemini|资格|不是成品|非日抛/i,carpool:/资格/i};
   function brandScope(storeKey) {
     let list;
     if (state.storeCategory) list = products.slice();
     else if (state.brand === "featured") list = featuredItems();
-    else if (SPECIAL_BRANDS[state.brand]) list = products.filter(function(item){return SPECIAL_BRANDS[state.brand].test(item.title)&&!/资格号|不是成品|好友邀请|邀请奖励/.test(item.title);});
+    else if (SPECIAL_BRANDS[state.brand]) list = products.filter(function(item){return SPECIAL_BRANDS[state.brand].test(item.title)&&!(SPECIAL_EX[state.brand]&&SPECIAL_EX[state.brand].test(item.title))&&!/好友邀请|邀请奖励|手动别购买/.test(item.title);});
     else if (state.brand === "all") list = products.slice();
     else list = products.filter(function (item) { return item.brandKey === state.brand; });
     if (state.storeCategory) list = list.filter(function (item) {
@@ -526,13 +533,13 @@
   }
 
   function searchHits(query) {
-    return products.filter(function (item) { return matchesQuery(item, query); }).sort(function(a,b){const as=itemInStock(a)?0:1,bs=itemInStock(b)?0:1; if(as!==bs)return as-bs; return a.price-b.price;});
+    return products.filter(function (item) { return itemInStock(item) && matchesQuery(item, query); }).sort(function(a,b){const as=itemInStock(a)?0:1,bs=itemInStock(b)?0:1; if(as!==bs)return as-bs; return a.price-b.price;});
   }
 
   function countBrand(key) {
     let list;
     if (key === "featured") list = featuredItems();
-    else if (SPECIAL_BRANDS[key]) list = products.filter(function(item){return SPECIAL_BRANDS[key].test(item.title)&&!/资格号|不是成品|好友邀请|邀请奖励/.test(item.title);});
+    else if (SPECIAL_BRANDS[key]) list = products.filter(function(item){return SPECIAL_BRANDS[key].test(item.title)&&!(SPECIAL_EX[key]&&SPECIAL_EX[key].test(item.title))&&!/好友邀请|邀请奖励|手动别购买/.test(item.title);});
     else if (key === "all") list = products.slice();
     else list = products.filter(function (item) { return item.brandKey === key; });
     return list.filter(inStore).length;
@@ -665,7 +672,7 @@
     panel.innerHTML =
       '<p class="search-head">找到 ' + hits.length + " 款 · 点击直达对应商品页</p>" +
       (hits.some(function (item) { return item.store === "16688"; }) ? '<a class="search-store-link" href="' + STORE_16688_URL + '" target="_blank" rel="noopener noreferrer">逛16688店铺 · 查看全部商品 ↗</a>' : "") +
-      hits.map(function (item, index) {
+      hits.slice(0,100).map(function (item, index) {
         const spec = [item.delivery, item.spec].filter(Boolean).join(" · ");
         return (
           '<a class="search-hit' + (index === state.activeHit ? " is-active" : "") +
