@@ -520,3 +520,51 @@ noscript ul { margin: 12px 0 0; padding-left: 1.2em; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* ===== 2027-01-03 导航站大整改：移动端优先/卡片统一/价格带 ===== */
+:root{--radius:16px;--max-w:1180px}
+body{font-size:15px}
+.hero{padding:16px 0 10px}
+.hero h1{font-size:25px}
+.search-box{min-height:52px;border-radius:16px}
+.search-box input{font-size:16px} /* 防iOS聚焦缩放 */
+.chip,.hot-chip{min-height:34px;padding:0 13px;font-size:13px}
+.product-list,.manual-card,.guide-list,.partner-note{border-radius:16px}
+.product-row{min-height:72px}
+.row-price{font-size:17px;color:#0a7d4f}
+.row-title{font-size:15px}
+.band-head{grid-column:1/-1;padding:16px 14px 6px;font-weight:800;font-size:16px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.band-head span{font-weight:400;color:var(--muted);font-size:13px}
+.category-nav{padding:6px 0 4px}
+.category-nav .list-head{padding:10px 0 8px}
+.category-nav-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nav-cat-card{display:grid;gap:3px;text-align:left;padding:12px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);min-height:64px}
+.nav-cat-card strong{font-size:14px;line-height:1.25}
+.nav-cat-card span{font-size:11px;color:var(--muted);line-height:1.35}
+.nav-cat-card:active{transform:scale(.97)}
+#price-row{margin-top:6px}
+#price-row[hidden]{display:none}
+.guide-page .guide-main{width:min(820px,calc(100% - 24px));padding:18px 0 30px}
+.guide-page h1{font-size:26px}
+.guide-page h2{font-size:19px;margin:28px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.guide-page p{line-height:1.75}
+.guide-card-grid{gap:10px}
+.friend-links{margin-top:10px;line-height:1.9;font-size:12px}
+.friend-links a{color:var(--ink-2);text-decoration:none;font-weight:650}
+@media (min-width:768px){
+  .category-nav-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .nav-cat-card{padding:14px 12px;min-height:72px}
+  .nav-cat-card strong{font-size:15px}
+  .nav-cat-card span{font-size:12px}
+  .hero h1{font-size:32px}
+}
+@media (max-width:767px){
+  .hot-row{display:flex} /* 三入口/热词移动端必须可见 */
+  .filter-bar{position:sticky;top:var(--header-h);z-index:35;backdrop-filter:blur(14px)}
+  .store-seg button em{display:none}
+  .row-link{grid-template-columns:62px minmax(0,1fr) auto;gap:7px}
+  .row-stock{display:none} /* 库存进说明/详情，移动端让位标题价格 */
+  .store-tag{min-width:62px}
+  .search-hit{grid-template-columns:62px minmax(0,1fr) auto}
+  .guide-table{min-width:520px}
+}
